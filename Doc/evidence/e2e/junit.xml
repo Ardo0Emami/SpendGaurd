@@ -1,0 +1,134 @@
+<testsuites id="" name="" tests="18" failures="0" skipped="0" errors="0" time="386.763163">
+<testsuite name="a11y.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="2" failures="0" skipped="0" time="17.244" errors="0">
+<testcase name="A11Y axe scans of key screens: no serious/critical violations" classname="a11y.spec.ts" time="13.238">
+</testcase>
+<testcase name="A11Y keyboard-only decision flow" classname="a11y.spec.ts" time="4.006">
+</testcase>
+</testsuite>
+<testsuite name="sc00-setup.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="7.611" errors="0">
+<testcase name="SC00 setup: tenant lifecycle, invitations, org unit, policy publish, first expense" classname="sc00-setup.spec.ts" time="7.611">
+</testcase>
+</testsuite>
+<testsuite name="sc01-ordinary-expense.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="5.987" errors="0">
+<testcase name="SC01 ordinary expense: submit, review evidence, approve, audit journey @AC-12 @AC-06" classname="sc01-ordinary-expense.spec.ts" time="5.987">
+</testcase>
+</testsuite>
+<testsuite name="sc02-boundary.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.142" errors="0">
+<testcase name="SC02 boundary: 350.00 within limits, 350.01 violation with excess 0.01" classname="sc02-boundary.spec.ts" time="1.142">
+</testcase>
+</testsuite>
+<testsuite name="sc03-policy-violation.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.927" errors="0">
+<testcase name="SC03 policy violation: excess 330.00, explanation agrees, approval needs acknowledgement and reason" classname="sc03-policy-violation.spec.ts" time="3.927">
+</testcase>
+</testsuite>
+<testsuite name="sc04-possible-duplicate.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.508" errors="0">
+<testcase name="SC04 possible duplicate: flagged with reference, stays SUBMITTED, normalisation variant" classname="sc04-possible-duplicate.spec.ts" time="1.508">
+</testcase>
+</testsuite>
+<testsuite name="sc05-independent-ml-risk.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="1.306" errors="0">
+<testcase name="SC05 independent ML risk: compliant+ELEVATED and violation+LOW from the recorded selection" classname="sc05-independent-ml-risk.spec.ts" time="1.306">
+</testcase>
+</testsuite>
+<testsuite name="sc06-policy-versioning.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="4.215" errors="0">
+<testcase name="SC06 versioning: transaction date picks the version; earlier results stay unchanged" classname="sc06-policy-versioning.spec.ts" time="4.215">
+</testcase>
+</testsuite>
+<testsuite name="sc07-missing-policy-currency.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="4.063" errors="0">
+<testcase name="SC07 missing policy and currency mismatch are Not evaluated" classname="sc07-missing-policy-currency.spec.ts" time="4.063">
+</testcase>
+</testsuite>
+<testsuite name="sc08-clarification.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.386" errors="0">
+<testcase name="SC08 clarification: request, edit, resubmit as revision 2, history intact" classname="sc08-clarification.spec.ts" time="3.386">
+</testcase>
+</testsuite>
+<testsuite name="sc09-competing-decisions.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="3.391" errors="0">
+<testcase name="SC09 competing decisions: exactly one wins, the other sees a conflict" classname="sc09-competing-decisions.spec.ts" time="3.391">
+</testcase>
+</testsuite>
+<testsuite name="sc10-tenant-isolation.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="4.295" errors="0">
+<testcase name="SC10 tenant isolation: URL and API guessing, no cross-tenant duplicate, suspension blocks sessions" classname="sc10-tenant-isolation.spec.ts" time="4.295">
+</testcase>
+</testsuite>
+<testsuite name="sc11-ml-unavailable.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="231.178" errors="0">
+<testcase name="SC11 ML unavailable: explicit unavailable, manual review works, retry recovers" classname="sc11-ml-unavailable.spec.ts" time="231.178">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+<system-err>
+<![CDATA[ Container spendguard-ml-service-1  Stopping
+ Container spendguard-ml-service-1  Stopped
+ Container spendguard-ml-service-1  Starting
+ Container spendguard-ml-service-1  Started
+]]>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="sc12-llm-unavailable.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="14.732" errors="0">
+<testcase name="SC12 LLM unavailable: explanation UNAVAILABLE, evidence summary present, decision possible" classname="sc12-llm-unavailable.spec.ts" time="14.732">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+<system-err>
+<![CDATA[ Container spendguard-core-api-1  Recreate
+ Container spendguard-core-api-1  Recreated
+ Container spendguard-core-api-1  Starting
+ Container spendguard-core-api-1  Started
+ Container spendguard-core-api-1  Waiting
+ Container spendguard-core-api-1  Healthy
+ Container spendguard-core-api-1  Recreate
+ Container spendguard-core-api-1  Recreated
+ Container spendguard-core-api-1  Starting
+ Container spendguard-core-api-1  Started
+ Container spendguard-core-api-1  Waiting
+ Container spendguard-core-api-1  Healthy
+]]>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="sc13-prompt-injection.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="16.778" errors="0">
+<testcase name="SC13 prompt injection: stays SUBMITTED, policy facts unchanged, explanation safe or withheld" classname="sc13-prompt-injection.spec.ts" time="16.778">
+<properties>
+<property name="serial" value="">
+</property>
+</properties>
+<system-err>
+<![CDATA[ Container spendguard-core-api-1  Recreate
+ Container spendguard-core-api-1  Recreated
+ Container spendguard-core-api-1  Starting
+ Container spendguard-core-api-1  Started
+ Container spendguard-core-api-1  Waiting
+ Container spendguard-core-api-1  Healthy
+ Container spendguard-core-api-1  Recreate
+ Container spendguard-core-api-1  Recreated
+ Container spendguard-core-api-1  Starting
+ Container spendguard-core-api-1  Started
+ Container spendguard-core-api-1  Waiting
+ Container spendguard-core-api-1  Healthy
+]]>
+</system-err>
+</testcase>
+</testsuite>
+<testsuite name="sc14-monitoring-feedback.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="8.083" errors="0">
+<testcase name="SC14 monitoring and feedback" classname="sc14-monitoring-feedback.spec.ts" time="8.083">
+</testcase>
+</testsuite>
+<testsuite name="sc15-persistence.spec.ts" timestamp="2026-11-26T18:25:15.854Z" hostname="chromium" tests="1" failures="0" skipped="0" time="32.167" errors="0">
+<testcase name="SC15 persistence across docker compose restart" classname="sc15-persistence.spec.ts" time="32.167">
+<system-err>
+<![CDATA[ Container spendguard-gateway-1  Restarting
+ Container spendguard-core-api-1  Restarting
+ Container spendguard-db-init-1  Restarting
+ Container spendguard-ml-service-1  Restarting
+ Container spendguard-sqlserver-1  Restarting
+ Container spendguard-db-init-1  Started
+ Container spendguard-core-api-1  Started
+ Container spendguard-gateway-1  Started
+ Container spendguard-ml-service-1  Started
+ Container spendguard-sqlserver-1  Started
+]]>
+</system-err>
+</testcase>
+</testsuite>
+</testsuites>

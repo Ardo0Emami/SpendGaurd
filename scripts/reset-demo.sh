@@ -3,6 +3,7 @@
 # Refuses unless: SPENDGUARD_DEMO_RESET_ENABLED=true, profile is local|demo, DB_NAME is the configured demo DB, and you type RESET (or pass --yes).
 # The model artifacts (ml/artifacts) and the sqldata volume layout are untouched; --full also wipes the sqldata volume.
 set -euo pipefail
+export MSYS_NO_PATHCONV=1   # Git Bash on Windows must not rewrite the container paths below
 cd "$(dirname "$0")/.."
 ENV_FILE=".env"; [ -f "$ENV_FILE" ] || { echo "no .env (copy .env.example)"; exit 1; }
 set -a; . "$ENV_FILE"; set +a
