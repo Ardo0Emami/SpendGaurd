@@ -24,13 +24,18 @@ public class Redactor {
             Map.entry("EMPLOYEE_ROLE", Set.of("codes")),
             Map.entry("CATEGORY", Set.of("code", "displayName", "active")),
             Map.entry("POLICY", Set.of("name", "version")),
-            Map.entry("POLICY_VERSION", Set.of("status", "effectiveFrom", "ruleCount", "rulesHash", "versionNo")),
+            Map.entry("POLICY_VERSION", Set.of("status", "effectiveFrom", "ruleCount", "rulesHash", "versionNo", "errorCodes")),
             Map.entry("USER_ACCOUNT", Set.of("emailHash", "maskedEmail", "reason", "mode", "isPlatformAdmin", "count", "retryAfterSeconds",
                     "permission")),
             Map.entry("AUTH", Set.of("emailHash", "reason")),
             Map.entry("EXPENSE", Set.of("status", "amount", "currency", "category", "revisionNo", "merchant", "transactionDate",
                     "descriptionSha256", "descriptionLength", "changedFields", "materialChange", "decision", "reason",
-                    "requiredAcknowledgements", "acknowledgedSignals", "idempotencyKeyHash", "permission")));
+                    "requiredAcknowledgements", "acknowledgedSignals", "idempotencyKeyHash", "permission", "observedEvidence", "evidenceToken",
+                    "assessments", "assessmentId", "type", "riskLevel", "viewedExplanationId", "expectedVersion", "currentVersion",
+                    "currentEvidenceToken", "attemptedDecision", "denialReason", "missingAcknowledgements", "fromStatus", "toStatus")),
+            Map.entry("POLICY_ASSESSMENT", Set.of("overall", "incomplete", "reasons", "policyVersionIds", "violatedRuleIds", "resultHash")),
+            Map.entry("DUPLICATE_ASSESSMENT", Set.of("status", "matchCount", "matchedExpenseIds")),
+            Map.entry("REVIEW_FEEDBACK", Set.of("signal", "usefulness", "modelVersion", "assessmentId")));
 
     public Map<String, Object> redact(String resourceType, Map<String, Object> payload) {
         if (payload == null || payload.isEmpty()) {

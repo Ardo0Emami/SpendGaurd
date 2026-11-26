@@ -126,7 +126,16 @@ public final class ApiClient {
         return send("POST", path, body, false, csrfToken);
     }
 
+    /** Mutating call with extra request headers (e.g. Idempotency-Key). */
+    public Response postWithHeaders(String path, Object body, Map<String, String> headers) {
+        return send("POST", path, body, true, null, headers);
+    }
+
     public Response send(String method, String path, Object body, boolean echoCsrf, String csrfOverride) {
+        return send(method, path, body, echoCsrf, csrfOverride, Map.of());
+    }
+
+    public Response send(String method, String path, Object body, boolean echoCsrf, String csrfOverride, Map<String, String> extraHeaders) {
         try {
             HttpRequest.BodyPublisher publisher = body == null ? HttpRequest.BodyPublishers.noBody()
                     : HttpRequest.BodyPublishers.ofString(body instanceof String s ? s : MAPPER.writeValueAsString(body));
@@ -135,6 +144,7 @@ public final class ApiClient {
             if (body != null) {
                 b.header("Content-Type", "application/json");
             }
+            extraHeaders.forEach(b::header);
             if (!cookies.isEmpty()) {
                 b.header("Cookie", cookies.entrySet().stream().map(e -> e.getKey() + "=" + e.getValue()).collect(Collectors.joining("; ")));
             }

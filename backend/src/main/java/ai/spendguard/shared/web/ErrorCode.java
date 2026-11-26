@@ -50,6 +50,7 @@ public enum ErrorCode {
     MODEL_NOT_ACTIVATABLE(HttpStatus.CONFLICT, "Model not activatable"),
     EXPENSE_NOT_SUBMITTED(HttpStatus.CONFLICT, "Expense not submitted"),
     VALIDATION_FAILED(HttpStatus.UNPROCESSABLE_ENTITY, "Validation failed"),
+    NO_CHANGES_ON_RESUBMIT(HttpStatus.UNPROCESSABLE_ENTITY, "No changes on resubmit"),
     ACKNOWLEDGEMENT_REQUIRED(HttpStatus.UNPROCESSABLE_ENTITY, "Acknowledgement required"),
     IDEMPOTENCY_KEY_REUSED(HttpStatus.UNPROCESSABLE_ENTITY, "Idempotency key reused"),
     INVITATION_INVALID(HttpStatus.UNPROCESSABLE_ENTITY, "Invitation invalid"),

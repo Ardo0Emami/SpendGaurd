@@ -23,6 +23,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+import ai.spendguard.support.TestMlPorts;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.ActiveProfiles;
@@ -33,6 +35,7 @@ import org.springframework.test.context.DynamicPropertySource;
  * First platform administrator over HTTP on a database that starts with no platform admin (C1, 05 section 3.8): SEC-AUTH-11 and
  * SEC-AUTH-12 (20 concurrent bootstraps, RCSI ON), plus the last-platform-admin rule. Own database and Spring context.
  */
+@Import(TestMlPorts.class)
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = "management.server.port=0")
 @ActiveProfiles("test")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)

@@ -4,7 +4,7 @@ Spring Boot 3.3 / Java 21 / Gradle (Kotlin DSL, wrapper, version catalog `gradle
 `ai.spendguard` with one package per module: `platform`, `identity`, `policy`, `expense`, `assessment`, `review`,
 `explanation`, `modelregistry`, `monitoring`, `audit`, `shared`. Boundaries (Spring Modulith `verify()` + ArchUnit) are tests,
 see `ModularityTests` / `ArchitectureRulesTest`. Persistence is Spring `JdbcClient` (native SQL: lock hints and applocks are
-part of the design); the schema is the Flyway migrations in `src/main/resources/db/migration` (V001-V012 Doc/04, V020 identity security tables).
+part of the design); the schema is the Flyway migrations in `src/main/resources/db/migration` (V001-V012 Doc/04, V020 identity security tables, V030 revision workflow columns).
 
 ## Prerequisites
 
@@ -35,7 +35,7 @@ image is used as is; nothing is pulled when it is present.
 | `RevisionLockIT` | `SELECT ... FROM expense_revision WITH (UPDLOCK, READCOMMITTEDLOCK)` blocks a concurrent ML completion until the decision commits; the decision keeps the ML state it observed; 200 reassess-vs-decision and 200 retry-vs-decision runs with 0 deadlock victims |
 | `BootstrapConcurrencyIT` | C1: `sp_getapplock` (transaction owner) + `READCOMMITTEDLOCK` check: 20 concurrent bootstraps give exactly one admin (10 rounds); a control without the applock creates two |
 | `DuplicateApplockIT` | an applock on the duplicate match key serializes identical submissions: exactly the later committer is flagged (50 iterations); a control without it flags neither |
-| `MigrationIT` | bootstrap script + 13 migrations apply on a clean database; table matrix is exact; reference data; append-only / immutability triggers; `DENY UPDATE/DELETE` for `spendguard_app`; composite tenant FKs; read-only login cannot read hashes |
+| `MigrationIT` | bootstrap script + 14 migrations apply on a clean database; table matrix is exact; reference data; append-only / immutability triggers; `DENY UPDATE/DELETE` for `spendguard_app`; composite tenant FKs; read-only login cannot read hashes |
 | `AuthSessionIT` | login/logout, session fixation, cookie flags, idle + absolute timeout, CSRF, lockout, enumeration, password change, Argon2id rehash (SEC-AUTH-*, SEC-CSRF-*) |
 | `TenantIsolationIT` | 404 for foreign/unknown tenants and ids across get/update/list/search, vertical escalation, suspension, deactivation, role removal, no tenant credential reset, composite FKs (SEC-TEN-*, SEC-AUTHZ-*) |
 | `InvitationIT` | invitation lifecycle: uniform responses, NEW/EXISTING redemption, takeover prevention, single use, expiry, reissue, revoke, 5-failure lock, concurrent redemption (SEC-INV-*) |
@@ -117,3 +117,30 @@ class MyIT extends ApiIntegrationTest {
 }
 ```
 Add seeding methods for new tables (expenses, policies, ...) to `TestFixtures`; `Fixtures` (db package suites) already has raw expense rows.
+
+## Deterministic workflow (P4)
+
+Modules `policy`, `expense`, `assessment` (deterministic part) and `review`; migration `V030` adds the resubmission columns of `expense_revision`
+(`clarification_response`, `material_change`, `changed_fields_json`).
+
+| Area | Endpoints (under `/api/v1/tenants/{t}`) | Code |
+|---|---|---|
+| Categories | `GET/POST categories`, `PUT categories/{code}` (the code is the id; `version` is a derived opaque hash) | `policy.internal.Category*` |
+| Policies | `policies`, `policies/{id}`, `versions`, full-replacement `PUT versions/{v}`, `rules` (POST/PUT/DELETE), `DELETE versions/{v}` (drafts), `POST .../publish` (applock `policy-publish:{id}`, D18 codes, unique-index/trigger race mapped to `POLICY_VERSION_OVERLAP`) | `policy.internal.Policy*` |
+| Engine | `PolicyEvaluator` (pure, hashes), `PolicyVersionResolver` (version by transaction date, unit-tested `pick`) | `policy` |
+| Expenses | `POST/GET expenses`, `GET/PUT expenses/{id}`, `POST .../submit` (IK required), `GET .../revisions[/{n}]` | `expense.internal.*` |
+| Assessments | `GET .../revisions/{n}/assessments` (bundle + `evidenceToken`), `/policy`, `/duplicate`; ML part through `MlAssessmentQuery` | `assessment.*`, `review.internal.ReviewController` |
+| Review | `GET review-queue`, `POST/GET expenses/{id}/decisions`, `POST/GET .../revisions/{n}/feedback`, `GET expenses/{id}/history` | `review.internal.*` |
+
+* `DeterministicAssessmentService.assessOnSubmit` (MANDATORY tx) writes policy + duplicate assessments (duplicate match key applock) inside the submit
+  transaction; `MlAssessmentScheduler.scheduleInitial` is called in the same transaction.
+* `shared.idempotency.IdempotencyService` implements Doc/10 section 1.2 (scope, request hash, 24 h, replay header, row inserted first and completed last in
+  the command transaction). `SUBMIT` and optional `CREATE_EXPENSE` use it; ML retry/reassess can reuse it.
+* `DecisionService`: revision lock first, evidence token recheck, acknowledgements under the lock, conditional update through `ExpenseStateTransitions`,
+  immutable `observed_evidence_json`; DENIED / CONFLICT / acknowledgement failures are audited independently after the rollback.
+* `shared.fault.FaultInjector` (no-op in production, `NoFaults`) exposes the named points of Doc/07 section 9.3.
+
+Test support added: `WorkflowFx` (policies, org units, expense/decision request builders), `MlSim` (completes the active ML row), `TestMlPorts`
+(`@TestConfiguration`, `@ConditionalOnMissingBean` stand-ins for `MlAssessmentScheduler` / `MlAssessmentQuery`, imported by `ApiIntegrationTest`),
+`TestFaults.Armed` (armed `FaultInjector`), `ApiClient.postWithHeaders`.
+New suites: `PolicyAdminIT`, `PolicyAssessmentIT`, `ExpenseWorkflowIT`, `DuplicateIT`, `ReviewIT`, `AuditAtomicityIT`; unit: `PolicyEvaluatorTest`, `MerchantNormalizerTest`.
