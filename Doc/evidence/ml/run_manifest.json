@@ -1,0 +1,459 @@
+{
+  "artifacts": {
+    "hgb-2026.11.1": {
+      "metadataSha256": "8d59b870af7d43af5b0d81a31b902aecebc9153a20417f01da19aed5917bb271",
+      "modelSha256": "a302c4e33d8c21d3ab0ced76176c6167341c700938224a3168519ce01c641b44"
+    }
+  },
+  "candidateConfigs": {
+    "hgb": {
+      "early_stopping": false,
+      "grid": [
+        {
+          "class_weight": null,
+          "l2_regularization": 0.0,
+          "learning_rate": 0.05,
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.604276753482887
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 0.0,
+          "learning_rate": 0.05,
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.6252995341408432
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.6027054749125419
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.6348513571362099
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 0.0,
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.5936833574603636
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 0.0,
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.611163190994589
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.5839073344273207
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.6107174578604108
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 0.0,
+          "learning_rate": 0.05,
+          "max_iter": 150,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5972359817511523
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 0.0,
+          "learning_rate": 0.05,
+          "max_iter": 150,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.6013728213538085
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 150,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5977063421196387
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 150,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.6175094143987714
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 0.0,
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5852849934909516
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 0.0,
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.586390929050564
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5833545423989346
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 300,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5967435373358819
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 0.0,
+          "learning_rate": 0.1,
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.570781895411718
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 0.0,
+          "learning_rate": 0.1,
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.5990495753742048
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.1,
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.5909395654120818
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 1.0,
+          "learning_rate": 0.1,
+          "max_iter": 150,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.6079577229946584
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 0.0,
+          "learning_rate": 0.1,
+          "max_iter": 300,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.5601674787464511
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 0.0,
+          "learning_rate": 0.1,
+          "max_iter": 300,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.585491212771108
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.1,
+          "max_iter": 300,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.5851532872995011
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 1.0,
+          "learning_rate": 0.1,
+          "max_iter": 300,
+          "max_leaf_nodes": 15,
+          "valPrAuc": 0.5865982931655421
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 0.0,
+          "learning_rate": 0.1,
+          "max_iter": 150,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5822477063262559
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 0.0,
+          "learning_rate": 0.1,
+          "max_iter": 150,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5799694464925076
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.1,
+          "max_iter": 150,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5690258250639999
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 1.0,
+          "learning_rate": 0.1,
+          "max_iter": 150,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5978705176557252
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 0.0,
+          "learning_rate": 0.1,
+          "max_iter": 300,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.580729926592164
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 0.0,
+          "learning_rate": 0.1,
+          "max_iter": 300,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5630605111633294
+        },
+        {
+          "class_weight": null,
+          "l2_regularization": 1.0,
+          "learning_rate": 0.1,
+          "max_iter": 300,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5661010921658629
+        },
+        {
+          "class_weight": "balanced",
+          "l2_regularization": 1.0,
+          "learning_rate": 0.1,
+          "max_iter": 300,
+          "max_leaf_nodes": 31,
+          "valPrAuc": 0.5827121621365301
+        }
+      ],
+      "random_state": 7,
+      "winner": {
+        "class_weight": "balanced",
+        "l2_regularization": 1.0,
+        "learning_rate": 0.05,
+        "max_iter": 150,
+        "max_leaf_nodes": 15
+      }
+    },
+    "iforest": {
+      "contamination": "auto",
+      "fit": "train features, no labels",
+      "max_samples": 256,
+      "n_estimators": 300,
+      "random_state": 7
+    },
+    "zbase": {
+      "rule": "min(|amount_robust_z_peer|/10, 1)"
+    }
+  },
+  "constants": {
+    "EMP_CAP": 300,
+    "EMP_WINDOW_DAYS": 180,
+    "MAD_FLOOR": 0.05,
+    "MIN_PEER": 10,
+    "PEER_CAP": 500,
+    "PEER_WINDOW_DAYS": 365,
+    "SUFF_EMP": 5,
+    "SUFF_EMP_CAT": 3,
+    "SUFF_PEER": 30,
+    "SUFF_TENANT_STATS": 200,
+    "TENANT_MERCHANT_WINDOW_DAYS": 180,
+    "Z_CLIP": 10.0
+  },
+  "datasetContentSha256": "299a7454acf8db324df1ed831ef66b58a0544a5b8c3175f673f22a57d7ec049f",
+  "datasetFiles": [
+    {
+      "bytes": 4086188,
+      "name": "expenses.csv",
+      "rows": 24000,
+      "sha256": "61ae262ea92669afa14c04802d2f12b1b7873c1945a0bc6c1c72f38ca61977d7"
+    },
+    {
+      "bytes": 969955,
+      "name": "labels.csv",
+      "rows": 24000,
+      "sha256": "b269f976472e1af326a5c9af8b268ea97c68982a0bd9fa3ea81e88955f6afef4"
+    },
+    {
+      "bytes": 844136,
+      "name": "generator_truth.csv",
+      "rows": 24000,
+      "sha256": "55418ed8453ab2c2b833b4b046ab0c0fc06ca78179a91e46d34910c167922082"
+    },
+    {
+      "bytes": 19497,
+      "name": "employees.csv",
+      "rows": 370,
+      "sha256": "7dc08de2c3b674f1ce1d48e098cef6390790592dcf651cedc27322be9f893801"
+    },
+    {
+      "bytes": 228689,
+      "name": "merchants.csv",
+      "rows": 4200,
+      "sha256": "e15ec4736003a92e1ab89e7c072de2dac4412eb861d1bed78f0e2fd21a0dbad5"
+    },
+    {
+      "bytes": 825,
+      "name": "tenants.json",
+      "rows": null,
+      "sha256": "da038a6dc77e8977071a4ddae97f7097e14be97be3fac97187e594e410cac82b"
+    },
+    {
+      "bytes": 1056075,
+      "name": "seed/app_seed_fixture.json",
+      "rows": null,
+      "sha256": "bff566dff2cc9135c25dbee33dad6ed44c9c9e8614cabd5b1a46d8205522b4d5"
+    }
+  ],
+  "datasetId": "sg-synth-1-s42-299a7454",
+  "datasetSeed": 42,
+  "durationsSeconds": {
+    "features": 12.0,
+    "fit": 34.4,
+    "total": 53.7
+  },
+  "featureNames": [
+    "log_amount",
+    "amount_robust_z_peer",
+    "amount_peer_percentile",
+    "peer_n_log",
+    "emp_cat_amount_ratio",
+    "emp_cnt_3d",
+    "emp_cnt_7d",
+    "emp_cnt_30d",
+    "days_since_last_emp_record",
+    "merchant_new_for_employee",
+    "emp_merchant_count",
+    "merchant_tenant_log_rarity",
+    "same_amount_repeat_30d",
+    "same_amount_merchant_repeat_30d",
+    "day_of_week",
+    "is_weekend",
+    "cat_HOTEL",
+    "cat_MEALS",
+    "cat_AIRFARE",
+    "cat_GROUND_TRANSPORT",
+    "cat_OFFICE_SUPPLIES",
+    "cat_OTHER",
+    "cat_UNSEEN",
+    "peer_sufficient",
+    "emp_history_sufficient",
+    "emp_cat_sufficient",
+    "tenant_stats_sufficient"
+  ],
+  "featureSchema": "fs-v1",
+  "generatorVersion": "sg-synth-1",
+  "gitCommit": "47401e6892a4d9176c6cbe4db1e0e7a81fb7ee4f",
+  "pipFreeze": "annotated-doc==0.0.7\nannotated-types==0.8.0\nanyio==4.16.0\ncertifi==2026.11.20\nclick==8.5.1\ncloudpickle==3.1.3\ncolorama==0.4.6\nfastapi==0.165.0\nh11==0.16.0\nhttpcore==1.0.9\nhttpx==0.28.1\nidna==3.20\niniconfig==2.3.1\njoblib==1.6.0\nnarwhals==2.29.0\nnumpy==2.5.5\nopentelemetry-api==1.45.2\npackaging==26.4\npluggy==1.7.0\npydantic==2.14.4\npydantic_core==2.50.5\nPygments==2.21.0\npytest==9.2.0\nscikit-learn==1.9.1\nscipy==1.18.1\n# Editable Git install with no remote (spendguard-ml==1.0.0)\n-e d:\\spend_gaurd\\ml\nstarlette==1.10.0\nthreadpoolctl==3.8.0\ntyping-inspection==0.4.5\ntyping_extensions==4.16.0\ntzdata==2026.6\nuvicorn==0.54.0\n",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.3",
+  "reportJsonSha256": "18624407093a63a799ae101bbfa2d482e2999370e7bbfc6edaeac71f4d1bdfe0",
+  "runId": "sg-synth-1-s42-r7",
+  "seed": 7,
+  "selectionSha256": "60ee66532434db9e8a3a3ad03ee9d4fa4a629b2dcfc189acd68c8731991d8ff5",
+  "split": {
+    "cutPoints": {
+      "trainEndsBefore": "2026-03-30T23:43:28Z",
+      "validationEndsBefore": "2026-07-13T14:43:06Z"
+    },
+    "segments": {
+      "test": {
+        "evaluated": 3600,
+        "positivesByType": {
+          "EXTREME_AMOUNT": 58,
+          "FREQUENCY_BURST": 50,
+          "RARE_MERCHANT": 33,
+          "REPEAT_SUBMISSION": 16
+        },
+        "positivesByTypeEvaluated": {
+          "EXTREME_AMOUNT": 58,
+          "FREQUENCY_BURST": 50,
+          "RARE_MERCHANT": 33,
+          "REPEAT_SUBMISSION": 16
+        },
+        "prevalenceAll": 0.043611111111111114,
+        "prevalenceEvaluated": 0.043611111111111114,
+        "rows": 3600,
+        "scorable": 3600
+      },
+      "train": {
+        "evaluated": 15489,
+        "positivesByType": {
+          "EXTREME_AMOUNT": 263,
+          "FREQUENCY_BURST": 154,
+          "RARE_MERCHANT": 160,
+          "REPEAT_SUBMISSION": 65
+        },
+        "positivesByTypeEvaluated": {
+          "EXTREME_AMOUNT": 263,
+          "FREQUENCY_BURST": 154,
+          "RARE_MERCHANT": 160,
+          "REPEAT_SUBMISSION": 65
+        },
+        "prevalenceAll": 0.038214285714285715,
+        "prevalenceEvaluated": 0.041448770094906065,
+        "rows": 16800,
+        "scorable": 16547
+      },
+      "validation": {
+        "evaluated": 3600,
+        "positivesByType": {
+          "EXTREME_AMOUNT": 63,
+          "FREQUENCY_BURST": 39,
+          "RARE_MERCHANT": 47,
+          "REPEAT_SUBMISSION": 15
+        },
+        "positivesByTypeEvaluated": {
+          "EXTREME_AMOUNT": 63,
+          "FREQUENCY_BURST": 39,
+          "RARE_MERCHANT": 47,
+          "REPEAT_SUBMISSION": 15
+        },
+        "prevalenceAll": 0.04555555555555556,
+        "prevalenceEvaluated": 0.04555555555555556,
+        "rows": 3600,
+        "scorable": 3600
+      }
+    }
+  }
+}

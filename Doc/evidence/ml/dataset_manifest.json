@@ -1,0 +1,165 @@
+{
+  "anomalies": 963,
+  "anomaliesPerSegmentTrainValTest": {
+    "EXTREME_AMOUNT": [
+      263,
+      63,
+      58
+    ],
+    "FREQUENCY_BURST": [
+      154,
+      39,
+      50
+    ],
+    "RARE_MERCHANT": [
+      160,
+      47,
+      33
+    ],
+    "REPEAT_SUBMISSION": [
+      65,
+      15,
+      16
+    ]
+  },
+  "contentHashDefinition": "sha256(expenses.csv bytes + labels.csv bytes); canonical CSV, LF, UTF-8",
+  "contentSha256": "299a7454acf8db324df1ed831ef66b58a0544a5b8c3175f673f22a57d7ec049f",
+  "countsByTenantCurrencyType": {
+    "lakeside-llc|USD|EXTREME_AMOUNT": 90,
+    "lakeside-llc|USD|FREQUENCY_BURST": 60,
+    "lakeside-llc|USD|NONE": 5759,
+    "lakeside-llc|USD|RARE_MERCHANT": 69,
+    "lakeside-llc|USD|REPEAT_SUBMISSION": 27,
+    "maple-corp|CAD|EXTREME_AMOUNT": 131,
+    "maple-corp|CAD|FREQUENCY_BURST": 84,
+    "maple-corp|CAD|NONE": 8062,
+    "maple-corp|CAD|RARE_MERCHANT": 84,
+    "maple-corp|CAD|REPEAT_SUBMISSION": 29,
+    "nordlicht-gmbh|EUR|EXTREME_AMOUNT": 111,
+    "nordlicht-gmbh|EUR|FREQUENCY_BURST": 38,
+    "nordlicht-gmbh|EUR|NONE": 5749,
+    "nordlicht-gmbh|EUR|RARE_MERCHANT": 58,
+    "nordlicht-gmbh|EUR|REPEAT_SUBMISSION": 33,
+    "thames-partners|GBP|EXTREME_AMOUNT": 52,
+    "thames-partners|GBP|FREQUENCY_BURST": 61,
+    "thames-partners|GBP|NONE": 3467,
+    "thames-partners|GBP|RARE_MERCHANT": 29,
+    "thames-partners|GBP|REPEAT_SUBMISSION": 7
+  },
+  "datasetId": "sg-synth-1-s42-299a7454",
+  "files": [
+    {
+      "bytes": 4086188,
+      "name": "expenses.csv",
+      "rows": 24000,
+      "sha256": "61ae262ea92669afa14c04802d2f12b1b7873c1945a0bc6c1c72f38ca61977d7"
+    },
+    {
+      "bytes": 969955,
+      "name": "labels.csv",
+      "rows": 24000,
+      "sha256": "b269f976472e1af326a5c9af8b268ea97c68982a0bd9fa3ea81e88955f6afef4"
+    },
+    {
+      "bytes": 844136,
+      "name": "generator_truth.csv",
+      "rows": 24000,
+      "sha256": "55418ed8453ab2c2b833b4b046ab0c0fc06ca78179a91e46d34910c167922082"
+    },
+    {
+      "bytes": 19497,
+      "name": "employees.csv",
+      "rows": 370,
+      "sha256": "7dc08de2c3b674f1ce1d48e098cef6390790592dcf651cedc27322be9f893801"
+    },
+    {
+      "bytes": 228689,
+      "name": "merchants.csv",
+      "rows": 4200,
+      "sha256": "e15ec4736003a92e1ab89e7c072de2dac4412eb861d1bed78f0e2fd21a0dbad5"
+    },
+    {
+      "bytes": 825,
+      "name": "tenants.json",
+      "rows": null,
+      "sha256": "da038a6dc77e8977071a4ddae97f7097e14be97be3fac97187e594e410cac82b"
+    },
+    {
+      "bytes": 1056075,
+      "name": "seed/app_seed_fixture.json",
+      "rows": null,
+      "sha256": "bff566dff2cc9135c25dbee33dad6ed44c9c9e8614cabd5b1a46d8205522b4d5"
+    }
+  ],
+  "generatorVersion": "sg-synth-1",
+  "note": "SYNTHETIC data. Labels mean simulated anomaly, never fraud. createdAt omitted so outputs are byte-reproducible.",
+  "numpyVersion": "2.5.5",
+  "params": {
+    "burnInDays": 45,
+    "days": 730,
+    "minPerSegment": 10,
+    "periodStart": "2024-11-01",
+    "rates": {
+      "burst": 0.01,
+      "extreme": 0.016,
+      "rare": 0.01,
+      "repeat": 0.004
+    },
+    "rows": 24000,
+    "seedExpenses": 2000,
+    "streams": [
+      "tenants",
+      "employees",
+      "merchants",
+      "normal",
+      "anomaly_extreme",
+      "anomaly_burst",
+      "anomaly_rare_merchant",
+      "anomaly_repeat",
+      "ids"
+    ],
+    "tenants": [
+      {
+        "currency": "CAD",
+        "employees": 120,
+        "scale": 1.0,
+        "slug": "maple-corp",
+        "weight": 0.35
+      },
+      {
+        "currency": "EUR",
+        "employees": 90,
+        "scale": 0.7,
+        "slug": "nordlicht-gmbh",
+        "weight": 0.25
+      },
+      {
+        "currency": "USD",
+        "employees": 100,
+        "scale": 0.75,
+        "slug": "lakeside-llc",
+        "weight": 0.25
+      },
+      {
+        "currency": "GBP",
+        "employees": 60,
+        "scale": 0.6,
+        "slug": "thames-partners",
+        "weight": 0.15
+      }
+    ]
+  },
+  "plannedSplit": {
+    "fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "trainEndsBefore": "2026-03-30T23:43:28Z",
+    "validationEndsBefore": "2026-07-13T14:43:06Z"
+  },
+  "prevalence": 0.040125,
+  "rows": 24000,
+  "seed": 42,
+  "synthetic": true
+}

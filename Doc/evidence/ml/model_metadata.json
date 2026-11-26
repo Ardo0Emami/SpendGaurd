@@ -1,0 +1,281 @@
+{
+  "artifactFormat": "sgm-1",
+  "categories": [
+    "HOTEL",
+    "MEALS",
+    "AIRFARE",
+    "GROUND_TRANSPORT",
+    "OFFICE_SUPPLIES",
+    "OTHER"
+  ],
+  "constants": {
+    "EMP_CAP": 300,
+    "EMP_WINDOW_DAYS": 180,
+    "MAD_FLOOR": 0.05,
+    "MIN_PEER": 10,
+    "PEER_CAP": 500,
+    "PEER_WINDOW_DAYS": 365,
+    "SUFF_EMP": 5,
+    "SUFF_EMP_CAT": 3,
+    "SUFF_PEER": 30,
+    "SUFF_TENANT_STATS": 200,
+    "TENANT_MERCHANT_WINDOW_DAYS": 180,
+    "Z_CLIP": 10.0
+  },
+  "createdAt": "2026-11-26T00:59:02Z",
+  "dataset": {
+    "contentSha256": "299a7454acf8db324df1ed831ef66b58a0544a5b8c3175f673f22a57d7ec049f",
+    "datasetId": "sg-synth-1-s42-299a7454",
+    "generatorVersion": "sg-synth-1",
+    "runId": "sg-synth-1-s42-r7",
+    "seed": 42,
+    "selectionSha256": "60ee66532434db9e8a3a3ad03ee9d4fa4a629b2dcfc189acd68c8731991d8ff5"
+  },
+  "featureNames": [
+    "log_amount",
+    "amount_robust_z_peer",
+    "amount_peer_percentile",
+    "peer_n_log",
+    "emp_cat_amount_ratio",
+    "emp_cnt_3d",
+    "emp_cnt_7d",
+    "emp_cnt_30d",
+    "days_since_last_emp_record",
+    "merchant_new_for_employee",
+    "emp_merchant_count",
+    "merchant_tenant_log_rarity",
+    "same_amount_repeat_30d",
+    "same_amount_merchant_repeat_30d",
+    "day_of_week",
+    "is_weekend",
+    "cat_HOTEL",
+    "cat_MEALS",
+    "cat_AIRFARE",
+    "cat_GROUND_TRANSPORT",
+    "cat_OFFICE_SUPPLIES",
+    "cat_OTHER",
+    "cat_UNSEEN",
+    "peer_sufficient",
+    "emp_history_sufficient",
+    "emp_cat_sufficient",
+    "tenant_stats_sufficient"
+  ],
+  "featureSchemaVersion": "fs-v1",
+  "gitCommit": "47401e6892a4d9176c6cbe4db1e0e7a81fb7ee4f",
+  "isProbability": false,
+  "libraries": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "python": "3.13.3",
+    "scikit-learn": "1.9.1",
+    "spendguard_features": "1.0.0"
+  },
+  "metrics": {
+    "label": "SYNTHETIC data",
+    "perTypeRecallTest": {
+      "EXTREME_AMOUNT": {
+        "medianScore": 0.9591020306445539,
+        "n": 58,
+        "recall": 0.8275862068965517
+      },
+      "FREQUENCY_BURST": {
+        "medianScore": 0.7710252148553294,
+        "n": 50,
+        "recall": 0.2
+      },
+      "RARE_MERCHANT": {
+        "medianScore": 0.9294476693976326,
+        "n": 33,
+        "recall": 0.696969696969697
+      },
+      "REPEAT_SUBMISSION": {
+        "medianScore": 0.9909314780393876,
+        "n": 16,
+        "recall": 0.8125
+      }
+    },
+    "test": {
+      "confusion": {
+        "fn": 63,
+        "fp": 55,
+        "tn": 3388,
+        "tp": 94
+      },
+      "f1": 0.6143790849673203,
+      "flagRate": 0.04138888888888889,
+      "fpr": 0.01597444089456869,
+      "n": 3600,
+      "noSkillPrAuc": 0.043611111111111114,
+      "positives": 157,
+      "prAuc": 0.6550258171907243,
+      "precision": 0.6308724832214765,
+      "prevalence": 0.043611111111111114,
+      "recall": 0.5987261146496815,
+      "rocAuc": 0.9630469650412266,
+      "specificity": 0.9840255591054313,
+      "threshold": 0.9071098516916102
+    },
+    "validation": {
+      "confusion": {
+        "fn": 69,
+        "fp": 67,
+        "tn": 3369,
+        "tp": 95
+      },
+      "f1": 0.5828220858895705,
+      "flagRate": 0.045,
+      "fpr": 0.01949941792782305,
+      "n": 3600,
+      "noSkillPrAuc": 0.04555555555555556,
+      "positives": 164,
+      "prAuc": 0.6348513571362099,
+      "precision": 0.5864197530864198,
+      "prevalence": 0.04555555555555556,
+      "recall": 0.5792682926829268,
+      "rocAuc": 0.9633108194440502,
+      "specificity": 0.9805005820721769,
+      "threshold": 0.9071098516916102
+    }
+  },
+  "modelSha256": "a302c4e33d8c21d3ab0ced76176c6167341c700938224a3168519ce01c641b44",
+  "modelType": "hgb",
+  "modelVersion": "hgb-2026.11.1",
+  "preprocessing": {
+    "madFloor": 0.05,
+    "missingHistory": "documented defaults in 08 3.3; flags features carry evidence quality",
+    "scoreNormalizer": "none (uncalibrated classifier score)",
+    "zClip": 10.0
+  },
+  "referenceDistribution": {
+    "features": {
+      "amount_robust_z_peer": {
+        "edges": [
+          -1.273327800620922,
+          -0.8764195043597002,
+          -0.6115908453499614,
+          -0.33572388522848773,
+          -0.10322296914625408,
+          0.1362339962966561,
+          0.3866254459380871,
+          0.62103980170259,
+          0.9190542169022949,
+          1.3344472586019516
+        ],
+        "proportions": [
+          0.09111111111111111,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09111111111111111,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09111111111111111
+        ]
+      },
+      "emp_cat_amount_ratio": {
+        "edges": [
+          0.4996819702599216,
+          0.6828710244775816,
+          0.8689242166041461,
+          1.0,
+          1.165851548005718,
+          1.472181811658725,
+          2.011860415021818
+        ],
+        "proportions": [
+          0.09111111111111111,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.3902777777777778,
+          0.06416666666666666,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09111111111111111
+        ]
+      },
+      "emp_cnt_7d": {
+        "edges": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ],
+        "proportions": [
+          0.5025,
+          0.27305555555555555,
+          0.10916666666666666,
+          0.05305555555555556,
+          0.06222222222222222
+        ]
+      },
+      "merchant_tenant_log_rarity": {
+        "edges": [
+          1.678447885306042,
+          2.0392493092132304,
+          2.151287858169845,
+          2.7705530445020683,
+          2.9134140687503574,
+          3.4193894701252985,
+          3.7627601586069694,
+          4.314222071828703,
+          5.0303036742660545,
+          6.111063747368439
+        ],
+        "proportions": [
+          0.09111111111111111,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09111111111111111,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09083333333333334,
+          0.09111111111111111
+        ]
+      }
+    },
+    "n": 3600,
+    "score": {
+      "edges": [
+        0.006329275314286845,
+        0.009094112645145739,
+        0.011769335934336265,
+        0.015104905952075974,
+        0.01881309729312167,
+        0.02420522471594073,
+        0.03239526750540936,
+        0.049577577189584617,
+        0.19127272109814308,
+        0.7312594289645937
+      ],
+      "proportions": [
+        0.09111111111111111,
+        0.09083333333333334,
+        0.09083333333333334,
+        0.09083333333333334,
+        0.09083333333333334,
+        0.09111111111111111,
+        0.09083333333333334,
+        0.09083333333333334,
+        0.09083333333333334,
+        0.09083333333333334,
+        0.09111111111111111
+      ]
+    },
+    "split": "validation"
+  },
+  "riskLevels": {
+    "ELEVATED": "score >= threshold",
+    "LOW": "score < threshold"
+  },
+  "scoreSemantics": "CLASSIFIER_SCORE_UNCALIBRATED",
+  "synthetic": true,
+  "threshold": 0.9071098516916102,
+  "thresholdCriterion": "MAX_F1_FPR_LE_0.05",
+  "thresholdQuality": "OK"
+}

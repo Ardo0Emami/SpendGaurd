@@ -29,3 +29,5 @@ ml/data/generated/
 ml/artifacts/
 models/*
 !models/.gitkeep
+ml/runs/
+ml/data/

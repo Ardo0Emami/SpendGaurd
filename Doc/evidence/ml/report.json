@@ -1,0 +1,1582 @@
+{
+  "candidates": {
+    "hgb": {
+      "ci": {
+        "f1": [
+          0.5441184845778485,
+          0.6734149716341498
+        ],
+        "prAuc": [
+          0.5748876289784721,
+          0.7270786251652482
+        ],
+        "resamples": 1000
+      },
+      "coldStart": {
+        "flagRate": 0.027777777777777776,
+        "fpr": 0.02857142857142857,
+        "n": 72,
+        "positives": 2,
+        "recall": 0.0
+      },
+      "config": {
+        "early_stopping": false,
+        "grid": [
+          {
+            "class_weight": null,
+            "l2_regularization": 0.0,
+            "learning_rate": 0.05,
+            "max_iter": 150,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.604276753482887
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 0.0,
+            "learning_rate": 0.05,
+            "max_iter": 150,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.6252995341408432
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_iter": 150,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.6027054749125419
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_iter": 150,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.6348513571362099
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 0.0,
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.5936833574603636
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 0.0,
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.611163190994589
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.5839073344273207
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.6107174578604108
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 0.0,
+            "learning_rate": 0.05,
+            "max_iter": 150,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5972359817511523
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 0.0,
+            "learning_rate": 0.05,
+            "max_iter": 150,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.6013728213538085
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_iter": 150,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5977063421196387
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_iter": 150,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.6175094143987714
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 0.0,
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5852849934909516
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 0.0,
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.586390929050564
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5833545423989346
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 1.0,
+            "learning_rate": 0.05,
+            "max_iter": 300,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5967435373358819
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 0.0,
+            "learning_rate": 0.1,
+            "max_iter": 150,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.570781895411718
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 0.0,
+            "learning_rate": 0.1,
+            "max_iter": 150,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.5990495753742048
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 1.0,
+            "learning_rate": 0.1,
+            "max_iter": 150,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.5909395654120818
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 1.0,
+            "learning_rate": 0.1,
+            "max_iter": 150,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.6079577229946584
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 0.0,
+            "learning_rate": 0.1,
+            "max_iter": 300,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.5601674787464511
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 0.0,
+            "learning_rate": 0.1,
+            "max_iter": 300,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.585491212771108
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 1.0,
+            "learning_rate": 0.1,
+            "max_iter": 300,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.5851532872995011
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 1.0,
+            "learning_rate": 0.1,
+            "max_iter": 300,
+            "max_leaf_nodes": 15,
+            "valPrAuc": 0.5865982931655421
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 0.0,
+            "learning_rate": 0.1,
+            "max_iter": 150,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5822477063262559
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 0.0,
+            "learning_rate": 0.1,
+            "max_iter": 150,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5799694464925076
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 1.0,
+            "learning_rate": 0.1,
+            "max_iter": 150,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5690258250639999
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 1.0,
+            "learning_rate": 0.1,
+            "max_iter": 150,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5978705176557252
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 0.0,
+            "learning_rate": 0.1,
+            "max_iter": 300,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.580729926592164
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 0.0,
+            "learning_rate": 0.1,
+            "max_iter": 300,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5630605111633294
+          },
+          {
+            "class_weight": null,
+            "l2_regularization": 1.0,
+            "learning_rate": 0.1,
+            "max_iter": 300,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5661010921658629
+          },
+          {
+            "class_weight": "balanced",
+            "l2_regularization": 1.0,
+            "learning_rate": 0.1,
+            "max_iter": 300,
+            "max_leaf_nodes": 31,
+            "valPrAuc": 0.5827121621365301
+          }
+        ],
+        "random_state": 7,
+        "winner": {
+          "class_weight": "balanced",
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 150,
+          "max_leaf_nodes": 15
+        }
+      },
+      "fprByCategory": {
+        "AIRFARE": {
+          "fpr": 0.014218009478672985,
+          "negatives": 211
+        },
+        "GROUND_TRANSPORT": {
+          "fpr": 0.013303769401330377,
+          "negatives": 902
+        },
+        "HOTEL": {
+          "fpr": 0.02708803611738149,
+          "negatives": 443
+        },
+        "MEALS": {
+          "fpr": 0.013432835820895522,
+          "negatives": 1340
+        },
+        "OFFICE_SUPPLIES": {
+          "fpr": 0.018957345971563982,
+          "negatives": 422
+        },
+        "OTHER": {
+          "fpr": 0.016,
+          "negatives": 125
+        }
+      },
+      "fprByTenant": {
+        "lakeside-llc": {
+          "fpr": 0.015945330296127564,
+          "negatives": 878
+        },
+        "maple-corp": {
+          "fpr": 0.015584415584415584,
+          "negatives": 1155
+        },
+        "nordlicht-gmbh": {
+          "fpr": 0.022099447513812154,
+          "negatives": 905
+        },
+        "thames-partners": {
+          "fpr": 0.005940594059405941,
+          "negatives": 505
+        }
+      },
+      "operatingPoints": [
+        {
+          "f1": 0.5378787878787878,
+          "flagRate": 0.027777777777777776,
+          "fpr": 0.008440046565774156,
+          "fprTarget": 0.01,
+          "precision": 0.71,
+          "recall": 0.4329268292682927,
+          "threshold": 0.9415435820542315
+        },
+        {
+          "f1": 0.5828220858895705,
+          "flagRate": 0.045,
+          "fpr": 0.01949941792782305,
+          "fprTarget": 0.02,
+          "precision": 0.5864197530864198,
+          "recall": 0.5792682926829268,
+          "threshold": 0.9071098516916102
+        },
+        {
+          "f1": 0.5828220858895705,
+          "flagRate": 0.045,
+          "fpr": 0.01949941792782305,
+          "fprTarget": 0.05,
+          "precision": 0.5864197530864198,
+          "recall": 0.5792682926829268,
+          "threshold": 0.9071098516916102
+        },
+        {
+          "f1": 0.5828220858895705,
+          "flagRate": 0.045,
+          "fpr": 0.01949941792782305,
+          "fprTarget": 0.1,
+          "precision": 0.5864197530864198,
+          "recall": 0.5792682926829268,
+          "threshold": 0.9071098516916102
+        },
+        {
+          "f1": 0.5828220858895705,
+          "flagRate": 0.045,
+          "fpr": 0.01949941792782305,
+          "fprTarget": null,
+          "precision": 0.5864197530864198,
+          "recall": 0.5792682926829268,
+          "threshold": 0.9071098516916102
+        }
+      ],
+      "perType": {
+        "EXTREME_AMOUNT": {
+          "medianScore": 0.9591020306445539,
+          "n": 58,
+          "recall": 0.8275862068965517
+        },
+        "FREQUENCY_BURST": {
+          "medianScore": 0.7710252148553294,
+          "n": 50,
+          "recall": 0.2
+        },
+        "RARE_MERCHANT": {
+          "medianScore": 0.9294476693976326,
+          "n": 33,
+          "recall": 0.696969696969697
+        },
+        "REPEAT_SUBMISSION": {
+          "medianScore": 0.9909314780393876,
+          "n": 16,
+          "recall": 0.8125
+        }
+      },
+      "test": {
+        "confusion": {
+          "fn": 63,
+          "fp": 55,
+          "tn": 3388,
+          "tp": 94
+        },
+        "f1": 0.6143790849673203,
+        "flagRate": 0.04138888888888889,
+        "fpr": 0.01597444089456869,
+        "n": 3600,
+        "noSkillPrAuc": 0.043611111111111114,
+        "positives": 157,
+        "prAuc": 0.6550258171907243,
+        "precision": 0.6308724832214765,
+        "prevalence": 0.043611111111111114,
+        "recall": 0.5987261146496815,
+        "rocAuc": 0.9630469650412266,
+        "specificity": 0.9840255591054313,
+        "threshold": 0.9071098516916102
+      },
+      "threshold": 0.9071098516916102,
+      "thresholdQuality": "OK",
+      "validation": {
+        "confusion": {
+          "fn": 69,
+          "fp": 67,
+          "tn": 3369,
+          "tp": 95
+        },
+        "f1": 0.5828220858895705,
+        "flagRate": 0.045,
+        "fpr": 0.01949941792782305,
+        "n": 3600,
+        "noSkillPrAuc": 0.04555555555555556,
+        "positives": 164,
+        "prAuc": 0.6348513571362099,
+        "precision": 0.5864197530864198,
+        "prevalence": 0.04555555555555556,
+        "recall": 0.5792682926829268,
+        "rocAuc": 0.9633108194440502,
+        "specificity": 0.9805005820721769,
+        "threshold": 0.9071098516916102
+      }
+    },
+    "iforest": {
+      "ci": {
+        "f1": [
+          0.1872799759289905,
+          0.31250958588957056
+        ],
+        "prAuc": [
+          0.13229395281508505,
+          0.2205479183399984
+        ],
+        "resamples": 1000
+      },
+      "coldStart": {
+        "flagRate": 0.19444444444444445,
+        "fpr": 0.18571428571428572,
+        "n": 72,
+        "positives": 2,
+        "recall": 0.5
+      },
+      "config": {
+        "contamination": "auto",
+        "fit": "train features, no labels",
+        "max_samples": 256,
+        "n_estimators": 300,
+        "random_state": 7
+      },
+      "fprByCategory": {
+        "AIRFARE": {
+          "fpr": 0.08056872037914692,
+          "negatives": 211
+        },
+        "GROUND_TRANSPORT": {
+          "fpr": 0.022172949002217297,
+          "negatives": 902
+        },
+        "HOTEL": {
+          "fpr": 0.0654627539503386,
+          "negatives": 443
+        },
+        "MEALS": {
+          "fpr": 0.018656716417910446,
+          "negatives": 1340
+        },
+        "OFFICE_SUPPLIES": {
+          "fpr": 0.03317535545023697,
+          "negatives": 422
+        },
+        "OTHER": {
+          "fpr": 0.12,
+          "negatives": 125
+        }
+      },
+      "fprByTenant": {
+        "lakeside-llc": {
+          "fpr": 0.04783599088838269,
+          "negatives": 878
+        },
+        "maple-corp": {
+          "fpr": 0.0354978354978355,
+          "negatives": 1155
+        },
+        "nordlicht-gmbh": {
+          "fpr": 0.015469613259668509,
+          "negatives": 905
+        },
+        "thames-partners": {
+          "fpr": 0.04554455445544554,
+          "negatives": 505
+        }
+      },
+      "operatingPoints": [
+        {
+          "f1": 0.0784313725490196,
+          "flagRate": 0.011111111111111112,
+          "fpr": 0.009313154831199068,
+          "fprTarget": 0.01,
+          "precision": 0.2,
+          "recall": 0.04878048780487805,
+          "threshold": 0.9571834754065311
+        },
+        {
+          "f1": 0.145748987854251,
+          "flagRate": 0.023055555555555555,
+          "fpr": 0.01891734575087311,
+          "fprTarget": 0.02,
+          "precision": 0.21686746987951808,
+          "recall": 0.10975609756097561,
+          "threshold": 0.9427022318377215
+        },
+        {
+          "f1": 0.2116991643454039,
+          "flagRate": 0.05416666666666667,
+          "fpr": 0.04569266589057043,
+          "fprTarget": 0.05,
+          "precision": 0.19487179487179487,
+          "recall": 0.23170731707317074,
+          "threshold": 0.9098769553003939
+        },
+        {
+          "f1": 0.2116991643454039,
+          "flagRate": 0.05416666666666667,
+          "fpr": 0.04569266589057043,
+          "fprTarget": 0.1,
+          "precision": 0.19487179487179487,
+          "recall": 0.23170731707317074,
+          "threshold": 0.9098769553003939
+        },
+        {
+          "f1": 0.2116991643454039,
+          "flagRate": 0.05416666666666667,
+          "fpr": 0.04569266589057043,
+          "fprTarget": null,
+          "precision": 0.19487179487179487,
+          "recall": 0.23170731707317074,
+          "threshold": 0.9098769553003939
+        }
+      ],
+      "perType": {
+        "EXTREME_AMOUNT": {
+          "medianScore": 0.8178120818130552,
+          "n": 58,
+          "recall": 0.15517241379310345
+        },
+        "FREQUENCY_BURST": {
+          "medianScore": 0.8653820867127587,
+          "n": 50,
+          "recall": 0.38
+        },
+        "RARE_MERCHANT": {
+          "medianScore": 0.46304280374266127,
+          "n": 33,
+          "recall": 0.12121212121212122
+        },
+        "REPEAT_SUBMISSION": {
+          "medianScore": 0.915061963999567,
+          "n": 16,
+          "recall": 0.5
+        }
+      },
+      "test": {
+        "confusion": {
+          "fn": 117,
+          "fp": 120,
+          "tn": 3323,
+          "tp": 40
+        },
+        "f1": 0.25236593059936907,
+        "flagRate": 0.044444444444444446,
+        "fpr": 0.03485332558814987,
+        "n": 3600,
+        "noSkillPrAuc": 0.043611111111111114,
+        "positives": 157,
+        "prAuc": 0.16903405513385694,
+        "precision": 0.25,
+        "prevalence": 0.043611111111111114,
+        "recall": 0.25477707006369427,
+        "rocAuc": 0.8098162800549809,
+        "specificity": 0.9651466744118501,
+        "threshold": 0.9098769553003939
+      },
+      "threshold": 0.9098769553003939,
+      "thresholdQuality": "OK",
+      "validation": {
+        "confusion": {
+          "fn": 126,
+          "fp": 157,
+          "tn": 3279,
+          "tp": 38
+        },
+        "f1": 0.2116991643454039,
+        "flagRate": 0.05416666666666667,
+        "fpr": 0.04569266589057043,
+        "n": 3600,
+        "noSkillPrAuc": 0.04555555555555556,
+        "positives": 164,
+        "prAuc": 0.14541858799942012,
+        "precision": 0.19487179487179487,
+        "prevalence": 0.04555555555555556,
+        "recall": 0.23170731707317074,
+        "rocAuc": 0.7860086175075953,
+        "specificity": 0.9543073341094296,
+        "threshold": 0.9098769553003939
+      }
+    },
+    "zbase": {
+      "ci": {
+        "f1": [
+          0.25407777936860193,
+          0.4016402016599218
+        ],
+        "prAuc": [
+          0.19137227491721578,
+          0.33904778329240676
+        ],
+        "resamples": 1000
+      },
+      "coldStart": {
+        "flagRate": 0.041666666666666664,
+        "fpr": 0.02857142857142857,
+        "n": 72,
+        "positives": 2,
+        "recall": 0.5
+      },
+      "config": {
+        "rule": "min(|amount_robust_z_peer|/10, 1)"
+      },
+      "fprByCategory": {
+        "AIRFARE": {
+          "fpr": 0.023696682464454975,
+          "negatives": 211
+        },
+        "GROUND_TRANSPORT": {
+          "fpr": 0.013303769401330377,
+          "negatives": 902
+        },
+        "HOTEL": {
+          "fpr": 0.022573363431151242,
+          "negatives": 443
+        },
+        "MEALS": {
+          "fpr": 0.009701492537313432,
+          "negatives": 1340
+        },
+        "OFFICE_SUPPLIES": {
+          "fpr": 0.0071090047393364926,
+          "negatives": 422
+        },
+        "OTHER": {
+          "fpr": 0.024,
+          "negatives": 125
+        }
+      },
+      "fprByTenant": {
+        "lakeside-llc": {
+          "fpr": 0.01366742596810934,
+          "negatives": 878
+        },
+        "maple-corp": {
+          "fpr": 0.006926406926406926,
+          "negatives": 1155
+        },
+        "nordlicht-gmbh": {
+          "fpr": 0.017679558011049725,
+          "negatives": 905
+        },
+        "thames-partners": {
+          "fpr": 0.019801980198019802,
+          "negatives": 505
+        }
+      },
+      "operatingPoints": [
+        {
+          "f1": 0.38524590163934425,
+          "flagRate": 0.022222222222222223,
+          "fpr": 0.00960419091967404,
+          "fprTarget": 0.01,
+          "precision": 0.5875,
+          "recall": 0.2865853658536585,
+          "threshold": 0.24794909860819767
+        },
+        {
+          "f1": 0.3875968992248062,
+          "flagRate": 0.026111111111111113,
+          "fpr": 0.012805587892898719,
+          "fprTarget": 0.02,
+          "precision": 0.5319148936170213,
+          "recall": 0.3048780487804878,
+          "threshold": 0.24011998781031624
+        },
+        {
+          "f1": 0.3875968992248062,
+          "flagRate": 0.026111111111111113,
+          "fpr": 0.012805587892898719,
+          "fprTarget": 0.05,
+          "precision": 0.5319148936170213,
+          "recall": 0.3048780487804878,
+          "threshold": 0.24011998781031624
+        },
+        {
+          "f1": 0.3875968992248062,
+          "flagRate": 0.026111111111111113,
+          "fpr": 0.012805587892898719,
+          "fprTarget": 0.1,
+          "precision": 0.5319148936170213,
+          "recall": 0.3048780487804878,
+          "threshold": 0.24011998781031624
+        },
+        {
+          "f1": 0.3875968992248062,
+          "flagRate": 0.026111111111111113,
+          "fpr": 0.012805587892898719,
+          "fprTarget": null,
+          "precision": 0.5319148936170213,
+          "recall": 0.3048780487804878,
+          "threshold": 0.24011998781031624
+        }
+      ],
+      "perType": {
+        "EXTREME_AMOUNT": {
+          "medianScore": 0.2606739316347181,
+          "n": 58,
+          "recall": 0.6896551724137931
+        },
+        "FREQUENCY_BURST": {
+          "medianScore": 0.06429402899303707,
+          "n": 50,
+          "recall": 0.0
+        },
+        "RARE_MERCHANT": {
+          "medianScore": 0.0822123127846796,
+          "n": 33,
+          "recall": 0.0
+        },
+        "REPEAT_SUBMISSION": {
+          "medianScore": 0.04299185322752422,
+          "n": 16,
+          "recall": 0.0
+        }
+      },
+      "test": {
+        "confusion": {
+          "fn": 117,
+          "fp": 46,
+          "tn": 3397,
+          "tp": 40
+        },
+        "f1": 0.3292181069958848,
+        "flagRate": 0.02388888888888889,
+        "fpr": 0.01336044147545745,
+        "n": 3600,
+        "noSkillPrAuc": 0.043611111111111114,
+        "positives": 157,
+        "prAuc": 0.2594889556544466,
+        "precision": 0.46511627906976744,
+        "prevalence": 0.043611111111111114,
+        "recall": 0.25477707006369427,
+        "rocAuc": 0.6982477139067359,
+        "specificity": 0.9866395585245425,
+        "threshold": 0.24011998781031624
+      },
+      "threshold": 0.24011998781031624,
+      "thresholdQuality": "OK",
+      "validation": {
+        "confusion": {
+          "fn": 114,
+          "fp": 44,
+          "tn": 3392,
+          "tp": 50
+        },
+        "f1": 0.3875968992248062,
+        "flagRate": 0.026111111111111113,
+        "fpr": 0.012805587892898719,
+        "n": 3600,
+        "noSkillPrAuc": 0.04555555555555556,
+        "positives": 164,
+        "prAuc": 0.2629973300104011,
+        "precision": 0.5319148936170213,
+        "prevalence": 0.04555555555555556,
+        "recall": 0.3048780487804878,
+        "rocAuc": 0.7473709148470995,
+        "specificity": 0.9871944121071012,
+        "threshold": 0.24011998781031624
+      }
+    }
+  },
+  "dataset": {
+    "anomalies": 963,
+    "contentSha256": "299a7454acf8db324df1ed831ef66b58a0544a5b8c3175f673f22a57d7ec049f",
+    "datasetId": "sg-synth-1-s42-299a7454",
+    "prevalence": 0.040125,
+    "rows": 24000,
+    "seed": 42
+  },
+  "errorAnalysis": {
+    "dominantGroupFlag": [
+      "AMOUNT_VS_PEERS"
+    ],
+    "falseNegativesByType": {
+      "EXTREME_AMOUNT": 10,
+      "FREQUENCY_BURST": 40,
+      "RARE_MERCHANT": 10,
+      "REPEAT_SUBMISSION": 3
+    },
+    "falsePositiveCauses": {
+      "natural lognormal amount tail": 12,
+      "normal trip cluster / busy days": 6,
+      "other": 13,
+      "recurring identical spend": 2,
+      "tail merchant": 22
+    },
+    "falsePositiveTotal": 55,
+    "permutationBasePrAuc": 0.6550258171907243,
+    "permutationImportance": {
+      "ACTIVITY_FREQUENCY": {
+        "prAucDrop": 0.15453139483420178,
+        "shareOfPrAuc": 0.23591649485963204
+      },
+      "AMOUNT_VS_PEERS": {
+        "prAucDrop": 0.4196031364214822,
+        "shareOfPrAuc": 0.6405902262311992
+      },
+      "CATEGORY": {
+        "prAucDrop": 0.011413295863723008,
+        "shareOfPrAuc": 0.017424192396984242
+      },
+      "EMPLOYEE_AMOUNT_HISTORY": {
+        "prAucDrop": 0.012781437564300502,
+        "shareOfPrAuc": 0.01951287602543294
+      },
+      "MERCHANT_NOVELTY": {
+        "prAucDrop": 0.14723875909964784,
+        "shareOfPrAuc": 0.22478313867249639
+      },
+      "REPEATED_AMOUNT": {
+        "prAucDrop": 0.1475696970394066,
+        "shareOfPrAuc": 0.22528836752160966
+      },
+      "TIMING": {
+        "prAucDrop": 0.009712077122592736,
+        "shareOfPrAuc": 0.014827014245401665
+      }
+    },
+    "topFalseNegatives": [
+      {
+        "features": {
+          "amount_peer_percentile": 0.066,
+          "amount_robust_z_peer": -1.5884734376414626,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 3.751854253275325,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "duplicate not distinguished from recurring identical spend (same-amount repeats 30d=0)",
+        "recordId": "87f07f3d74916d2a0653696d4136e0f0",
+        "score": 0.009147064772288913,
+        "type": "REPEAT_SUBMISSION"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.104,
+          "amount_robust_z_peer": -1.3087213527134949,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 2.810111161562871,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=0, 7d=0); legitimate trip clusters look the same",
+        "recordId": "4bfe4a6723afda8a995af9f151996438",
+        "score": 0.011382330864089841,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.64,
+          "amount_robust_z_peer": 0.40418592744650894,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 1.6414943285502166,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "duplicate not distinguished from recurring identical spend (same-amount repeats 30d=0)",
+        "recordId": "f23110f96e7a71cc4f8736b9ccf15c39",
+        "score": 0.013665541638360262,
+        "type": "REPEAT_SUBMISSION"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.5072164948453608,
+          "amount_robust_z_peer": 0.04247623289305083,
+          "emp_cnt_3d": 1.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 3.0380077567022292,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=1, 7d=1); legitimate trip clusters look the same",
+        "recordId": "8de2517003d8d45db92736398a4402e0",
+        "score": 0.045917075689124245,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.624,
+          "amount_robust_z_peer": 0.2197056458899328,
+          "emp_cnt_3d": 1.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 1.674613985394351,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "duplicate not distinguished from recurring identical spend (same-amount repeats 30d=0)",
+        "recordId": "32968e5971456834525aa485dfb901b1",
+        "score": 0.04842930815629397,
+        "type": "REPEAT_SUBMISSION"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.954,
+          "amount_robust_z_peer": 1.5839659675915696,
+          "emp_cnt_3d": 2.0,
+          "emp_cnt_7d": 2.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 5.304015387662674,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=2, 7d=2); legitimate trip clusters look the same",
+        "recordId": "d4cc5bdac0cb311fc7d24d59f4e98674",
+        "score": 0.16921000268327607,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.894,
+          "amount_robust_z_peer": 1.2335337190667168,
+          "emp_cnt_3d": 2.0,
+          "emp_cnt_7d": 3.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 2.8395715427987085,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=2, 7d=3); legitimate trip clusters look the same",
+        "recordId": "d1ed2d53e7b03862d10108dae880b493",
+        "score": 0.20110140651765532,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.72,
+          "amount_robust_z_peer": 0.6028957307986114,
+          "emp_cnt_3d": 2.0,
+          "emp_cnt_7d": 2.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 4.248495242049359,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=2, 7d=2); legitimate trip clusters look the same",
+        "recordId": "1253917ec66db79bd49a5a5ee7726ce5",
+        "score": 0.2437841128702452,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.352,
+          "amount_robust_z_peer": -0.35721676968189653,
+          "emp_cnt_3d": 2.0,
+          "emp_cnt_7d": 2.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 7.653020413804189,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=2, 7d=2); legitimate trip clusters look the same",
+        "recordId": "4b1b77613d8c03f39e904d624b67283e",
+        "score": 0.3268280150982375,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.558,
+          "amount_robust_z_peer": 0.1805719175037852,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 7.29641326877392,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "amount near the peer middle (percentile 0.56); rarity 7.3 alone is ambiguous (2.5% of normals use tail merchants)",
+        "recordId": "35a5c2d98a5ecc426f415fbdde5fdf76",
+        "score": 0.3308861006216318,
+        "type": "RARE_MERCHANT"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.1026694045174538,
+          "amount_robust_z_peer": -1.2502493537934085,
+          "emp_cnt_3d": 3.0,
+          "emp_cnt_7d": 3.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 2.1206271064640485,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=3, 7d=3); legitimate trip clusters look the same",
+        "recordId": "1a98e58c34bf7e4a27d753334dc89eea",
+        "score": 0.35640768711966603,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.174,
+          "amount_robust_z_peer": -0.8329255203276382,
+          "emp_cnt_3d": 4.0,
+          "emp_cnt_7d": 4.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 2.107952774662207,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=4, 7d=4); legitimate trip clusters look the same",
+        "recordId": "d373ade0ac379f9f1dab3dedbb60865f",
+        "score": 0.4218822205971463,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.784,
+          "amount_robust_z_peer": 0.8033781638560482,
+          "emp_cnt_3d": 3.0,
+          "emp_cnt_7d": 3.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 2.823241751460364,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=3, 7d=3); legitimate trip clusters look the same",
+        "recordId": "d97924d712e5631726834334abbe6db6",
+        "score": 0.43622570747221356,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.156,
+          "amount_robust_z_peer": -0.9433433277352504,
+          "emp_cnt_3d": 3.0,
+          "emp_cnt_7d": 3.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 1.7323907608349591,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=3, 7d=3); legitimate trip clusters look the same",
+        "recordId": "88ccf16677e275e7cc02af45dc55f717",
+        "score": 0.4381755382833384,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.316,
+          "amount_robust_z_peer": -0.4829046192248061,
+          "emp_cnt_3d": 2.0,
+          "emp_cnt_7d": 2.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 1.7376171700644296,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=2, 7d=2); legitimate trip clusters look the same",
+        "recordId": "9a891561cbb2d82991fd01d37766a64b",
+        "score": 0.45225819547346097,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.97,
+          "amount_robust_z_peer": 2.0602329107743644,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 2.133430902553763,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "amount only 2.1 robust SDs above peer median (percentile 0.970); within the plausible tail the generator samples from",
+        "recordId": "a4032256d0832066c6f875d3d3c54d4f",
+        "score": 0.47399449693316087,
+        "type": "EXTREME_AMOUNT"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.844,
+          "amount_robust_z_peer": 1.0266632721247817,
+          "emp_cnt_3d": 2.0,
+          "emp_cnt_7d": 2.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 2.8339133790865536,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=2, 7d=2); legitimate trip clusters look the same",
+        "recordId": "c5c0cc85cafe4f1cd11b971cf274932d",
+        "score": 0.5327119539118479,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.972,
+          "amount_robust_z_peer": 1.9818311561654118,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 4.959341999708705,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "amount only 2.0 robust SDs above peer median (percentile 0.972); within the plausible tail the generator samples from",
+        "recordId": "da231aeeac1b51f0c4f23f9fe5208ba9",
+        "score": 0.6034558635777509,
+        "type": "EXTREME_AMOUNT"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.51,
+          "amount_robust_z_peer": 0.03250830927639973,
+          "emp_cnt_3d": 4.0,
+          "emp_cnt_7d": 4.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 1.6094379124341003,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=4, 7d=4); legitimate trip clusters look the same",
+        "recordId": "d63e9384cf50cb94be1df90b8e2c433f",
+        "score": 0.6070247692287477,
+        "type": "FREQUENCY_BURST"
+      },
+      {
+        "features": {
+          "amount_peer_percentile": 0.7315068493150685,
+          "amount_robust_z_peer": 0.6065151462256095,
+          "emp_cnt_3d": 3.0,
+          "emp_cnt_7d": 3.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 5.86007371898257,
+          "same_amount_repeat_30d": 0.0
+        },
+        "plausibleReason": "burst record with ordinary activity counts (3d=3, 7d=3); legitimate trip clusters look the same",
+        "recordId": "e45b7d46f3ec5c27943fb7b1b3095bc3",
+        "score": 0.6570782345871358,
+        "type": "FREQUENCY_BURST"
+      }
+    ],
+    "topFalsePositives": [
+      {
+        "cause": "natural lognormal amount tail",
+        "features": {
+          "amount_peer_percentile": 1.0,
+          "amount_robust_z_peer": 3.346712821659408,
+          "emp_cnt_3d": 1.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 1.6580510384513483,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "cabc2b42eb1861796a00d6e19f454c56",
+        "score": 0.9845324056281184
+      },
+      {
+        "cause": "natural lognormal amount tail",
+        "features": {
+          "amount_peer_percentile": 0.994,
+          "amount_robust_z_peer": 3.1507400782163177,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 2.9694643467333806,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "47a7c115ccfa42ba27e4203a04d466c9",
+        "score": 0.9839287873788611
+      },
+      {
+        "cause": "natural lognormal amount tail",
+        "features": {
+          "amount_peer_percentile": 0.976,
+          "amount_robust_z_peer": 2.6695060513457447,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 3.4180611877141605,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "272c3e5b3b80da14d7dc5325055556e7",
+        "score": 0.9815571431791785
+      },
+      {
+        "cause": "natural lognormal amount tail",
+        "features": {
+          "amount_peer_percentile": 0.9946666666666667,
+          "amount_robust_z_peer": 2.712009202898919,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 4.886925639770233,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "31088819f667564c641f9f8643d84daf",
+        "score": 0.9765899408958229
+      },
+      {
+        "cause": "recurring identical spend",
+        "features": {
+          "amount_peer_percentile": 0.113,
+          "amount_robust_z_peer": -1.2114868074718403,
+          "emp_cnt_3d": 1.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 2.035620893046012,
+          "same_amount_repeat_30d": 1.0
+        },
+        "recordId": "3bb58903c6fbb5938eaffd6ebf04dc99",
+        "score": 0.9752572265799053
+      },
+      {
+        "cause": "other",
+        "features": {
+          "amount_peer_percentile": 0.9886685552407932,
+          "amount_robust_z_peer": 2.3501202608711247,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 4.690641916792129,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "a60165e985a515d4c4f3e810a6949198",
+        "score": 0.9718335713208978
+      },
+      {
+        "cause": "natural lognormal amount tail",
+        "features": {
+          "amount_peer_percentile": 0.9871794871794872,
+          "amount_robust_z_peer": 2.6871493598694602,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 4.222844378275147,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "04f03789044e3b9e23a43a4b871a08fb",
+        "score": 0.9703587211218276
+      },
+      {
+        "cause": "recurring identical spend",
+        "features": {
+          "amount_peer_percentile": 0.618,
+          "amount_robust_z_peer": 0.2950738621732479,
+          "emp_cnt_3d": 2.0,
+          "emp_cnt_7d": 2.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 2.051341035213855,
+          "same_amount_repeat_30d": 1.0
+        },
+        "recordId": "ee5cc86ae1cec08f6f02189e780a1b52",
+        "score": 0.9651033296466476
+      },
+      {
+        "cause": "natural lognormal amount tail",
+        "features": {
+          "amount_peer_percentile": 0.998,
+          "amount_robust_z_peer": 2.8278864834576587,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 1.6752511310036722,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "35dd79e3c0a4518732a51b59e90ef650",
+        "score": 0.9648204501093868
+      },
+      {
+        "cause": "natural lognormal amount tail",
+        "features": {
+          "amount_peer_percentile": 0.974,
+          "amount_robust_z_peer": 2.5105304800572634,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 2.1118410698253944,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "20c29b19f0c155b6bb61511a0a3129be",
+        "score": 0.9593730679443159
+      },
+      {
+        "cause": "tail merchant",
+        "features": {
+          "amount_peer_percentile": 0.73,
+          "amount_robust_z_peer": 0.6652730699353354,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 7.624130585661289,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "eebc4618fb0eacb5bb835f481ca3b2fc",
+        "score": 0.9568534478170265
+      },
+      {
+        "cause": "other",
+        "features": {
+          "amount_peer_percentile": 0.978,
+          "amount_robust_z_peer": 2.2901188323450214,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 1.6276386170809467,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "f9fa9da4ea3231d1a37e07990bef6624",
+        "score": 0.9562820628087472
+      },
+      {
+        "cause": "natural lognormal amount tail",
+        "features": {
+          "amount_peer_percentile": 1.0,
+          "amount_robust_z_peer": 2.6216198210696877,
+          "emp_cnt_3d": 1.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 3.902219005331525,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "7a0fb0c9175bd33a85fe90874d489995",
+        "score": 0.9561794388884087
+      },
+      {
+        "cause": "tail merchant",
+        "features": {
+          "amount_peer_percentile": 0.91,
+          "amount_robust_z_peer": 1.3339985526495763,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 7.317212408359839,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "20738d2403668591672c393d3cba5c06",
+        "score": 0.9545084121369164
+      },
+      {
+        "cause": "other",
+        "features": {
+          "amount_peer_percentile": 0.988,
+          "amount_robust_z_peer": 2.4953713278627867,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 0.0,
+          "merchant_tenant_log_rarity": 3.2364974262180204,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "9a6b2cea6340f71f2fc202fa72d74b98",
+        "score": 0.95203271912883
+      },
+      {
+        "cause": "tail merchant",
+        "features": {
+          "amount_peer_percentile": 0.984,
+          "amount_robust_z_peer": 2.241094271321728,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 2.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 7.602900462204755,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "dc48c3871439a72578abfbde991afdf8",
+        "score": 0.9511081393517272
+      },
+      {
+        "cause": "other",
+        "features": {
+          "amount_peer_percentile": 0.98,
+          "amount_robust_z_peer": 2.4955525898469033,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 3.52779421661801,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "41f76c7b398f89c14a2a6f636b2f060d",
+        "score": 0.9510129615305976
+      },
+      {
+        "cause": "tail merchant",
+        "features": {
+          "amount_peer_percentile": 0.96,
+          "amount_robust_z_peer": 1.6535474953698295,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 7.360103972989152,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "35194189648e4a4b2f922fa51fdb851a",
+        "score": 0.9494814504009963
+      },
+      {
+        "cause": "tail merchant",
+        "features": {
+          "amount_peer_percentile": 0.8186813186813187,
+          "amount_robust_z_peer": 0.9735851109914381,
+          "emp_cnt_3d": 1.0,
+          "emp_cnt_7d": 1.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 7.262628600974241,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "3be28eb82459f553e2550829c83db491",
+        "score": 0.9494336144414904
+      },
+      {
+        "cause": "tail merchant",
+        "features": {
+          "amount_peer_percentile": 0.758,
+          "amount_robust_z_peer": 0.729365289329895,
+          "emp_cnt_3d": 0.0,
+          "emp_cnt_7d": 0.0,
+          "merchant_new_for_employee": 1.0,
+          "merchant_tenant_log_rarity": 7.62657020629066,
+          "same_amount_repeat_30d": 0.0
+        },
+        "recordId": "fee985719fecc6c07725a1cd03e2c9c2",
+        "score": 0.9491476794011553
+      }
+    ]
+  },
+  "featureNames": [
+    "log_amount",
+    "amount_robust_z_peer",
+    "amount_peer_percentile",
+    "peer_n_log",
+    "emp_cat_amount_ratio",
+    "emp_cnt_3d",
+    "emp_cnt_7d",
+    "emp_cnt_30d",
+    "days_since_last_emp_record",
+    "merchant_new_for_employee",
+    "emp_merchant_count",
+    "merchant_tenant_log_rarity",
+    "same_amount_repeat_30d",
+    "same_amount_merchant_repeat_30d",
+    "day_of_week",
+    "is_weekend",
+    "cat_HOTEL",
+    "cat_MEALS",
+    "cat_AIRFARE",
+    "cat_GROUND_TRANSPORT",
+    "cat_OFFICE_SUPPLIES",
+    "cat_OTHER",
+    "cat_UNSEEN",
+    "peer_sufficient",
+    "emp_history_sufficient",
+    "emp_cat_sufficient",
+    "tenant_stats_sufficient"
+  ],
+  "featureSchema": "fs-v1",
+  "leakage": {
+    "metadataOnlyPrAuc": 0.0377227237425361,
+    "metadataOnlyWithinPlusMinus0.01": true,
+    "note": "Check (2) per-type KS tests are not implemented; see README design notes.",
+    "permutedLabelPrAuc": 0.04933706961486585,
+    "permutedLabelWithinPlusMinus0.01": true,
+    "testPrevalence": 0.043611111111111114
+  },
+  "reproduction": "python -m datagen.generate --seed 42 --rows 24000 --out <dataset dir>\npython -m training run --dataset <dataset dir> --seed 7 --out <run dir> --artifacts <models dir> --version-tag 2026.11.1",
+  "selection": {
+    "bestValPrAuc": 0.6348513571362099,
+    "rule": "validation PR-AUC; among candidates within 0.02 of best choose simplest zbase<iforest<hgb",
+    "selected": "hgb",
+    "thresholds": {
+      "hgb": 0.9071098516916102,
+      "iforest": 0.9098769553003939,
+      "zbase": 0.24011998781031624
+    },
+    "valFprAtThreshold": 0.01949941792782305,
+    "valPrAuc": {
+      "hgb": 0.6348513571362099,
+      "iforest": 0.14541858799942012,
+      "zbase": 0.2629973300104011
+    },
+    "withinTolerance": [
+      "hgb"
+    ]
+  },
+  "selectionSha256": "60ee66532434db9e8a3a3ad03ee9d4fa4a629b2dcfc189acd68c8731991d8ff5",
+  "split": {
+    "cutPoints": {
+      "trainEndsBefore": "2026-03-30T23:43:28Z",
+      "validationEndsBefore": "2026-07-13T14:43:06Z"
+    },
+    "segments": {
+      "test": {
+        "evaluated": 3600,
+        "positivesByType": {
+          "EXTREME_AMOUNT": 58,
+          "FREQUENCY_BURST": 50,
+          "RARE_MERCHANT": 33,
+          "REPEAT_SUBMISSION": 16
+        },
+        "positivesByTypeEvaluated": {
+          "EXTREME_AMOUNT": 58,
+          "FREQUENCY_BURST": 50,
+          "RARE_MERCHANT": 33,
+          "REPEAT_SUBMISSION": 16
+        },
+        "prevalenceAll": 0.043611111111111114,
+        "prevalenceEvaluated": 0.043611111111111114,
+        "rows": 3600,
+        "scorable": 3600
+      },
+      "train": {
+        "evaluated": 15489,
+        "positivesByType": {
+          "EXTREME_AMOUNT": 263,
+          "FREQUENCY_BURST": 154,
+          "RARE_MERCHANT": 160,
+          "REPEAT_SUBMISSION": 65
+        },
+        "positivesByTypeEvaluated": {
+          "EXTREME_AMOUNT": 263,
+          "FREQUENCY_BURST": 154,
+          "RARE_MERCHANT": 160,
+          "REPEAT_SUBMISSION": 65
+        },
+        "prevalenceAll": 0.038214285714285715,
+        "prevalenceEvaluated": 0.041448770094906065,
+        "rows": 16800,
+        "scorable": 16547
+      },
+      "validation": {
+        "evaluated": 3600,
+        "positivesByType": {
+          "EXTREME_AMOUNT": 63,
+          "FREQUENCY_BURST": 39,
+          "RARE_MERCHANT": 47,
+          "REPEAT_SUBMISSION": 15
+        },
+        "positivesByTypeEvaluated": {
+          "EXTREME_AMOUNT": 63,
+          "FREQUENCY_BURST": 39,
+          "RARE_MERCHANT": 47,
+          "REPEAT_SUBMISSION": 15
+        },
+        "prevalenceAll": 0.04555555555555556,
+        "prevalenceEvaluated": 0.04555555555555556,
+        "rows": 3600,
+        "scorable": 3600
+      }
+    }
+  },
+  "synthetic": true,
+  "trainingSeed": 7
+}

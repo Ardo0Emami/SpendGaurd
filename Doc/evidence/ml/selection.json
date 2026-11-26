@@ -1,0 +1,19 @@
+{
+  "bestValPrAuc": 0.6348513571362099,
+  "rule": "validation PR-AUC; among candidates within 0.02 of best choose simplest zbase<iforest<hgb",
+  "selected": "hgb",
+  "thresholds": {
+    "hgb": 0.9071098516916102,
+    "iforest": 0.9098769553003939,
+    "zbase": 0.24011998781031624
+  },
+  "valFprAtThreshold": 0.01949941792782305,
+  "valPrAuc": {
+    "hgb": 0.6348513571362099,
+    "iforest": 0.14541858799942012,
+    "zbase": 0.2629973300104011
+  },
+  "withinTolerance": [
+    "hgb"
+  ]
+}
