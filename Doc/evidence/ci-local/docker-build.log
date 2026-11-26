@@ -1,0 +1,338 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.43kB 0.0s done
+#1 DONE 0.0s
+
+#2 [ml-service internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.08kB 0.0s done
+#2 DONE 0.1s
+
+#3 [core-api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.86kB 0.0s done
+#3 DONE 0.1s
+
+#4 [gateway internal] load build definition from Dockerfile
+#4 transferring dockerfile: 493B 0.0s done
+#4 DONE 0.1s
+
+#5 [ml-service internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.1s
+
+#6 [gateway internal] load metadata for docker.io/library/nginx:1.27-alpine
+#6 DONE 0.1s
+
+#7 [core-api internal] load metadata for docker.io/library/eclipse-temurin:21-jdk
+#7 DONE 0.1s
+
+#8 [gateway internal] load metadata for docker.io/library/node:22-alpine
+#8 DONE 0.1s
+
+#9 [core-api internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#9 DONE 0.2s
+
+#10 [ml-service internal] load .dockerignore
+#10 transferring context: 99B 0.0s done
+#10 DONE 0.0s
+
+#11 [gateway internal] load .dockerignore
+#11 transferring context: 174B 0.0s done
+#11 DONE 0.0s
+
+#12 [gateway internal] load build context
+#12 DONE 0.0s
+
+#13 [core-api internal] load .dockerignore
+#13 transferring context: 91B 0.0s done
+#13 DONE 0.0s
+
+#14 [core-api internal] load build context
+#14 DONE 0.0s
+
+#15 [core-api runtime 1/7] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#15 resolve docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#15 ...
+
+#16 [ml-service internal] load build context
+#16 transferring context: 30.50kB 0.0s done
+#16 DONE 0.1s
+
+#17 [ml-service 1/8] FROM docker.io/library/python:3.12-slim@sha256:2d88f81cd04e29c6df5cb57217d974e2b5ad60aed9f9ecb57ebe34b683c2a5ab
+#17 resolve docker.io/library/python:3.12-slim@sha256:2d88f81cd04e29c6df5cb57217d974e2b5ad60aed9f9ecb57ebe34b683c2a5ab 0.1s done
+#17 DONE 0.1s
+
+#18 [gateway build 1/6] FROM docker.io/library/node:22-alpine@sha256:725e1db6af5fbfa71b9f20e3261b7d2b48fa9db3ffb0014cf6f2681ee2e0b5b0
+#18 resolve docker.io/library/node:22-alpine@sha256:725e1db6af5fbfa71b9f20e3261b7d2b48fa9db3ffb0014cf6f2681ee2e0b5b0 0.1s done
+#18 DONE 0.1s
+
+#19 [gateway stage-1 1/4] FROM docker.io/library/nginx:1.27-alpine@sha256:bd3cc628e59c8865f88a3bbe99c1029c12a9983b2cb88a9b03913f43d4f5aa79
+#19 resolve docker.io/library/nginx:1.27-alpine@sha256:bd3cc628e59c8865f88a3bbe99c1029c12a9983b2cb88a9b03913f43d4f5aa79 0.1s done
+#19 DONE 0.1s
+
+#20 [core-api build 1/7] FROM docker.io/library/eclipse-temurin:21-jdk@sha256:f3759e0470f3aae249471de85b9a1d23b0e6c2f0d4ed557912302152294bed4b
+#20 resolve docker.io/library/eclipse-temurin:21-jdk@sha256:f3759e0470f3aae249471de85b9a1d23b0e6c2f0d4ed557912302152294bed4b 0.1s done
+#20 DONE 0.1s
+
+#15 [core-api runtime 1/7] FROM docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d
+#15 resolve docker.io/library/eclipse-temurin:21-jre@sha256:d77e090ae1f6970c047b443c6f0a6c1358b0426d44432bb5a7753408cd43de0d 0.1s done
+#15 DONE 0.1s
+
+#21 [ml-service 3/8] COPY requirements.txt .
+#21 CACHED
+
+#22 [ml-service 2/8] WORKDIR /app
+#22 CACHED
+
+#23 [ml-service 4/8] RUN pip install --no-cache-dir -r requirements.txt
+#23 CACHED
+
+#24 [ml-service 5/8] COPY spendguard_features spendguard_features
+#24 CACHED
+
+#12 [gateway internal] load build context
+#12 transferring context: 290.58kB 0.0s done
+#12 DONE 0.1s
+
+#25 [gateway build 2/6] WORKDIR /app
+#25 CACHED
+
+#26 [ml-service 6/8] COPY service service
+#26 DONE 0.1s
+
+#14 [core-api internal] load build context
+#14 transferring context: 29.07kB 0.1s done
+#14 DONE 0.2s
+
+#27 [ml-service 7/8] RUN useradd --system --uid 10001 --no-create-home app && mkdir /models
+#27 ...
+
+#28 [gateway build 3/6] COPY frontend/package.json frontend/package-lock.json frontend/.npmrc ./
+#28 DONE 0.1s
+
+#29 [core-api build 4/7] COPY gradle gradle
+#29 CACHED
+
+#30 [core-api build 2/7] WORKDIR /src
+#30 CACHED
+
+#31 [core-api build 3/7] COPY gradlew settings.gradle.kts build.gradle.kts ./
+#31 CACHED
+
+#32 [core-api build 5/7] RUN chmod +x gradlew && ./gradlew --no-daemon dependencies > /dev/null 2>&1 || true
+#32 CACHED
+
+#33 [core-api build 6/7] COPY src src
+#33 DONE 0.3s
+
+#34 [gateway build 4/6] RUN npm ci
+#34 ...
+
+#27 [ml-service 7/8] RUN useradd --system --uid 10001 --no-create-home app && mkdir /models
+#27 0.650 useradd warning: app's uid 10001 is greater than SYS_UID_MAX 999
+#27 DONE 0.7s
+
+#35 [ml-service 8/8] COPY artifacts/ /models/
+#35 DONE 0.1s
+
+#36 [ml-service] exporting to image
+#36 exporting layers
+#36 exporting layers 0.3s done
+#36 exporting manifest sha256:a736e5e8e1a7a485d1f8c61d769ac9ebb6e25460a5915caaf7ec38b1cb57b664 0.0s done
+#36 exporting config sha256:c2542e39faf4f21d54e8d05b8571ed0ed0a5e0ba4ca41f0aa4242cbe8bf1af30 0.0s done
+#36 exporting attestation manifest sha256:217b6aee993e9b1bf2eff610e1368b6b5f69ae4925f3b5c315f7e0f721d34a2b 0.1s done
+#36 exporting manifest list sha256:c410f897ce4bc111d6b100ef4419af416b172eb02585a6fa5ae9caa8bea1e78d
+#36 exporting manifest list sha256:c410f897ce4bc111d6b100ef4419af416b172eb02585a6fa5ae9caa8bea1e78d 0.0s done
+#36 naming to docker.io/library/spendguard-ml-service:latest done
+#36 unpacking to docker.io/library/spendguard-ml-service:latest 0.1s done
+#36 DONE 0.7s
+
+#37 [core-api build 7/7] RUN ./gradlew --no-daemon bootJar -x test  && java -Djarmode=layertools -jar build/libs/app.jar extract --destination /layers
+#37 ...
+
+#38 [ml-service] resolving provenance for metadata file
+#38 DONE 0.0s
+
+#37 [core-api build 7/7] RUN ./gradlew --no-daemon bootJar -x test  && java -Djarmode=layertools -jar build/libs/app.jar extract --destination /layers
+#37 1.606 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+#37 2.906 Daemon will be stopped at the end of the build 
+#37 ...
+
+#34 [gateway build 4/6] RUN npm ci
+#34 8.484 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#34 15.64 
+#34 15.64 added 490 packages, and audited 491 packages in 15s
+#34 15.64 
+#34 15.64 167 packages are looking for funding
+#34 15.64   run `npm fund` for details
+#34 15.66 
+#34 15.66 6 vulnerabilities (3 moderate, 1 high, 2 critical)
+#34 15.66 
+#34 15.66 To address all issues (including breaking changes), run:
+#34 15.66   npm audit fix --force
+#34 15.66 
+#34 15.66 Run `npm audit` for details.
+#34 15.66 npm notice
+#34 15.66 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#34 15.66 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#34 15.66 npm notice To update run: npm install -g npm@12.2.3
+#34 15.66 npm notice
+#34 DONE 16.1s
+
+#37 [core-api build 7/7] RUN ./gradlew --no-daemon bootJar -x test  && java -Djarmode=layertools -jar build/libs/app.jar extract --destination /layers
+#37 ...
+
+#39 [gateway build 5/6] COPY frontend/ .
+#39 DONE 0.3s
+
+#37 [core-api build 7/7] RUN ./gradlew --no-daemon bootJar -x test  && java -Djarmode=layertools -jar build/libs/app.jar extract --destination /layers
+#37 ...
+
+#40 [gateway build 6/6] RUN npm run build
+#40 0.459 
+#40 0.459 > spendguard-frontend@1.0.0 build
+#40 0.459 > tsc --noEmit && vite build
+#40 0.459 
+#40 9.289 vite v5.4.21 building for production...
+#40 9.363 transforming...
+#40 10.83 node_modules/zod/v4/core/util.js (400:0): A comment
+#40 10.83 
+#40 10.83 "// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+#40 10.83 
+#40 10.83 in "node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+#40 10.83 node_modules/zod/v4/core/regexes.js (74:0): A comment
+#40 10.83 
+#40 10.83 "/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+#40 10.83  * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+#40 10.83  * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+#40 10.83 
+#40 10.83 in "node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+#40 12.54 ✓ 1138 modules transformed.
+#40 ...
+
+#37 [core-api build 7/7] RUN ./gradlew --no-daemon bootJar -x test  && java -Djarmode=layertools -jar build/libs/app.jar extract --destination /layers
+#37 29.90 > Task :compileJava
+#37 30.00 > Task :processResources
+#37 30.00 > Task :classes
+#37 30.00 > Task :resolveMainClassName
+#37 33.37 > Task :bootJar
+#37 33.37 
+#37 33.37 BUILD SUCCESSFUL in 32s
+#37 33.37 4 actionable tasks: 4 executed
+#37 34.02 Warning: This command is deprecated. Use '-Djarmode=tools extract --layers --launcher' instead.
+#37 34.02 
+#37 ...
+
+#40 [gateway build 6/6] RUN npm run build
+#40 17.60 rendering chunks...
+#40 17.73 computing gzip size...
+#40 17.75 dist/index.html                                 0.70 kB │ gzip:  0.42 kB
+#40 17.75 dist/assets/schemas-BkEXNOD_.js                 0.14 kB │ gzip:  0.14 kB
+#40 17.75 dist/assets/MoneyText-dJidcaG4.js               0.20 kB │ gzip:  0.17 kB
+#40 17.75 dist/assets/text-CiDoL31l.js                    0.22 kB │ gzip:  0.17 kB
+#40 17.75 dist/assets/AdminAuditPage-Ddnw5vVA.js          0.31 kB │ gzip:  0.23 kB
+#40 17.75 dist/assets/AuditEventsPage-AkpuF2LO.js         0.31 kB │ gzip:  0.23 kB
+#40 17.75 dist/assets/Pager-DqAF8CVb.js                   0.34 kB │ gzip:  0.26 kB
+#40 17.75 dist/assets/PublicLayout-CNCiVP6n.js            0.50 kB │ gzip:  0.34 kB
+#40 17.75 dist/assets/money-D9Z3rwGv.js                   0.56 kB │ gzip:  0.39 kB
+#40 17.75 dist/assets/dates-BJ0uQGcH.js                   0.57 kB │ gzip:  0.33 kB
+#40 17.75 dist/assets/KeyValues-t-_WzKVn.js               0.64 kB │ gzip:  0.38 kB
+#40 17.75 dist/assets/OpsPage-CBmb-AgJ.js                 0.66 kB │ gzip:  0.42 kB
+#40 17.75 dist/assets/ConfirmDialog-DVTFBZrZ.js           0.74 kB │ gzip:  0.44 kB
+#40 17.75 dist/assets/FormDialog-D6OYo0Zy.js              0.77 kB │ gzip:  0.45 kB
+#40 17.75 dist/assets/ExpenseEditorPage-CjeOclJT.js       0.99 kB │ gzip:  0.61 kB
+#40 17.75 dist/assets/FormErrors-tmoMDFMR.js              1.00 kB │ gzip:  0.61 kB
+#40 17.75 dist/assets/TokenPanel-DXolFpDp.js              1.09 kB │ gzip:  0.66 kB
+#40 17.75 dist/assets/StatusChip-BP5VZOa4.js              1.40 kB │ gzip:  0.61 kB
+#40 17.75 dist/assets/LoginPage-C_4mZvzm.js               1.45 kB │ gzip:  0.81 kB
+#40 17.75 dist/assets/api-BTQ90tGv.js                     1.77 kB │ gzip:  0.77 kB
+#40 17.75 dist/assets/JourneyPage-OXnTaQ9V.js             2.02 kB │ gzip:  1.06 kB
+#40 17.75 dist/assets/TenantDetailPage-DE9YgbJr.js        2.15 kB │ gzip:  1.12 kB
+#40 17.75 dist/assets/HistoryPanel-DJCG_gPQ.js            2.24 kB │ gzip:  1.10 kB
+#40 17.75 dist/assets/PoliciesPage-BFlKGacF.js            2.51 kB │ gzip:  1.30 kB
+#40 17.75 dist/assets/api-D58BX8jB.js                     2.73 kB │ gzip:  0.79 kB
+#40 17.75 dist/assets/api-COMC-gr2.js                     2.96 kB │ gzip:  0.80 kB
+#40 17.75 dist/assets/PlatformAdminsPage-CA4_U3nQ.js      3.01 kB │ gzip:  1.39 kB
+#40 17.75 dist/assets/TokenFormPages-CxLZFSpG.js          3.05 kB │ gzip:  1.20 kB
+#40 17.75 dist/assets/CategoriesPage-DSOagF1r.js          3.22 kB │ gzip:  1.56 kB
+#40 17.75 dist/assets/OrgUnitsPage-BvsxSlBO.js            3.56 kB │ gzip:  1.60 kB
+#40 17.75 dist/assets/ExpenseListPage-DIj_XWOy.js         3.58 kB │ gzip:  1.62 kB
+#40 17.75 dist/assets/api-k7A4b1DA.js                     3.83 kB │ gzip:  1.04 kB
+#40 17.75 dist/assets/InvitationAcceptPage-BUwJLZ8q.js    4.50 kB │ gzip:  1.96 kB
+#40 17.75 dist/assets/ExpenseForm-DJtL8x_z.js             5.04 kB │ gzip:  1.91 kB
+#40 17.75 dist/assets/AuditLog-9ZoBkQF_.js                5.11 kB │ gzip:  2.06 kB
+#40 17.75 dist/assets/api-BA4_YAmb.js                     5.16 kB │ gzip:  1.16 kB
+#40 17.75 dist/assets/ModelVersionsPage-BIhvkFae.js       5.29 kB │ gzip:  2.15 kB
+#40 17.75 dist/assets/ExpenseDetailPage-B3ykrE1M.js       6.01 kB │ gzip:  2.67 kB
+#40 17.75 dist/assets/TenantsPage-Ck47aaI0.js             6.48 kB │ gzip:  2.62 kB
+#40 17.75 dist/assets/ReviewQueuePage-DLH3Z23h.js         7.53 kB │ gzip:  2.73 kB
+#40 17.75 dist/assets/MonitoringPage-DIOLcqhG.js          8.69 kB │ gzip:  3.12 kB
+#40 17.75 dist/assets/MembersPage-C_X9xq-4.js            10.11 kB │ gzip:  3.38 kB
+#40 17.75 dist/assets/PolicyEditorPage-B0zuDQpu.js       11.62 kB │ gzip:  4.40 kB
+#40 17.75 dist/assets/SignalPanels-SvPH0x0Y.js           11.83 kB │ gzip:  3.80 kB
+#40 17.75 dist/assets/ReviewDetailPage-CHsXdSx-.js       22.36 kB │ gzip:  7.82 kB
+#40 17.75 dist/assets/index-DFgZLl93.js                  79.01 kB │ gzip: 27.54 kB
+#40 17.75 dist/assets/schemas-DGOOe-WK.js               121.86 kB │ gzip: 37.76 kB
+#40 17.75 dist/assets/vendor-iA7sQG3g.js                271.02 kB │ gzip: 89.84 kB
+#40 17.75 dist/assets/mui-RhCu6Pn0.js                   313.56 kB │ gzip: 93.90 kB
+#40 17.75 ✓ built in 8.43s
+#40 DONE 18.2s
+
+#37 [core-api build 7/7] RUN ./gradlew --no-daemon bootJar -x test  && java -Djarmode=layertools -jar build/libs/app.jar extract --destination /layers
+#37 DONE 34.4s
+
+#41 [core-api runtime 2/7] RUN groupadd --system --gid 10001 spendguard && useradd --system --uid 10001 --gid 10001 --no-create-home spendguard
+#41 CACHED
+
+#42 [core-api runtime 6/7] COPY --from=build /layers/snapshot-dependencies/ ./
+#42 CACHED
+
+#43 [core-api runtime 3/7] WORKDIR /app
+#43 CACHED
+
+#44 [core-api runtime 5/7] COPY --from=build /layers/spring-boot-loader/ ./
+#44 CACHED
+
+#45 [core-api runtime 4/7] COPY --from=build /layers/dependencies/ ./
+#45 CACHED
+
+#46 [core-api runtime 7/7] COPY --from=build /layers/application/ ./
+#46 CACHED
+
+#47 [core-api] exporting to image
+#47 exporting layers done
+#47 exporting manifest sha256:18590542146694edcd1000f104fb634808659d2cfa930975d4f35d70f4b6359c done
+#47 exporting config sha256:cc3541d87fb55bacf4544f48872caa8e10c4e9b6d3c7a4d9f614221770c7c468 done
+#47 exporting attestation manifest sha256:f2967f57acf541790870080340d41e41b20dd70f72aaaf8f80499f8c41ffaeba 0.1s done
+#47 exporting manifest list sha256:eb115c80b12b3db346d974d8600dc869edec3794f75e0461e7cbae61870f2764
+#47 exporting manifest list sha256:eb115c80b12b3db346d974d8600dc869edec3794f75e0461e7cbae61870f2764 0.0s done
+#47 naming to docker.io/spendguard/core-api:dev done
+#47 unpacking to docker.io/spendguard/core-api:dev 0.0s done
+#47 DONE 0.2s
+
+#48 [core-api] resolving provenance for metadata file
+#48 DONE 0.0s
+
+#49 [gateway stage-1 2/4] COPY deploy/nginx/default.conf /etc/nginx/conf.d/default.conf
+#49 CACHED
+
+#50 [gateway stage-1 3/4] COPY deploy/nginx/security-headers.inc /etc/nginx/conf.d/security-headers.inc
+#50 CACHED
+
+#51 [gateway stage-1 4/4] COPY --from=build /app/dist /usr/share/nginx/html
+#51 DONE 0.1s
+
+#52 [gateway] exporting to image
+#52 exporting layers 0.2s done
+#52 exporting manifest sha256:7e1d97e13c41afd3448fce037727f31fb508097d34bf693bc3a5622c7452e9f3 0.0s done
+#52 exporting config sha256:6b363e3a4aa1bfb62bbadfbf9b5652ba29ab9d3aace2725ea938c2c848ae74fc 0.0s done
+#52 exporting attestation manifest sha256:ec6a034ca6fa559b00c2aab58afe3894c429b0d8c234bfb38ae9022e982b8bff 0.1s done
+#52 exporting manifest list sha256:71104831871b01f648fffb5ce589d595e87a8f836d8891cfa0899a4b70a8774b
+#52 exporting manifest list sha256:71104831871b01f648fffb5ce589d595e87a8f836d8891cfa0899a4b70a8774b 0.0s done
+#52 naming to docker.io/spendguard/gateway:dev done
+#52 unpacking to docker.io/spendguard/gateway:dev 0.1s done
+#52 DONE 0.5s
+
+#53 [gateway] resolving provenance for metadata file
+#53 DONE 0.0s
+ spendguard/core-api:dev  Built
+ spendguard/gateway:dev  Built
+ spendguard-ml-service  Built
+docker compose build exit 0

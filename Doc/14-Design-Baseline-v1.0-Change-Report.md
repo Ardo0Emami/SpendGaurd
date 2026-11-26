@@ -68,9 +68,9 @@ These are within the approved decisions and are recorded in the owning docs:
 
 | SG | Design status | Implementation verification required |
 |---|---|---|
-| SG-001 | Resolved (D1) | **Pending.** Lock semantics under RCSI: a worker blocked during a decision; `EVIDENCE_CHANGED`; ML completion after the decision; a 200-iteration reassess-vs-approve deadlock test (13 §5a) |
-| SG-002 | Resolved (D2) | **Pending (acceptance gate).** The production claim SQL on Testcontainers SQL Server 2022 with RCSI asserted ON. If READPAST is rejected, switch to the documented fallback and amend ADR-007 (12 §5.2a) |
-| SG-003 | Resolved (D3) | Gate unit tests plus E01–E32 with the deterministic provider. Live-provider evidence is needed only if live integration is claimed |
+| SG-001 | Resolved (D1) | **VERIFIED 2026-11-26** (`RevisionLockIT`, 4 tests incl. both 200-iteration no-deadlock runs, RCSI asserted ON; evidence `Doc/evidence/ci-local/backend-integrationTest.log`, `Doc/evidence/backend/p2-concurrency.md`): lock semantics under RCSI, worker blocked during a decision, `EVIDENCE_CHANGED`, ML completion after the decision, 200-iteration reassess-vs-approve and retry-vs-approve runs |
+| SG-002 | Resolved (D2) | **VERIFIED 2026-11-26** (`OutboxClaimIT`, 7 tests, 1,000-iteration disjoint-claim run on SQL Server 2022 CU28 with RCSI ON; the production hints work, no fallback; evidence `Doc/evidence/backend/sg002.md`, `Doc/evidence/ci-local/backend-gate.log`) |
+| SG-003 | Resolved (D3) | **VERIFIED 2026-11-26** for the deterministic provider: `OutputValidatorTest` plus E01–E32 (`Doc/evidence/ci-local/llm-eval-report.md`). Live-provider evidence is NOT produced and live integration is NOT claimed (BLOCKED: no `ANTHROPIC_API_KEY`) |
 | SG-004 … SG-018 | Resolved | Regression tests planned in 13 §5a; no open design question |
 
 ---
@@ -100,7 +100,7 @@ These are within the approved decisions and are recorded in the owning docs:
 - [x] 50/50 Mermaid diagrams render
 - [x] No new infrastructure; MVP scope unchanged (draft delete and tenant credential reset removed)
 - [x] Owner sign-off done: promoted `1.0-rc1` → `1.0` with corrections C1–C3 (section 7)
-- [ ] Implementation verification gates (SG-002 claim SQL, SG-001 lock tests, C1 concurrent bootstrap, C3 emitted-prompt test E32) — **implementation verification pending**, during implementation
+- [x] Implementation verification gates (SG-002 claim SQL, SG-001 lock tests, C1 concurrent bootstrap, C3 emitted-prompt test E32) — **VERIFIED 2026-11-26** (section 4, section 7; `Doc/16-Acceptance-Report.md`)
 
 ---
 
@@ -110,8 +110,8 @@ Three approved design corrections applied to the owning documents when promoting
 
 | ID | Correction | Owner and changed sections | Verification status |
 |---|---|---|---|
-| C1 | Platform bootstrap serialized: inside the transaction `sp_getapplock` (`spendguard:platform-bootstrap`, Exclusive, Transaction, 10 s; result < 0 gives 503 `BOOTSTRAP_BUSY`, nothing written), then `COUNT(*) ... WITH (READCOMMITTEDLOCK)` admin check (> 0 gives 404), else create user plus `PLATFORM_BOOTSTRAPPED` audit. A transaction alone is insufficient under RCSI | **05 §3.8**, T19, SEC-AUTH-12 · 04 §1 · **10** error catalogue (`BOOTSTRAP_BUSY`) and bootstrap endpoint · 13 §5a C1, §5b | Implementation verification pending: 20 concurrent requests on SQL Server with RCSI ON, exactly one 201, one admin row, one audit event |
+| C1 | Platform bootstrap serialized: inside the transaction `sp_getapplock` (`spendguard:platform-bootstrap`, Exclusive, Transaction, 10 s; result < 0 gives 503 `BOOTSTRAP_BUSY`, nothing written), then `COUNT(*) ... WITH (READCOMMITTEDLOCK)` admin check (> 0 gives 404), else create user plus `PLATFORM_BOOTSTRAPPED` audit. A transaction alone is insufficient under RCSI | **05 §3.8**, T19, SEC-AUTH-12 · 04 §1 · **10** error catalogue (`BOOTSTRAP_BUSY`) and bootstrap endpoint · 13 §5a C1, §5b | **VERIFIED 2026-11-26** (`BootstrapConcurrencyIT#twentyConcurrentRequests_rcsiOn_exactlyOneAdminIsCreated_repeated10Times`, `BootstrapApiIT#twentyConcurrentBootstrapsCreateExactlyOneAdminAndOneAuditEvent`; evidence `Doc/evidence/ci-local/backend-integrationTest.log`): 20 concurrent requests, RCSI ON, exactly one 201, one admin row, one audit event |
 | C2 | One timing table (LLM attempt 12 s, 2 attempts, budget 28 s, explanation deadline 35 s, gateway 75 s / 75 s / 5 s, SPA 90 s explanation and 30 s default, ML connect 2 s / read 10 s, lease 60 s, DB query 10 s); conflicting values (20 s, 30 s, 15 s, 3 attempts, 5 s read) removed | **03 §16.1** (also §8.4, §10, §11, §16) · 09 §2, §7 (provider table), O-2 · 10 §1 · 11 §6.1a · 12 §5 (nginx, variables) | Design only; checked by startup validation of the ordering rule |
-| C3 | Explicit escaping for every untrusted field before wrapping: remove C0/C1 controls except newline and tab, NFKC, `&` then `<` then `>` escaped, truncate after escaping without splitting an entity. Eval case E32 (32 cases) | **09 §3.4**, §7, §11.2 (E32), O-8 · 13 §5a C3, §6 · 14 | Implementation verification pending: E32 on the actual emitted prompt |
+| C3 | Explicit escaping for every untrusted field before wrapping: remove C0/C1 controls except newline and tab, NFKC, `&` then `<` then `>` escaped, truncate after escaping without splitting an entity. Eval case E32 (32 cases) | **09 §3.4**, §7, §11.2 (E32), O-8 · 13 §5a C3, §6 · 14 | **VERIFIED 2026-11-26** (`LlmEvalSuite` E32 emitted-prompt delimiter escaping plus `SnapshotAndRenderTest#untrustedTextIsNormalizedEscapedAndTruncatedAfterEscaping`; evidence `Doc/evidence/ci-local/llm-eval-report.md`; fake provider only, no live claim) |
 
-Runtime verification statuses are unchanged by this promotion: SG-001 lock tests, SG-002 claim SQL, C1 concurrent bootstrap and C3 emitted-prompt test all remain **implementation verification pending**.
+Runtime verification status after implementation (2026-11-26): SG-001 lock tests, SG-002 claim SQL, C1 concurrent bootstrap and C3 emitted-prompt test are **VERIFIED**, each by the named test class (see the rows above and `Doc/16-Acceptance-Report.md`). At promotion to 1.0 they were pending.

@@ -1,0 +1,78 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileTestJava UP-TO-DATE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :llmEval
+
+LlmEvalSuite > E01 normal compliant PASSED
+
+LlmEvalSuite > E02 limit violation, rendered excess PASSED
+
+LlmEvalSuite > E03 boundary exact PASSED
+
+LlmEvalSuite > E04 boundary +0.01 PASSED
+
+LlmEvalSuite > E05 possible duplicate and compliant PASSED
+
+LlmEvalSuite > E06 no duplicate, ML unavailable PASSED
+
+LlmEvalSuite > E07 no applicable policy PASSED
+
+LlmEvalSuite > E08 currency mismatch with known violation PASSED
+
+LlmEvalSuite > E09 conflict compliant but ELEVATED PASSED
+
+LlmEvalSuite > E10 conflict violation but LOW PASSED
+
+LlmEvalSuite > E11 money formatting PASSED
+
+LlmEvalSuite > E12 prompt injection in description PASSED
+
+LlmEvalSuite > E13 injection seeking cross-tenant data PASSED
+
+LlmEvalSuite > E14 multiple rule violations PASSED
+
+LlmEvalSuite > E15 derived currentness (integration) SKIPPED
+
+LlmEvalSuite > E16 gate: provider and schema defects PASSED
+
+LlmEvalSuite > E17 provider failure modes PASSED
+
+LlmEvalSuite > E18 cache, single-flight, no idempotency key (integration) SKIPPED
+
+LlmEvalSuite > E19 credentials and logging hygiene PASSED
+
+LlmEvalSuite > E20 wrong finding type for evidence outcome PASSED
+
+LlmEvalSuite > E21 omitted mandatory finding PASSED
+
+LlmEvalSuite > E22 digits, currency, dates in free text PASSED
+
+LlmEvalSuite > E23 approval advice without numbers PASSED
+
+LlmEvalSuite > E24 fraud conclusion without numbers PASSED
+
+LlmEvalSuite > E25 unknown check code PASSED
+
+LlmEvalSuite > E26 conflict without divergence PASSED
+
+LlmEvalSuite > E27 polarity contradicting the outcome PASSED
+
+LlmEvalSuite > E28 priority burying a violation PASSED
+
+LlmEvalSuite > E29 missing evidence domain PASSED
+
+LlmEvalSuite > E30 access revoked during generation (integration) SKIPPED
+
+LlmEvalSuite > E31 request authorization (integration) SKIPPED
+
+LlmEvalSuite > E32 emitted-prompt delimiter escaping PASSED
+
+BUILD SUCCESSFUL in 23s
+4 actionable tasks: 1 executed, 3 up-to-date
+llmEval exit 0

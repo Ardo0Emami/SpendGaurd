@@ -1,0 +1,7 @@
+ai.spendguard.db.OutboxClaimIT: tests=7 skipped=0 failed=0
+ai.spendguard.db.RevisionLockIT: tests=4 skipped=0 failed=0
+ai.spendguard.db.BootstrapConcurrencyIT: tests=3 skipped=0 failed=0
+ai.spendguard.db.DuplicateApplockIT: tests=4 skipped=0 failed=0
+ai.spendguard.db.MigrationIT: tests=12 skipped=0 failed=0
+gate ok: all required concurrency suites ran, 0 skipped, 0 failed
+gate exit 0

@@ -1,9 +1,6 @@
 import copy
-import json
 import logging
-import shutil
 
-import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 

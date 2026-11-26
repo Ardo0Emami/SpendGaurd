@@ -8,7 +8,6 @@ anomaly", never fraud. The dataset is SYNTHETIC.
 from __future__ import annotations
 
 import argparse
-import bisect
 import csv
 import hashlib
 import json

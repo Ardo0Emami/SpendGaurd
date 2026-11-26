@@ -2,7 +2,6 @@ import hashlib
 import json
 import shutil
 
-import numpy as np
 import pytest
 import sklearn
 from fastapi.testclient import TestClient

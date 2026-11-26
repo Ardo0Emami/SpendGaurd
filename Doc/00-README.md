@@ -21,6 +21,7 @@
 | Ops | [12 Deployment, DevOps & Observability](12-Deployment-DevOps-Observability.md) | Compose, CI/CD, logging, benchmark |
 | Quality | [13 Testing Strategy & Traceability](13-Testing-Strategy-and-Traceability.md) | Test plan, AC → evidence matrix |
 | Review | [14 Baseline v1.0 Change Report](14-Design-Baseline-v1.0-Change-Report.md) | What changed after the architecture review (SG-001…SG-018), verification status |
+| Acceptance | [15 Implementation Checklist](15-Implementation-Checklist.md) · [16 Acceptance Report](16-Acceptance-Report.md) | Execution status and the final per-criterion PASS / FAIL / BLOCKED report with evidence (benchmark in `evidence/benchmark/`, local CI in `evidence/ci-local/`) |
 
 ## Stack at a glance
 

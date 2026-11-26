@@ -75,6 +75,10 @@ Specs (`e2e/tests/`): `sc00-setup` (tenant lifecycle and invitations through the
 `sc12`/`sc13` recreate `core-api` with `SPENDGUARD_LLM_PROVIDER=disabled` / `SPENDGUARD_EXPLANATION_FAKE_MODE=FOLLOW_INJECTION` and restore it;
 they use the Docker CLI, so run them only against your local demo stack. Evidence of the last run: `Doc/evidence/e2e/`.
 
+## Acceptance and evidence
+
+Final per-criterion status (84 mandatory ACs), mocked integrations, blocked items and limitations: [`Doc/16-Acceptance-Report.md`](Doc/16-Acceptance-Report.md). Evidence: `Doc/evidence/` (`e2e/`, `ml/`, `benchmark/`, `ci-local/`). Benchmark: `bash scripts/benchmark/run.sh` (see the report for the exact steps).
+
 ## Other test suites
 
 `cd backend && ./gradlew build integrationTest` | `cd frontend && npm ci && npm test` | `cd ml && python -m pytest tests -q`.

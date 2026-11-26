@@ -1,0 +1,515 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+
+> Task :compileTestJava
+Note: D:\Spend_Gaurd\backend\src\test\java\ai\spendguard\ModularityTests.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+> Task :compileIntegrationTestJava
+> Task :processIntegrationTestResources
+> Task :integrationTestClasses
+> Task :integrationTest
+
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+> Task :integrationTest
+
+AppSmokeIT > unauthenticatedBusinessRequestGetsProblemJsonWithCorrelationId() PASSED
+
+AppSmokeIT > startsMigratesAndRunsOnRcsiWithTheRestrictedLogin() PASSED
+
+AppSmokeIT > stateChangingRequestWithoutCsrfTokenIsRejected() PASSED
+
+AppSmokeIT > actuatorHealthAndReadinessAreUpOnTheInternalPort() PASSED
+
+EvidenceBundleIT > tenantWindowAndCapsAndCanonicalForm() PASSED
+
+EvidenceBundleIT > pointInTimeAndTenantIsolation() PASSED
+
+MlOrchestrationIT > garbageSuccessBodyIsInvalidResponseNeverZeroScore() PASSED
+
+MlOrchestrationIT > suspendedTenantWorkStillCompletes() PASSED
+
+MlOrchestrationIT > serverErrorFailsAfterMaxAttempts() PASSED
+
+MlOrchestrationIT > successIsRecordedWithAttemptTaskAndAudit() PASSED
+
+MlOrchestrationIT > completionWaitsForAHeldRevisionLock() PASSED
+
+MlOrchestrationIT > invalidBundleIsFailed() PASSED
+
+MlOrchestrationIT > noActiveModelIsUnavailableWithNullModelAndNoTask() PASSED
+
+MlOrchestrationIT > staleWorkerResultIsDiscarded() PASSED
+
+MlOrchestrationIT > insufficientHistoryIsTerminalUnavailableOnFirstAttempt() PASSED
+
+MlOrchestrationIT > hashMismatchAndOtherModelErrorsAreUnavailableWithoutRetry() PASSED
+
+MlOrchestrationIT > reaperAbandonsExhaustedTasksAndRequeuesTheOthers() PASSED
+
+MlOrchestrationIT > timeoutRetriesThenUnavailableNeverAScore() PASSED
+
+MlOrchestrationIT > metadataMismatchIsFailedModelMismatch() PASSED
+
+MlOrchestrationIT > newModelAffectsOnlyNewInference() PASSED
+
+MlOrchestrationIT > transientFailureStaysPendingWithBackoffThenRecovers() PASSED
+
+MlOrchestrationIT > schedulerPinsActiveModelAndCreatesTask() PASSED
+
+MlOrchestrationIT > overloadedAtMaxAttemptsIsUnavailable() PASSED
+
+MlRetryReassessIT > concurrentIdenticalKeyAppliesOnce() PASSED
+
+MlRetryReassessIT > matrixSucceeded() PASSED
+
+MlRetryReassessIT > foreignTenantReviewerSeesNotFound() PASSED
+
+MlRetryReassessIT > reassessmentCreatesNewRowAndSupersedesOldOne() PASSED
+
+MlRetryReassessIT > matrixFailedAndRetryableUnavailable() PASSED
+
+MlRetryReassessIT > matrixInsufficientHistory() PASSED
+
+MlRetryReassessIT > retryRecoversWithoutSecondActiveRow() PASSED
+
+MlRetryReassessIT > reassessTargetsRegisteredVerifiedModelOnly() PASSED
+
+MlRetryReassessIT > matrixNoActiveModelPinsOrConflicts() PASSED
+
+MlRetryReassessIT > concurrentRetryAndReassessExactlyOneSucceeds() PASSED
+
+MlRetryReassessIT > permissionsSelfReviewAndIdempotencyKeyRules() PASSED
+
+MlRetryReassessIT > idempotentReplayAndKeyReuse() PASSED
+
+MlRetryReassessIT > matrixPending() PASSED
+
+RealMlServiceIT > realUnknownModelIsModelNotFound() PASSED
+
+RealMlServiceIT > realInsufficientHistoryIsUnavailableNotAScore() PASSED
+
+RealMlServiceIT > realScoringEndToEndAndEvidenceHashParity() PASSED
+
+AuditAtomicityIT > ac111_journeyOfAClarificationCaseIsReconstructableFromSubmissionToDecision() PASSED
+
+AuditAtomicityIT > ac113_submitFaultAtEveryPointLeavesNoStateAndNoAudit_andTheSameKeyRetrySucceedsOnce() PASSED
+
+AuditAtomicityIT > ac113_resubmitFaultLeavesTheClarificationStateIntact() PASSED
+
+AuditAtomicityIT > ac113_everySuccessAuditEventOfADecisionHasItsDecisionRowAndViceVersa() PASSED
+
+AuditAtomicityIT > ac113_decisionFaultAtEveryPointLeavesNoDecisionNoStateChangeAndNoAudit() PASSED
+
+AuditIT > stateChangeAndItsAuditEventCommitOrRollBackTogether_SEC_AUD_03() PASSED
+
+AuditIT > theApplicationLoginCannotUpdateOrDeleteAuditRows_SEC_AUD_01() PASSED
+
+AuditIT > aPermissionDenialIsAuditedAsDeniedNeverAsSuccess_SEC_AUD_04() PASSED
+
+AuditIT > thereIsNoRouteThatWritesAuditEventsAndEmployeesAndReviewersCannotRead_SEC_AUD_02() PASSED
+
+AuditIT > tenantAdminReadsAdministrativeTypesOnlyAndAuditorReadsEverything_SEC_AUTHZ_19() PASSED
+
+AuditIT > expenseJourneyIsAuditorOnlyOldestFirstAndHidesDraftsAndForeignExpenses_SEC_AUTHZ_15() PASSED
+
+AuditIT > deniedAndConflictEventsSurviveTheRollbackOfTheFailedOperation_SEC_AUD_04() PASSED
+
+AuditIT > auditListPaginatesByCursorNewestFirstWithFilters() PASSED
+
+BootstrapConcurrencyIT > whenTheApplockIsNotGrantedWithinTheTimeout_503BusyAndNothingIsWritten() PASSED
+
+BootstrapConcurrencyIT > controlWithoutApplock_twoTransactionsBothCreateAnAdmin() PASSED
+
+BootstrapConcurrencyIT > twentyConcurrentRequests_rcsiOn_exactlyOneAdminIsCreated_repeated10Times() PASSED
+
+DuplicateApplockIT > controlWithoutApplock_bothSubmissionsMissEachOther() PASSED
+
+DuplicateApplockIT > differentKeysAreNotSerialized() PASSED
+
+DuplicateApplockIT > matchKeyHashIsStableAndSensitiveToEveryComponent() PASSED
+
+DuplicateApplockIT > twoSimultaneousIdenticalSubmissions_exactlyOneFlagged_theLaterCommitter_50Iterations() PASSED
+
+MigrationIT > auditEventIsDeniedToTheAppLoginAndGuardedByATriggerForEveryoneElse() PASSED
+
+MigrationIT > compositeTenantForeignKeysRejectCrossTenantReferences() PASSED
+
+MigrationIT > referenceDataIsSeeded() PASSED
+
+MigrationIT > filteredUniqueIndexesAndChecksExist() PASSED
+
+MigrationIT > readOnlyLoginCannotReadCredentialHashes() PASSED
+
+MigrationIT > policyVersionPublishRulesAndImmutability() PASSED
+
+MigrationIT > frozenRevisionTerminalExpenseAndAssessmentsAreImmutable() PASSED
+
+MigrationIT > selfReviewIsRejectedByTheDatabaseToo() PASSED
+
+MigrationIT > allMigrationsApplyAndValidate() PASSED
+
+MigrationIT > appendOnlyReferenceAndNeverDeletedTablesAreDeniedToTheAppLogin() PASSED
+
+MigrationIT > exactlyTheDesignedTablesExist() PASSED
+
+MigrationIT > modelVersionIdentityIsImmutableAndOnlyOneCanBeActive() PASSED
+
+OutboxClaimIT > rcsiIsOn() PASSED
+
+OutboxClaimIT > onlyDuePendingRowsAreClaimed() PASSED
+
+OutboxClaimIT > productionClaimSqlExecutesUnderRcsi() PASSED
+
+OutboxClaimIT > reaperIsTheOnlyLeaseRecovery_resetsExpiredAndKillsExhausted() PASSED
+
+OutboxClaimIT > twoClaimersClaimDisjointSets_1000Iterations() PASSED
+
+OutboxClaimIT > staleWorkerIsFenced_completionAffectsZeroRows() PASSED
+
+OutboxClaimIT > claimerHoldingItsTransactionOpenDoesNotBlockTheOtherOne() PASSED
+
+RevisionLockIT > reassessVsDecision_200Iterations_noDeadlock_oneActiveRow() PASSED
+
+RevisionLockIT > mlCompletionBlocksUntilTheDecisionCommits_andTheDecisionKeepsWhatItObserved() PASSED
+
+RevisionLockIT > retryVsDecision_200Iterations_noDeadlock_oneActiveRow() PASSED
+
+RevisionLockIT > aReadWithoutTheLockHintsIsNotBlockedUnderRcsi_whichIsWhyTheHintsAreMandatory() PASSED
+
+DuplicateIT > ac055_concurrentIdenticalSubmissionsFlagExactlyTheLaterCommitter() PASSED
+
+DuplicateIT > ac052_ac053_otherEmployeesAndOtherTenantsNeverMatch() PASSED
+
+DuplicateIT > merchantNormalizationIgnoresCaseWhitespaceAndFullWidth() PASSED
+
+DuplicateIT > ac052_ownRevisionsAreExcludedOnResubmissionAndOnlyTheLatestRevisionOfOthersCounts() PASSED
+
+DuplicateIT > ac051_secondIdenticalSubmissionIsFlaggedAndTheFirstIsNot_andItCoexistsWithACompliantPolicy() PASSED
+
+ExpenseWorkflowIT > ac042_invalidInputsAreRejectedWithFieldErrors() PASSED
+
+ExpenseWorkflowIT > draftEditsRequireTheCurrentVersionAndListFiltersWork() PASSED
+
+ExpenseWorkflowIT > ac043_replayIsReauthorizedAndConcurrentSameKeyYieldsOneRevision() PASSED
+
+ExpenseWorkflowIT > ac043_optionalIdempotencyOnCreateReplaysTheSameExpense() PASSED
+
+ExpenseWorkflowIT > ac041_createdDraftHasRevisionOneAndIsPrivateToTheOwner() PASSED
+
+ExpenseWorkflowIT > ac044_ac045_submittedAndFinalizedExpensesCannotBeEditedOrSubmittedAgain() PASSED
+
+ExpenseWorkflowIT > ac043_idempotentRetrySameKeyReplaysWithoutASecondEffect() PASSED
+
+ExpenseWorkflowIT > ac042_submitValidationFailureIsAtomicNothingPersisted() PASSED
+
+MaliciousInputIT > oversizedAndMalformedBodiesAreClientErrorsNeverServerErrors() PASSED
+
+MaliciousInputIT > massAssignmentOfStatusTenantAndOwnerIsRejectedOrIgnored() PASSED
+
+MaliciousInputIT > anUnsafeCorrelationIdIsReplacedAndNeverEchoed() PASSED
+
+MaliciousInputIT > sqlInjectionAndMarkupPayloadsAreStoredAsInertTextAndNeverBreakQueries() PASSED
+
+PolicyAssessmentIT > ac032_ruleScopeCountryRoleAndOrgUnitDescendants() PASSED
+
+PolicyAssessmentIT > ac034_versionSelectionByTransactionDate_includingTheBoundaryDay() PASSED
+
+PolicyAssessmentIT > ac033_overlappingRulesAllEvaluatedAndStored() PASSED
+
+PolicyAssessmentIT > ac037_notEvaluatedNeverCompliant_noPolicyNoRuleAndCurrencyMismatch() PASSED
+
+PolicyAssessmentIT > ac031_hotelLimit350_boundaryAndViolationWithExactExcess() PASSED
+
+PolicyAssessmentIT > ac034_futureVersion350to400_doesNotAffectTodaysExpenseAndDraftEditsNeverTouchSnapshots() PASSED
+
+ExplanationDisabledIT > disabledProviderIsUnavailableAndTheDeterministicSummaryStillWorks() PASSED
+
+ExplanationEvalIT > e30TenantSuspendedDuringGeneration() PASSED
+
+ExplanationEvalIT > e30RoleRemovedDuringGeneration() PASSED
+
+ExplanationEvalIT > e18ConcurrentIdenticalRequestsCollapseToOneProviderCall() PASSED
+
+ExplanationEvalIT > e31RequestAuthorizationNeverReachesTheProvider() PASSED
+
+ExplanationEvalIT > lateResponseAfterResubmissionIsNotCurrent() PASSED
+
+ExplanationEvalIT > e30MembershipDeactivatedDuringGeneration() PASSED
+
+ExplanationEvalIT > lateResponseAfterMlChangeIsNotCurrent() PASSED
+
+ExplanationEvalIT > e15DerivedCurrentnessWithoutAnyWrite() PASSED
+
+ExplanationIT > unknownBodyFieldsAreRejected() PASSED
+
+ExplanationIT > cacheHitReturns200WithoutAProviderCall() PASSED
+
+ExplanationIT > dailyTokenBudgetIsEnforcedFromStoredTokens() PASSED
+
+ExplanationIT > providerFailuresAreResourceStatesNotHttpErrors() PASSED
+
+ExplanationIT > rawOutputIsVisibleOnlyToTheAuditor() PASSED
+
+ExplanationIT > reviewerRequestsAnExplanationAndGetsServerRenderedFacts() PASSED
+
+ExplanationIT > evidenceSummaryIsTheDeterministicFacts() PASSED
+
+ExplanationIT > accessControlMatrix() PASSED
+
+ExplanationIT > perUserRateLimitStopsBeforeAnyProviderCallAndIsAudited() PASSED
+
+ExplanationIT > explanationRowsAreInsertOnly() PASSED
+
+ExplanationProviderGuardIT > allowlistedTenantWithoutApiKeyIsUnavailableMissingCredentials() PASSED
+
+ExplanationProviderGuardIT > tenantOutsideTheAllowlistIsUnavailableWithoutACall() PASSED
+
+AuthSessionIT > idleAndAbsoluteSessionTimeoutsGive401SessionExpired_SEC_AUTH_02() PASSED
+
+AuthSessionIT > loginReturnsMeWithMembershipsRolesTenantTimeZoneAndCurrency() PASSED
+
+AuthSessionIT > storedHashIsArgon2idAndRehashedWhenParametersChange_SEC_AUTH_10() PASSED
+
+AuthSessionIT > fiveWrongPasswordsLockTheIdentityAndTheCorrectPasswordStaysBlocked_SEC_AUTH_04() PASSED
+
+AuthSessionIT > passwordChangeEnforcesPolicyReuseAndRevokesOtherSessions_SEC_AUTH_06_09_INV_16() PASSED
+
+AuthSessionIT > sessionCookieFlagsAndFixationProtection_SEC_AUTH_07_08() PASSED
+
+AuthSessionIT > unknownEmailAndWrongPasswordAreIndistinguishableAndCountedAlike_SEC_AUTH_05() PASSED
+
+AuthSessionIT > csrfTokenIsRequiredOnEveryMutatingCall_SEC_CSRF_01_02() PASSED
+
+AuthSessionIT > unauthenticatedRequestsAreRejectedWithProblemJson_SEC_AUTH_01() PASSED
+
+AuthSessionIT > logoutIsServerSideIdempotentAndTheCookieIsDead_SEC_AUTH_03() PASSED
+
+AuthSessionIT > disabledAccountIsCutOffAtOnceAndCannotLogIn() PASSED
+
+BootstrapApiIT > rcsiIsOnAndWrongTokenOrWeakPasswordCreatesNothing_SEC_AUTH_11() PASSED
+
+BootstrapApiIT > twentyConcurrentBootstrapsCreateExactlyOneAdminAndOneAuditEvent_SEC_AUTH_12() PASSED
+
+BootstrapApiIT > theEndpointIsClosedForeverAfterTheFirstAdminAndTheAdminCanLogIn() PASSED
+
+BootstrapApiIT > theLastPlatformAdminCannotBeRemovedAndConcurrentMutualRemovalLeavesOne_LAST_PLATFORM_ADMIN() PASSED
+
+InvitationIT > twentyFailuresFromOneIpBlockThatIpForTheWindow_SEC_DOS_02() PASSED
+
+InvitationIT > issueResponseIsIdenticalWhetherOrNotAnAccountExistsAndTouchesNoAccount_SEC_INV_01() PASSED
+
+InvitationIT > everyFailureCauseGivesTheSameBody_SEC_INV_02() PASSED
+
+InvitationIT > concurrentDoubleRedemptionOfOneTokenSucceedsExactlyOnce_SEC_INV_10() PASSED
+
+InvitationIT > newAccountForAnEmailThatAlreadyHasAnAccountIsRefusedAndThePasswordIsUntouched_SEC_INV_03_05() PASSED
+
+InvitationIT > existingAccountRedemptionNeedsTheSessionOfThatAccountAndConsent_SEC_INV_06_07_08() PASSED
+
+InvitationIT > expiredInvitationIsRejected_SEC_INV_11() PASSED
+
+InvitationIT > reissueInvalidatesTheOldTokenAndRevokeAndDeactivationKillTheCurrentOne_SEC_INV_12_13() PASSED
+
+InvitationIT > fiveFailedRedemptionsLockTheInvitationAndReissueUnlocksIt_SEC_INV_04() PASSED
+
+InvitationIT > newAccountRedemptionCreatesTheAccountActivatesTheMembershipAndStartsASession_SEC_INV_09_14() PASSED
+
+InvitationIT > twoTenantsInvitingTheSameNewEmailConcurrentlyYieldExactlyOneNewAccount_SEC_INV_18() PASSED
+
+LogRedactionIT > errorResponsesCarryNoStackTraceSqlOrClassNames_SEC_LOG_02() PASSED
+
+LogRedactionIT > failedLoginLogsOnlyAnEmailHashPrefix_SEC_LOG_03(CapturedOutput) PASSED
+
+LogRedactionIT > secretsNeverAppearInLogsOrAuditRows(CapturedOutput) PASSED
+
+MembershipAdminIT > twoAdminsRemovingEachOtherConcurrentlyLeaveAtLeastOneAdmin_SEC_AUTHZ_10() PASSED
+
+MembershipAdminIT > theLastTenantAdminCannotBeDemotedOrDeactivatedEvenByThemselves_SEC_AUTHZ_10() PASSED
+
+MembershipAdminIT > orgUnitsFormATreeWithUniqueNamesCycleProtectionAndSoftDelete() PASSED
+
+MembershipAdminIT > everyPrivilegeChangeIsAuditedWithActorTargetAndBeforeAfter_SEC_AUTHZ_12() PASSED
+
+MembershipAdminIT > grantingBeyondOwnScopeIsBlockedAndAuditedAsDenied() PASSED
+
+MembershipAdminIT > membershipListSupportsFiltersSortingPagingAndRejectsUnknownParameters() PASSED
+
+TenantIsolationIT > employeeRolesAreListedAndReplacedWithInUseProtection() PASSED
+
+TenantIsolationIT > crossTenantIdManipulationIs404AcrossGetUpdateListAndSearch_SEC_TEN_02_03_04() PASSED
+
+TenantIsolationIT > nonMemberNonexistentAndMalformedTenantAreIndistinguishable404_SEC_TEN_01() PASSED
+
+TenantIsolationIT > foreignOrBodyTenantIdsAreRejected_SEC_TEN_06_07_AUTHZ_07() PASSED
+
+TenantIsolationIT > deactivatedMembershipIsBlockedOtherTenantWorksAndReactivationRestores_SEC_TEN_13() PASSED
+
+TenantIsolationIT > roleRemovalIsEffectiveOnTheNextRequest_SEC_TEN_13() PASSED
+
+TenantIsolationIT > verticalEscalationIsDenied403_SEC_AUTHZ_02_03_04_06() PASSED
+
+TenantIsolationIT > suspendedTenantBlocksExistingSessionsWhileOthersWorkAndReactivationRestores_SEC_TEN_11_12() PASSED
+
+TenantIsolationIT > platformAdminHasNoImplicitTenantAccess_SEC_AUTHZ_05() PASSED
+
+TenantIsolationIT > thereIsNoTenantScopedCredentialReset_SEC_AUTHZ_11() PASSED
+
+TenantIsolationIT > compositeForeignKeysRejectCrossTenantReferences_SEC_DB_01() PASSED
+
+ModelRegistryIT > permissionsAndTenantView() PASSED
+
+ModelRegistryIT > failedVerificationChangesNothing() PASSED
+
+ModelRegistryIT > concurrentActivationsLeaveExactlyOneActive() PASSED
+
+ModelRegistryIT > activationKeepsExactlyOneActiveAndRetiresThePrevious() PASSED
+
+ModelRegistryIT > retireOnlyRegisteredModels() PASSED
+
+ModelRegistryIT > registerValidatesAndStoresMetadata() PASSED
+
+MonitoringIT > summaryReconcilesWithStoredRows() PASSED
+
+MonitoringIT > failedInferenceIsNeverCountedAsSuccess() PASSED
+
+MonitoringIT > controlRunIsStableAndAmountScaleShiftIsSignificant() PASSED
+
+MonitoringIT > zeroDenominatorsAreUnavailableNeverZero() PASSED
+
+MonitoringIT > missingReferenceIsInsufficientData() PASSED
+
+PlatformIT > createTenantProvisionsReferenceDataAndTheInitialAdminInvitationWorksEndToEnd() PASSED
+
+PlatformIT > credentialResetInvalidatesAllSessionsAndOutstandingTokensAndRedemptionInvalidatesThemAgain_SEC_INV_15_17() PASSED
+
+PlatformIT > platformEndpointsRequireThePlatformAdminFlagFreshOnEveryRequest() PASSED
+
+PlatformIT > platformAdminIsCreatedWithACredentialSetupTokenThatIsSingleUseAndExpires_SEC_AUTH_13() PASSED
+
+PlatformIT > duplicateSlugAndInvalidInputsAreRejected() PASSED
+
+PlatformIT > lifecycleIsAuditedAndCurrencyZoneAndSlugAreImmutable() PASSED
+
+PolicyAdminIT > concurrentPublishOfTheSameDraftHasExactlyOneWinner() PASSED
+
+PolicyAdminIT > rulesCanBeAddedUpdatedAndDeletedOnADraft() PASSED
+
+PolicyAdminIT > ac036_invalidRulesAreAllReportedTogetherAndNothingIsSaved() PASSED
+
+PolicyAdminIT > publishValidationCodesAndImmutability() PASSED
+
+PolicyAdminIT > categoriesCreateUpdateAndPermissions() PASSED
+
+PolicyAdminIT > visibilityAndPermissionsByRole() PASSED
+
+ReviewIT > evidenceChangedWhenMlCompletesBetweenGetAndDecide_andObservedEvidenceIsImmutable() PASSED
+
+ReviewIT > ac062_invalidTransitionsAndGuards() PASSED
+
+ReviewIT > ac065_clarificationAndResubmissionCreateANewRevisionWithHistory() PASSED
+
+ReviewIT > ac064_acknowledgementsAreRequiredToApprove() PASSED
+
+ReviewIT > ac067_feedbackIsImmutableSeparateFromTheDecisionAndOnePerAssessmentAndReviewer() PASSED
+
+ReviewIT > reviewQueueFiltersAndRoleVisibility() PASSED
+
+ReviewIT > selfReviewIsForbiddenEverywhereEvenWithBothRoles() PASSED
+
+ReviewIT > ac063_competingDecisionsExactlyOneWins() PASSED
+
+ReviewIT > ac061_validTransitionsApproveRejectAndClarify() PASSED
+
+{"timestamp":"2026-11-26T22:58:57.551776Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:57.5641737Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:57.5649853Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:57.5817205Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:57.6225058Z","message":"HikariPool-1 - Shutdown initiated...","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+Exception in thread "Thread-24" com.github.dockerjava.api.exception.NotFoundException: Status 404: {"message":"No such container: ca8233aa673050723fd3b511e99b284bd70bdbae86812b7032a42c5d464eddc2"}
+
+	at org.testcontainers.shaded.com.github.dockerjava.core.DefaultInvocationBuilder.execute(DefaultInvocationBuilder.java:241)
+	at org.testcontainers.shaded.com.github.dockerjava.core.DefaultInvocationBuilder.delete(DefaultInvocationBuilder.java:56)
+	at org.testcontainers.shaded.com.github.dockerjava.core.exec.RemoveContainerCmdExec.execute(RemoveContainerCmdExec.java:28)
+	at org.testcontainers.shaded.com.github.dockerjava.core.exec.RemoveContainerCmdExec.execute(RemoveContainerCmdExec.java:11)
+	at org.testcontainers.shaded.com.github.dockerjava.core.exec.AbstrSyncDockerCmdExec.exec(AbstrSyncDockerCmdExec.java:21)
+	at org.testcontainers.shaded.com.github.dockerjava.core.command.AbstrDockerCmd.exec(AbstrDockerCmd.java:33)
+	at org.testcontainers.shaded.com.github.dockerjava.core.command.RemoveContainerCmdImpl.exec(RemoveContainerCmdImpl.java:66)
+	at org.testcontainers.utility.JVMHookResourceReaper.lambda$prune$6(JVMHookResourceReaper.java:54)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.ForEachOps$ForEachTask.compute(ForEachOps.java:291)
+	at java.base/java.util.concurrent.CountedCompleter.exec(CountedCompleter.java:754)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.helpComplete(ForkJoinPool.java:1395)
+	at java.base/java.util.concurrent.ForkJoinPool.helpComplete(ForkJoinPool.java:2104)
+	at java.base/java.util.concurrent.ForkJoinTask.awaitDone(ForkJoinTask.java:420)
+	at java.base/java.util.concurrent.ForkJoinTask.invoke(ForkJoinTask.java:668)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateParallel(ForEachOps.java:160)
+{"timestamp":"2026-11-26T22:58:58.3680235Z","message":"HikariPool-1 - Shutdown completed.","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateParallel(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:233)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:765)
+	at org.testcontainers.utility.JVMHookResourceReaper.prune(JVMHookResourceReaper.java:49)
+	at org.testcontainers.utility.JVMHookResourceReaper.lambda$performCleanup$0(JVMHookResourceReaper.java:25)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testcontainers.utility.JVMHookResourceReaper.performCleanup(JVMHookResourceReaper.java:25)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+{"timestamp":"2026-11-26T22:58:58.3759957Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.3946069Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.3957148Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.4130672Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.4293715Z","message":"HikariPool-2 - Shutdown initiated...","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.4401335Z","message":"HikariPool-2 - Shutdown completed.","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.4464128Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.4645262Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.4663515Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.4858963Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.5040665Z","message":"HikariPool-3 - Shutdown initiated...","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.5131106Z","message":"HikariPool-3 - Shutdown completed.","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.5203756Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.5385432Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.5395818Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.5552983Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.5732462Z","message":"HikariPool-4 - Shutdown initiated...","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.5806061Z","message":"HikariPool-4 - Shutdown completed.","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.5869301Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.6081303Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.6091275Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.6311848Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.6478982Z","message":"HikariPool-14 - Shutdown initiated...","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.6548975Z","message":"HikariPool-14 - Shutdown completed.","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.6636152Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.6836536Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.6846521Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.702592Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.719574Z","message":"HikariPool-15 - Shutdown initiated...","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.7288798Z","message":"HikariPool-15 - Shutdown completed.","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.7353446Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.7535794Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.7545919Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.775496Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.7884766Z","message":"HikariPool-16 - Shutdown initiated...","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.7966393Z","message":"HikariPool-16 - Shutdown completed.","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.8037394Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.8220176Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.8230282Z","message":"Commencing graceful shutdown. Waiting for active requests to complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.8401094Z","message":"Graceful shutdown complete","logger":"org.springframework.boot.web.embedded.tomcat.GracefulShutdown","thread":"tomcat-shutdown","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.854253Z","message":"HikariPool-17 - Shutdown initiated...","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+{"timestamp":"2026-11-26T22:58:58.8618334Z","message":"HikariPool-17 - Shutdown completed.","logger":"com.zaxxer.hikari.HikariDataSource","thread":"SpringApplicationShutdownHook","level":"INFO","level_value":20000,"serviceName":"core-api","appVersion":"dev","service":"core-api","version":"dev"}
+
+BUILD SUCCESSFUL in 5m 55s
+6 actionable tasks: 6 executed
+integrationTest exit 0

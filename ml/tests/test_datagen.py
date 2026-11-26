@@ -1,7 +1,6 @@
 import csv
 import hashlib
 
-import pytest
 
 from datagen.generate import ANOMALY_TYPES, generate, verify
 

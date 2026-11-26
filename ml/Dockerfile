@@ -3,6 +3,8 @@
 # and build with --build-arg MODEL_SRC=none.
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app MODEL_DIR=/models
+# OS security patches released after the base image was built (Trivy gate)
+RUN apt-get update && apt-get -y --no-install-recommends upgrade && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt

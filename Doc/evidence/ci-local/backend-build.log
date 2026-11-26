@@ -1,0 +1,146 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.10.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :clean
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+> Task :jar SKIPPED
+> Task :assemble
+
+> Task :compileTestJava
+Note: D:\Spend_Gaurd\backend\src\test\java\ai\spendguard\ModularityTests.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :processTestResources NO-SOURCE
+> Task :testClasses
+
+> Task :test
+
+ModularityTests > containsTheElevenDesignedModules() PASSED
+
+ModularityTests > verifiesModules() PASSED
+
+MerchantNormalizerTest > vectors() PASSED
+
+RedactorTest > onlyAllowListedKeysSurviveAndUnknownTypesKeepNothing() PASSED
+
+RedactorTest > cursorsAreSignedAndTamperingIsRejected() PASSED
+
+ClaudeAdapterTest > requestShapeUsesConfiguredModelAndTheSubmitTool() PASSED
+
+ClaudeAdapterTest > noKeyMeansNoCredentials() PASSED
+
+OutputValidatorTest > benignTextPasses() PASSED
+
+OutputValidatorTest > g2UnknownRefAndG6UnknownType() PASSED
+
+OutputValidatorTest > lexiconCatchesConclusionsAndAdvice() PASSED
+
+OutputValidatorTest > everyCheckRunsSoTheReportListsAllFailures() PASSED
+
+OutputValidatorTest > g4DuplicateFindingAndMissingIncompleteLimitation() PASSED
+
+OutputValidatorTest > polarityDuplicateNegationAndMlNegation() PASSED
+
+OutputValidatorTest > g1Structure() PASSED
+
+OutputValidatorTest > validTemplateOutputPassesAllNineChecks() PASSED
+
+SnapshotAndRenderTest > untrustedTextIsNormalizedEscapedAndTruncatedAfterEscaping() PASSED
+
+SnapshotAndRenderTest > promptResourcesArePinned() PASSED
+
+SnapshotAndRenderTest > jpyHasNoMinorUnitsAndBhdHasThree() PASSED
+
+SnapshotAndRenderTest > snapshotIsMinimalAndHasNoIdentifiers() PASSED
+
+SnapshotAndRenderTest > hashIsStableForShuffledKeysAndEqualDecimalsAndChangesWithOneDigit() PASSED
+
+SnapshotAndRenderTest > factsAreRenderedFromSnapshotStringsOnly() PASSED
+
+SnapshotAndRenderTest > missingSectionsAreExplicit() PASSED
+
+SnapshotAndRenderTest > evidenceSummaryUsesTheSameSentences() PASSED
+
+SnapshotAndRenderTest > ruleLabelWithMarkupIsEscapedInTheSnapshotAndPlainInTheFact() PASSED
+
+SnapshotAndRenderTest > descriptionFlagFiresOnInstructionLikeText() PASSED
+
+PasswordTest > policyAppliesLengthBlocklistAndContextWords() PASSED
+
+PasswordTest > defaultsProduceArgon2idWithTheDesignedParameters() PASSED
+
+PasswordTest > changedParametersTriggerRehashOnNextLogin() PASSED
+
+PermissionMatrixTest > enumMatchesTheDocumentTableExactly() PASSED
+
+PermissionMatrixTest > selfReviewHelperComparesUserIds() PASSED
+
+PsiTest > statesFollowTheDocumentedThresholds() PASSED
+
+PsiTest > matchesPythonReference() PASSED
+
+PolicyEvaluatorTest > boundaryEqualIsWithinAndOneCentOverIsAViolation() PASSED
+
+PolicyEvaluatorTest > versionSelectionUsesTheGreatestEffectiveDateNotAfterTheTransactionDate() PASSED
+
+PolicyEvaluatorTest > unitScopeCoversDescendantsButNotOtherUnitsOrUnitlessOwners() PASSED
+
+PolicyEvaluatorTest > overlappingRulesAllAppearAndTheStrictestDecides() PASSED
+
+PolicyEvaluatorTest > noVersionAndNoRuleAreNotEvaluatedWithAReason() PASSED
+
+PolicyEvaluatorTest > identicalInputReproducesBothHashesRegardlessOfRuleListOrder() PASSED
+
+PolicyEvaluatorTest > currencyMismatchIsRecordedNeverConverted() PASSED
+
+CorrelationIdFilterTest > missingOrUnsafeIdIsReplacedByAGeneratedOne() PASSED
+
+CorrelationIdFilterTest > validIncomingIdIsKeptAndEchoed() PASSED
+
+MoneyTest > scaleAboveMinorUnitsIsRejected() PASSED
+
+MoneyTest > boundaryAmountsAreExact() PASSED
+
+MoneyTest > invalidCurrencyCodeRejected() PASSED
+
+MoneyTest > currenciesNeverMix() PASSED
+
+MoneyTest > amountSerializesAsJsonString() PASSED
+
+ProblemDetailsAdviceTest > businessErrorUsesCatalogueCodeStatusAndExtraMembers() PASSED
+
+ProblemDetailsAdviceTest > unexpectedExceptionLeaksNothing() PASSED
+
+ProblemDetailsAdviceTest > malformedJsonIs400() PASSED
+
+ProblemDetailsAdviceTest > validationFailureIs422WithFieldErrors() PASSED
+
+ProblemDetailsAdviceTest > unsupportedMediaTypeIs415AndUnknownPathIs404() PASSED
+
+ProblemDetailsAdviceTest > everyCodeHasUniqueTypeUriAndAStatus() PASSED
+
+SpendGuardPropertiesTest > timeoutOrderingIsEnforced() PASSED
+
+SpendGuardPropertiesTest > defaultsMatchDesign() PASSED
+
+UuidV7IdGeneratorTest > idsAreUnique() PASSED
+
+UuidV7IdGeneratorTest > producesVersion7Variant2WithTimestampPrefix() PASSED
+
+ArchitectureRulesTest > noWallClockOutsideClockConfig PASSED
+
+ArchitectureRulesTest > noPrintStackTrace PASSED
+
+> Task :check
+> Task :build
+
+BUILD SUCCESSFUL in 35s
+7 actionable tasks: 7 executed
+build exit 0

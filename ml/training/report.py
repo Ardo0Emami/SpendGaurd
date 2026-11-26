@@ -74,7 +74,7 @@ def render(r: dict) -> str:
         L.append(f"| {k} | " + " | ".join(f"{_f(v['recall'])} (n={v['n']}, median score {_f(v['medianScore'])})" for v in c["perType"].values()) + " |")
     sc = r["candidates"][sel["selected"]]
     L += ["", f"FPR by tenant (`{sel['selected']}`): " + ", ".join(f"{t}: {_f(v['fpr'])}" for t, v in sc["fprByTenant"].items()),
-          "", f"FPR by category: " + ", ".join(f"{t}: {_f(v['fpr'])}" for t, v in sc["fprByCategory"].items()),
+          "", "FPR by category: " + ", ".join(f"{t}: {_f(v['fpr'])}" for t, v in sc["fprByCategory"].items()),
           "", f"Cold-start segment (peer or employee history insufficient): {sc['coldStart']}", "",
           "## 9. Error analysis (selected model, test split)", ""]
     ea = r["errorAnalysis"]

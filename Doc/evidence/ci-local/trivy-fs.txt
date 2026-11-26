@@ -1,0 +1,16 @@
+2026-11-26T22:52:56Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-26T22:52:56Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-11-26T22:52:56Z	INFO	[secret] Secret scanning is enabled
+2026-11-26T22:52:56Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-11-26T22:52:56Z	INFO	[secret] Please see also https://aquasecurity.github.io/trivy/v0.58/docs/scanner/secret#recommendation for faster secret detection
+2026-11-26T22:52:56Z	ERROR	[rego] Error occurred while parsing. Trying to fallback to embedded check	file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              ^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" \"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-26T22:52:56Z	ERROR	[rego] Failed to find embedded check, skipping	file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego"
+2026-11-26T22:52:56Z	ERROR	[rego] Error occurred while parsing	file_path="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego" err="root/.cache/trivy/policy/content/policies/cloud/policies/aws/ec2/specify_ami_owners.rego:30: rego_type_error: undefined ref: input.aws.ec2.requestedamis[__local622__]\n\tinput.aws.ec2.requestedamis[__local622__]\n\t              ^\n\t              have: \"requestedamis\"\n\t              want (one of): [\"instances\" \"launchconfigurations\" \"launchtemplates\" \"networkacls\" \"securitygroups\" \"subnets\" \"volumes\" \"vpcs\"]"
+2026-11-26T22:52:57Z	INFO	[npm] To collect the license information of packages, "npm install" needs to be performed beforehand	dir="e2e/node_modules"
+2026-11-26T22:52:57Z	INFO	[npm] To collect the license information of packages, "npm install" needs to be performed beforehand	dir="frontend/node_modules"
+2026-11-26T22:52:57Z	WARN	[pip] Unable to find python `site-packages` directory. License detection is skipped.	err="unable to find path to Python executable"
+2026-11-26T22:52:57Z	INFO	Suppressing dependencies for development and testing. To display them, try the '--include-dev-deps' flag.
+2026-11-26T22:52:57Z	INFO	Number of language-specific files	num=3
+2026-11-26T22:52:57Z	INFO	[npm] Detecting vulnerabilities...
+2026-11-26T22:52:57Z	INFO	[pip] Detecting vulnerabilities...
+2026-11-26T22:52:57Z	INFO	Detected config files	num=4

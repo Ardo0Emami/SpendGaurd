@@ -136,6 +136,8 @@ Each automated test carries its AC id(s) in the display name or an annotation (`
 
 ## 5. Traceability matrix (every mandatory AC)
 
+> **Implementation status (2026-11-26):** the test names below are the *planned* ones. The tests that actually exist and ran, with a PASS / FAIL / BLOCKED status per criterion, are in [16 Acceptance Report](16-Acceptance-Report.md).
+
 Legend for method: **U** unit, **S** slice, **I** integration, **SEC** security negative, **C** concurrency, **ARCH** architecture test, **E2E** Playwright, **FE** frontend test, **ML** pytest, **LLM** eval suite, **MAN** manual procedure, **RPT** generated report. "Test names" are `Class#method` unless noted; abbreviations: BE = `backend/src/test` or `integrationTest`; FE = `frontend/src`; E2E = `e2e/tests`.
 
 ### FR-01 Tenant lifecycle and isolation
@@ -444,11 +446,11 @@ Eval case **E32** (09 section 11.2) runs against the actual emitted prompt (syst
 
 | SG | Decision | Status |
 |---|---|---|
-| SG-001 | D1 | Design resolved; **implementation verification pending** for the lock behaviour (a locking read under RCSI blocks the worker's completion, 200-iteration no-deadlock run) |
-| C1 | Baseline 1.0 | Design resolved; **implementation verification pending**: concurrent bootstrap test (20 requests, RCSI ON) |
-| C3 | Baseline 1.0 | Design resolved; **implementation verification pending**: E32 emitted-prompt test |
-| SG-002 | D2 | Design resolved; **implementation verification pending, explicitly**: the Testcontainers SQL Server 2022 test with RCSI ON is the acceptance gate; fallback is defined |
-| SG-003 | D3 | Design resolved; verification by the gate negatives above and the 09 eval suite; residual limit for free text documented |
+| SG-001 | D1 | Design resolved; lock behaviour **VERIFIED 2026-11-26**: `RevisionLockIT` (4 tests; a locking read under RCSI blocks the worker's completion; two 200-iteration no-deadlock runs). Evidence `Doc/evidence/ci-local/backend-integrationTest.log` |
+| C1 | Baseline 1.0 | Design resolved; **VERIFIED 2026-11-26**: `BootstrapConcurrencyIT`, `BootstrapApiIT` (20 concurrent requests, RCSI ON, exactly one admin) |
+| C3 | Baseline 1.0 | Design resolved; **VERIFIED 2026-11-26**: `LlmEvalSuite` E32 and `SnapshotAndRenderTest` (fake provider; no live claim) |
+| SG-002 | D2 | Design resolved; **VERIFIED 2026-11-26**: `OutboxClaimIT` (Testcontainers SQL Server 2022 CU28, RCSI ON; production hints work, fallback not needed). Evidence `Doc/evidence/backend/sg002.md` |
+| SG-003 | D3 | Design resolved; **VERIFIED 2026-11-26** (fake provider) by `OutputValidatorTest` and the eval suite E01-E32; residual limit for free text documented |
 | SG-004 | D4 | Design resolved |
 | SG-005 | D5 | Design resolved; trusted-delivery and self-redemption inference documented as limitations |
 | SG-006 | D6 | Design resolved; duplicate provider calls across instances documented as accepted |
@@ -525,7 +527,7 @@ Additional e2e: `sc00-setup.spec.ts` (platform admin tenant lifecycle, tenant ad
 
 ## 9. Final acceptance gate checklist (requirements section 9 deliverables)
 
-Run by the developer and recorded in `doc/reports/final-acceptance.md`. A criterion without evidence is not passed. The document must also list **failures, skipped tests, mocked integrations, and deferred/optional capabilities**.
+Run by the developer and recorded in [16 Acceptance Report](16-Acceptance-Report.md) (section 4 holds the status of each row below). A criterion without evidence is not passed. The document must also list **failures, skipped tests, mocked integrations, and deferred/optional capabilities**.
 
 | # | Deliverable (section 9) | Gate check | Evidence | Status |
 |---|---|---|---|---|

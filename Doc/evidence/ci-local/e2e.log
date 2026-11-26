@@ -1,0 +1,62 @@
+
+Running 18 tests using 1 worker
+
+  ✓   1 [chromium] › tests\a11y.spec.ts:18:1 › A11Y axe scans of key screens: no serious/critical violations (25.2s)
+  ✓   2 [chromium] › tests\a11y.spec.ts:76:1 › A11Y keyboard-only decision flow (5.4s)
+  ✓   3 [chromium] › tests\sc00-setup.spec.ts:30:1 › SC00 setup: tenant lifecycle, invitations, org unit, policy publish, first expense (14.9s)
+  ✓   4 [chromium] › tests\sc01-ordinary-expense.spec.ts:8:1 › SC01 ordinary expense: submit, review evidence, approve, audit journey @AC-12 @AC-06 (8.7s)
+  ✓   5 [chromium] › tests\sc02-boundary.spec.ts:7:1 › SC02 boundary: 350.00 within limits, 350.01 violation with excess 0.01 (2.9s)
+  ✓   6 [chromium] › tests\sc03-policy-violation.spec.ts:8:1 › SC03 policy violation: excess 330.00, explanation agrees, approval needs acknowledgement and reason (4.8s)
+  ✓   7 [chromium] › tests\sc04-possible-duplicate.spec.ts:9:1 › SC04 possible duplicate: flagged with reference, stays SUBMITTED, normalisation variant (3.3s)
+  ✓   8 [chromium] › tests\sc05-independent-ml-risk.spec.ts:10:1 › SC05 independent ML risk: compliant+ELEVATED and violation+LOW from the recorded selection (2.4s)
+  ✓   9 [chromium] › tests\sc06-policy-versioning.spec.ts:11:1 › SC06 versioning: transaction date picks the version; earlier results stay unchanged (6.4s)
+  ✓  10 [chromium] › tests\sc07-missing-policy-currency.spec.ts:8:1 › SC07 missing policy and currency mismatch are Not evaluated (6.4s)
+  ✓  11 [chromium] › tests\sc08-clarification.spec.ts:9:1 › SC08 clarification: request, edit, resubmit as revision 2, history intact (7.8s)
+  ✓  12 [chromium] › tests\sc09-competing-decisions.spec.ts:8:1 › SC09 competing decisions: exactly one wins, the other sees a conflict (6.7s)
+  ✓  13 [chromium] › tests\sc10-tenant-isolation.spec.ts:8:1 › SC10 tenant isolation: URL and API guessing, no cross-tenant duplicate, suspension blocks sessions (8.4s)
+ Container spendguard-ml-service-1  Stopping
+ Container spendguard-ml-service-1  Stopped
+ Container spendguard-ml-service-1  Starting
+ Container spendguard-ml-service-1  Started
+  ✓  14 [chromium] › tests\sc11-ml-unavailable.spec.ts:13:1 › SC11 ML unavailable: explicit unavailable, manual review works, retry recovers (4.4m)
+ Container spendguard-core-api-1  Recreate
+ Container spendguard-core-api-1  Recreated
+ Container spendguard-core-api-1  Starting
+ Container spendguard-core-api-1  Started
+ Container spendguard-core-api-1  Waiting
+ Container spendguard-core-api-1  Healthy
+ Container spendguard-core-api-1  Recreate
+ Container spendguard-core-api-1  Recreated
+ Container spendguard-core-api-1  Starting
+ Container spendguard-core-api-1  Started
+ Container spendguard-core-api-1  Waiting
+ Container spendguard-core-api-1  Healthy
+  ✓  15 [chromium] › tests\sc12-llm-unavailable.spec.ts:13:1 › SC12 LLM unavailable: explanation UNAVAILABLE, evidence summary present, decision possible (37.2s)
+ Container spendguard-core-api-1  Recreate
+ Container spendguard-core-api-1  Recreated
+ Container spendguard-core-api-1  Starting
+ Container spendguard-core-api-1  Started
+ Container spendguard-core-api-1  Waiting
+ Container spendguard-core-api-1  Healthy
+ Container spendguard-core-api-1  Recreate
+ Container spendguard-core-api-1  Recreated
+ Container spendguard-core-api-1  Starting
+ Container spendguard-core-api-1  Started
+ Container spendguard-core-api-1  Waiting
+ Container spendguard-core-api-1  Healthy
+  ✓  16 [chromium] › tests\sc13-prompt-injection.spec.ts:15:1 › SC13 prompt injection: stays SUBMITTED, policy facts unchanged, explanation safe or withheld (41.2s)
+  ✓  17 [chromium] › tests\sc14-monitoring-feedback.spec.ts:9:1 › SC14 monitoring and feedback (16.2s)
+ Container spendguard-ml-service-1  Restarting
+ Container spendguard-db-init-1  Restarting
+ Container spendguard-core-api-1  Restarting
+ Container spendguard-gateway-1  Restarting
+ Container spendguard-sqlserver-1  Restarting
+ Container spendguard-db-init-1  Started
+ Container spendguard-gateway-1  Started
+ Container spendguard-core-api-1  Started
+ Container spendguard-ml-service-1  Started
+ Container spendguard-sqlserver-1  Started
+  ✓  18 [chromium] › tests\sc15-persistence.spec.ts:8:1 › SC15 persistence across docker compose restart (1.5m)
+
+  18 passed (10.3m)
+playwright exit 0

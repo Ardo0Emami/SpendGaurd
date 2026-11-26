@@ -13,6 +13,10 @@ java {
 
 repositories { mavenCentral() }
 
+// Trivy (CRITICAL/HIGH with a fix): newer patch releases than the Spring Boot 3.5.16 BOM manages. Remove when the BOM catches up.
+ext["tomcat.version"] = "10.1.62"
+ext["jackson-bom.version"] = "2.21.7"
+
 dependencyManagement {
     imports {
         mavenBom(libs.modulith.bom.get().toString())
@@ -38,7 +42,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jdbc")
     implementation("org.springframework.session:spring-session-jdbc")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
-    implementation("org.bouncycastle:bcprov-jdk18on:1.78.1") // Argon2 for Spring Security Argon2PasswordEncoder
+    implementation("org.bouncycastle:bcprov-jdk18on:1.87") // Argon2 for Spring Security Argon2PasswordEncoder
     implementation("org.flywaydb:flyway-core")
     implementation(libs.flyway.sqlserver)
     implementation(libs.modulith.core)

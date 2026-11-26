@@ -10,4 +10,9 @@ paths = [
   '''^\.env\.example$''',
   '''^backend/src/integrationTest/.*TestDatabase\.java$''',
   '''^backend/src/main/resources/application-local\.yml$''',
+  # reviewed false positives: synthetic test constants (passwords, idempotency keys, canary strings) and an API-spec heading
+  '''^backend/src/integrationTest/java/ai/spendguard/identity/(BootstrapApiIT|LogRedactionIT|InvitationIT)\.java$''',
+  '''^backend/src/integrationTest/java/ai/spendguard/support/TestFixtures\.java$''',
+  '''^frontend/src/shared/api/baseApi\.test\.ts$''',
+  '''^Doc/10-API-Specification\.md$''',
 ]

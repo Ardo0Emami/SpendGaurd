@@ -21,3 +21,4 @@ extend-exclude = ["data", "runs", "artifacts"]
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]
+ignore = ["E741"]

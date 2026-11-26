@@ -2,15 +2,12 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import platform
-import sys
 import time
 from pathlib import Path
 
 import joblib
-import numpy as np
 
 import spendguard_features as sf
 from spendguard_features.schema import C

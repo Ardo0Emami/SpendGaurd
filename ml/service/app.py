@@ -10,7 +10,6 @@ import threading
 import time
 import uuid
 from datetime import datetime, timezone
-from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
@@ -22,7 +21,7 @@ from spendguard_features.bundle import BundleError, evidence_hash, parse_bundle
 from spendguard_features.features import InsufficientHistory, compute_features
 
 from .errors import ServiceError
-from .store import SHA_RE, VERSION_RE, ModelStore
+from .store import ModelStore
 
 BODY_LIMIT = 1_000_000
 COMPUTE_BUDGET_S = 3.0

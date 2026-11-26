@@ -1,0 +1,7 @@
+# Reviewed exceptions (Trivy image scan, CRITICAL/HIGH with a fix). Each needs a reason; revisit on every dependency bump.
+# mssql-jdbc 12.10.2.jre11 IS in the advisory's fixed list (12.10.2.jre11); Trivy compares the "12.10.2" prefix and flags it: false positive.
+CVE-2025-59250
+# spring-webmvc 6.2.19: the fix exists only in Spring Framework 7.0.9 (needs Spring Boot 4, a major migration). The vulnerable code path is
+# XsltView / XSLT view resolution; core-api is a JSON-only API, registers no view resolver and renders no XSLT. Accepted until the Boot 4 upgrade.
+CVE-2026-47884
+CVE-2026-47890
