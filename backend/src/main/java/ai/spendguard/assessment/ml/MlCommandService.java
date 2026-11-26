@@ -44,13 +44,11 @@ public class MlCommandService {
     /** HTTP status and body of an operation, {@code replayed} when served from the idempotency record. */
     public record Outcome(int status, JsonNode body, boolean replayed) {}
 
-    private static final Pattern KEY = Pattern.compile("^[A-Za-z0-9._:-]{16,64}$");
-
     private final JdbcClient jdbc;
     private final TransactionTemplate tx;
     private final MlAssessmentRepository assessments;
     private final ModelRegistryService models;
-    private final IdempotencyStore idem;
+    private final ai.spendguard.shared.idempotency.IdempotencyService idem;
     private final MlAssessmentReader reader;
     private final AuditService audit;
     private final IdGenerator ids;
@@ -59,7 +57,7 @@ public class MlCommandService {
     private final SpendGuardProperties props;
 
     MlCommandService(JdbcClient jdbc, TransactionTemplate tx, MlAssessmentRepository assessments, ModelRegistryService models,
-                     IdempotencyStore idem, MlAssessmentReader reader, AuditService audit, IdGenerator ids, Clock clock,
+                     ai.spendguard.shared.idempotency.IdempotencyService idem, MlAssessmentReader reader, AuditService audit, IdGenerator ids, Clock clock,
                      ObjectMapper mapper, SpendGuardProperties props) {
         this.jdbc = jdbc;
         this.tx = tx;
@@ -95,7 +93,7 @@ public class MlCommandService {
 
     public Outcome retry(UUID tenantId, UUID actorUserId, RevisionRef rev, UUID mlAssessmentId, String key) {
         String hash = hash("ML_RETRY", rev.expenseId(), rev.revisionNo(), mlAssessmentId, "");
-        return idempotent(tenantId, actorUserId, "ML_RETRY", key, hash,
+        return idempotent(tenantId, actorUserId, "ML_RETRY", key, hash, 200,
                 () -> models.active().map(ModelVersionView::id),
                 activeModel -> {
                     UUID id = assessments.retry(tenantId, rev.revisionId(), mlAssessmentId, ids.newId(), Wire.utc(clock),
@@ -110,7 +108,7 @@ public class MlCommandService {
 
     public Outcome reassess(UUID tenantId, UUID actorUserId, RevisionRef rev, UUID modelVersionId, String key) {
         String hash = hash("ML_REASSESS", rev.expenseId(), rev.revisionNo(), null, String.valueOf(modelVersionId));
-        return idempotent(tenantId, actorUserId, "ML_REASSESS", key, hash,
+        return idempotent(tenantId, actorUserId, "ML_REASSESS", key, hash, 201,
                 () -> resolveTarget(modelVersionId), // may call the ML service: runs before the transaction
                 target -> {
                     UUID newId = ids.newId();
@@ -137,41 +135,25 @@ public class MlCommandService {
         return m;
     }
 
-    private <P> Outcome idempotent(UUID tenantId, UUID userId, String op, String key, String hash, Supplier<P> prepare,
+    private <P> Outcome idempotent(UUID tenantId, UUID userId, String op, String key, String hash, int status, Supplier<P> prepare,
                                    Function<P, Outcome> apply) {
-        if (key == null || key.isBlank()) {
-            throw new ApiException(ErrorCode.IDEMPOTENCY_KEY_REQUIRED, "The Idempotency-Key header is required.");
-        }
-        if (!KEY.matcher(key).matches()) {
-            throw new ApiException(ErrorCode.INVALID_IDEMPOTENCY_KEY, "The Idempotency-Key must be 16-64 characters of [A-Za-z0-9._:-].");
-        }
-        Optional<IdempotencyStore.Stored> stored = idem.find(tenantId, userId, op, key);
-        if (stored.isPresent()) {
-            return replay(stored.get(), hash);
+        ai.spendguard.shared.idempotency.IdempotencyService.requireKey(key, true);
+        var replayed = idem.peek(tenantId, userId, op, key, hash);
+        if (replayed.isPresent()) {
+            return replay(replayed.get());
         }
         P prepared = prepare.get();
-        try {
-            return tx.execute(ts -> {
-                idem.begin(tenantId, userId, op, key, hash); // first statement: a concurrent duplicate blocks here, then replays
-                Outcome o = apply.apply(prepared);
-                idem.complete(tenantId, userId, op, key, o.status(), o.body().toString(), UUID.fromString(o.body().get("id").asText()));
-                return o;
-            });
-        } catch (DuplicateKeyException e) {
-            return idem.find(tenantId, userId, op, key).map(s -> replay(s, hash))
-                    .orElseThrow(() -> new ApiException(ErrorCode.IDEMPOTENCY_IN_PROGRESS, "An identical request is in progress.").retryAfter(1));
-        }
+        var r = idem.run(tenantId, userId, op, key, hash, status, () -> apply.apply(prepared).body());
+        return r.replayed() ? replay(r) : new Outcome(r.status(), readBody(r.body()), false);
     }
 
-    private Outcome replay(IdempotencyStore.Stored s, String hash) {
-        if (!s.requestHash().equals(hash)) {
-            throw new ApiException(ErrorCode.IDEMPOTENCY_KEY_REUSED, "The Idempotency-Key was used with a different request.");
-        }
-        if (s.status() == null) {
-            throw new ApiException(ErrorCode.IDEMPOTENCY_IN_PROGRESS, "An identical request is in progress.").retryAfter(1);
-        }
+    private Outcome replay(ai.spendguard.shared.idempotency.IdempotencyService.Result r) {
+        return new Outcome(r.status(), readBody(r.body()), true);
+    }
+
+    private ObjectNode readBody(String body) {
         try {
-            return new Outcome(s.status(), mapper.readTree(s.body()), true);
+            return (ObjectNode) mapper.readTree(body);
         } catch (java.io.IOException e) {
             throw new IllegalStateException(e);
         }

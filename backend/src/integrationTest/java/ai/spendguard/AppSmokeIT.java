@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
-import ai.spendguard.support.TestMlPorts;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalManagementPort;
 import org.springframework.http.HttpEntity;
@@ -25,7 +24,6 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
 /** The whole application starts against the real database: restricted runtime login, Flyway as owner, Spring Session JDBC. */
-@Import(TestMlPorts.class)
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = "management.server.port=0")
 @ActiveProfiles("test")
 class AppSmokeIT {
@@ -53,7 +51,7 @@ class AppSmokeIT {
     void startsMigratesAndRunsOnRcsiWithTheRestrictedLogin() {
         assertThat(jdbc.queryForObject("SELECT is_read_committed_snapshot_on FROM sys.databases WHERE name = DB_NAME()", Integer.class)).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT SUSER_NAME()", String.class)).isEqualTo("spendguard_app");
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1", Integer.class)).isEqualTo(14);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1", Integer.class)).isEqualTo(15);
     }
 
     @Test

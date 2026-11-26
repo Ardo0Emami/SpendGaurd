@@ -90,20 +90,32 @@ public class IdempotencyService {
         throw new ApiException(ErrorCode.IDEMPOTENCY_IN_PROGRESS, "A request with this Idempotency-Key is still being processed.").retryAfter(1);
     }
 
+    /** The stored response for a live key (replayed), empty when unseen; 422 when the key was used with a different request. */
+    public java.util.Optional<Result> peek(UUID tenantId, UUID userId, String operation, String key, String requestHash) {
+        var existing = jdbc.sql("""
+                        SELECT request_hash, response_status, response_body FROM idempotency_record
+                        WHERE tenant_id = :t AND actor_user_id = :u AND operation = :o AND idempotency_key = :k AND expires_at > :now
+                        """).param("t", tenantId).param("u", userId).param("o", operation).param("k", key).param("now", Wire.utc(clock))
+                .query((rs, i) -> new String[]{rs.getString(1).trim(), rs.getString(2), rs.getString(3)}).optional();
+        if (existing.isEmpty()) {
+            return java.util.Optional.empty();
+        }
+        if (!existing.get()[0].equals(requestHash)) {
+            throw new ApiException(ErrorCode.IDEMPOTENCY_KEY_REUSED, "The Idempotency-Key was already used with a different request.");
+        }
+        if (existing.get()[1] == null) {
+            throw new ApiException(ErrorCode.IDEMPOTENCY_IN_PROGRESS, "An identical request is in progress.").retryAfter(1);
+        }
+        return java.util.Optional.of(new Result(Integer.parseInt(existing.get()[1]), existing.get()[2], true));
+    }
+
     private Result inner(UUID tenantId, UUID userId, String operation, String key, String requestHash, int status, Supplier<Object> command) {
         LocalDateTime now = Wire.utc(clock);
         jdbc.sql("DELETE FROM idempotency_record WHERE tenant_id = :t AND actor_user_id = :u AND operation = :o AND idempotency_key = :k AND expires_at <= :now")
                 .param("t", tenantId).param("u", userId).param("o", operation).param("k", key).param("now", now).update();
-        var existing = jdbc.sql("""
-                        SELECT request_hash, response_status, response_body FROM idempotency_record
-                        WHERE tenant_id = :t AND actor_user_id = :u AND operation = :o AND idempotency_key = :k
-                        """).param("t", tenantId).param("u", userId).param("o", operation).param("k", key)
-                .query((rs, i) -> new String[]{rs.getString(1).trim(), rs.getString(2), rs.getString(3)}).optional();
-        if (existing.isPresent()) {
-            if (!existing.get()[0].equals(requestHash)) {
-                throw new ApiException(ErrorCode.IDEMPOTENCY_KEY_REUSED, "The Idempotency-Key was already used with a different request.");
-            }
-            return new Result(Integer.parseInt(existing.get()[1]), existing.get()[2], true);
+        var replay = peek(tenantId, userId, operation, key, requestHash);
+        if (replay.isPresent()) {
+            return replay.get();
         }
         UUID id = ids.newId();
         try {

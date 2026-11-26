@@ -20,7 +20,7 @@ import org.springframework.test.context.DynamicPropertySource;
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = "management.server.port=0")
 @ActiveProfiles("test")
-@Import({TestMlPorts.class, TestFaults.class})
+@Import(TestFaults.class)
 public abstract class ApiIntegrationTest {
 
     public static final String DATABASE = "sg_api";

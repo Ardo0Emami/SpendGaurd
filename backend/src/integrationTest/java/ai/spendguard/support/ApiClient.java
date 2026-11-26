@@ -169,7 +169,12 @@ public final class ApiClient {
         int eq = parts[0].indexOf('=');
         String name = parts[0].substring(0, eq).trim();
         String value = parts[0].substring(eq + 1).trim();
-        boolean expired = value.isEmpty() || setCookie.toLowerCase().contains("max-age=0") || setCookie.toLowerCase().contains("1970");
+        // judge the attributes only: a random token value can contain "1970" (that made cookies vanish ~1 in 2000, i.e. the CSRF 403 flake)
+        boolean expired = value.isEmpty();
+        for (int i = 1; i < parts.length; i++) {
+            String attr = parts[i].trim().toLowerCase();
+            expired |= attr.equals("max-age=0") || (attr.startsWith("expires=") && attr.contains("1970"));
+        }
         if (expired) {
             cookies.remove(name);
         } else {
