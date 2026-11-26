@@ -30,10 +30,10 @@ public final class Resources {
 
     private Resources() {
         try {
-            byte[] sys = read(FILES.get(0));
-            byte[] sch = read(FILES.get(1));
-            byte[] tpl = read(FILES.get(2));
-            byte[] lex = read(FILES.get(3));
+            byte[] sys = lf(read(FILES.get(0)));
+            byte[] sch = lf(read(FILES.get(1)));
+            byte[] tpl = lf(read(FILES.get(2)));
+            byte[] lex = lf(read(FILES.get(3)));
             systemPrompt = new String(sys, StandardCharsets.UTF_8);
             schemaJson = new String(sch, StandardCharsets.UTF_8);
             schema = MAPPER.readTree(sch);
@@ -53,6 +53,11 @@ public final class Resources {
 
     public static Resources get() {
         return INSTANCE;
+    }
+
+    /** Line endings must not change the pinned hash (Windows checkouts). */
+    private static byte[] lf(byte[] b) {
+        return new String(b, StandardCharsets.UTF_8).replace("\r\n", "\n").getBytes(StandardCharsets.UTF_8);
     }
 
     private static byte[] read(String path) throws IOException {
