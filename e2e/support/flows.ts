@@ -29,3 +29,13 @@ export const confirmButton = (dlg: Locator, d: keyof typeof CONFIRM) => dlg.getB
 export async function waitMlSettled(page: Page) {
   await expect(page.getByTestId('signal-ml')).not.toContainText(/Scoring pending/, { timeout: 90_000 });
 }
+
+/** Waits for the success banner after a decision (the same text is also announced in a live region, hence first()). */
+export async function expectDecided(page: Page, what: 'approve' | 'reject' | 'request clarification') {
+  await expect(page.getByText(new RegExp(`Decision recorded: ${what}`, 'i')).first()).toBeVisible();
+}
+
+/** Ticks every acknowledgement the dialog lists (the dialog asks for exactly the applicable ones). */
+export async function acknowledgeAll(dlg: Locator) {
+  for (const c of await dlg.getByRole('checkbox').all()) await c.check();
+}

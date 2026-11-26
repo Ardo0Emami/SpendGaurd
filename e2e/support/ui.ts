@@ -29,10 +29,10 @@ export async function submitViaUi(page: Page, tenantId: string, e: { merchant: s
   await page.getByLabel('Transaction date').fill(e.date);
   await page.getByLabel('Category').selectOption(e.category);
   await page.getByLabel('Merchant').fill(e.merchant);
-  await page.getByLabel('Amount', { exact: true }).fill(e.amount);
+  await page.locator('#field-amount').fill(e.amount);
   if (e.currency) await page.getByLabel('Currency').selectOption(e.currency);
   await page.getByLabel('Country (ISO 2-letter)').fill(e.country ?? 'CA');
-  if (e.description) await page.getByLabel('Description').fill(e.description);
+  await page.getByLabel('Description').fill(e.description ?? 'e2e expense');
   await page.getByRole('button', { name: 'Submit', exact: true }).first().click();
   const dlg = page.getByRole('dialog');
   await dlg.getByRole('button', { name: 'Submit', exact: true }).click();

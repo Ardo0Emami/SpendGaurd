@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useBlocker, useParams, useSearchParams } from 'react-router-dom';
-import { Alert, Box, Button, List, ListItemButton, ListItemText, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button, List, ListItem, ListItemButton, ListItemText, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from '@mui/material';
 import LockIcon from '@mui/icons-material/Lock';
 import EditNoteIcon from '@mui/icons-material/EditNote';
 import { PageHeader } from '@/shared/ui/PageHeader';
@@ -70,7 +70,8 @@ export default function PolicyEditorPage() {
           {versions.length === 0 ? <EmptyState title="No versions yet" /> : (
             <List>
               {versions.map((v, i) => (
-                <ListItemButton key={v.id} selected={v.id === selectedId} onClick={() => setSp({ version: v.id })} aria-current={v.id === selectedId ? 'true' : undefined}>
+                <ListItem key={v.id} disablePadding>
+                <ListItemButton selected={v.id === selectedId} onClick={() => setSp({ version: v.id })} aria-current={v.id === selectedId ? 'true' : undefined}>
                   <ListItemText
                     primary={<>{label(v, versions.length - 1 - i)} <EntityStatusChip status={v.status} /></>}
                     secondary={<>
@@ -80,6 +81,7 @@ export default function PolicyEditorPage() {
                     slotProps={{ primary: { component: 'div' }, secondary: { component: 'div' } }}
                   />
                 </ListItemButton>
+                </ListItem>
               ))}
             </List>
           )}

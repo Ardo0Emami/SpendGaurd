@@ -161,7 +161,7 @@ export default function MonitoringPage() {
   const { tenantId } = useTenant();
   const today = useMemo(todayIso, []);
   const [from, setFrom] = useState(addDaysIso(today, -30));
-  const [to, setTo] = useState(today);
+  const [to, setTo] = useState(addDaysIso(today, 1)); // exclusive upper bound: tomorrow, so that today's assessments are inside the default window
   const [model, setModel] = useState('');
   const models = useListTenantModelsQuery(tenantId);
   const filters = { tenantId, from, to, modelVersion: model || undefined };

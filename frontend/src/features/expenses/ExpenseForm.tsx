@@ -48,7 +48,7 @@ export function ExpenseForm({ initial, categories, readOnly, busy, error, onSave
           </TextField>
         </Stack>
         <TextField id="field-country" label="Country (ISO 2-letter)" required slotProps={{ input: ro }} {...register('country')} {...err('country')} />
-        <TextField id="field-description" label="Description" multiline minRows={2} slotProps={{ input: ro }} {...register('description')} {...err('description')} />
+        <TextField id="field-description" label="Description" required multiline minRows={2} slotProps={{ input: ro }} {...register('description')} {...err('description')} />
         <TextField id="field-receiptRef" label="Receipt reference" slotProps={{ input: ro }} {...register('receiptRef')} {...err('receiptRef')} />
         {!readOnly && (
           <Stack direction="row" spacing={1}>

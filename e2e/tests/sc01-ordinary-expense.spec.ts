@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { fixtures } from '../support/env';
 import { newSession, submitViaUi } from '../support/ui';
-import { confirmButton, decide, openReview, waitMlSettled } from '../support/flows';
+import { confirmButton, decide, expectDecided, openReview, waitMlSettled } from '../support/flows';
 import { isoDaysAgo } from '../support/api';
 
 // SC01 (Doc/13 section 8): ordinary CAD 120 hotel expense, within limits, real ML assessment, approved, auditor journey.
@@ -25,12 +25,12 @@ test('SC01 ordinary expense: submit, review evidence, approve, audit journey @AC
 
   const dlg = await decide(rev.page, 'Approve', 'Ordinary stay within the hotel limit.');
   await confirmButton(dlg, 'Approve').click();
-  await expect(rev.page.getByText(/approved/i).first()).toBeVisible();
+  await expectDecided(rev.page, 'approve');
 
   const aud = await newSession(browser, t.users.auditor);
   await aud.page.goto(`/t/${t.id}/audit/expenses/${id}`);
   await expect(aud.page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(aud.page.getByText(/EXPENSE_APPROVED|Approved/).first()).toBeVisible();
-  await expect(aud.page.getByText(/EXPENSE_SUBMITTED|Submitted|REVISION_SUBMITTED/).first()).toBeVisible();
+  await expect(aud.page.getByText(/Expense approved/i).first()).toBeVisible();
+  await expect(aud.page.getByText(/Expense submitted/i).first()).toBeVisible();
   for (const s of [emp, rev, aud]) await s.ctx.close();
 });

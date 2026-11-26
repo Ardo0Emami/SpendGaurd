@@ -28,6 +28,7 @@ export function expenseSchema(strict: boolean) {
       else if (v.amount && !isValidAmountFormat(v.amount, v.currency)) {
         add('amount', minorUnits(v.currency) === 0 ? `${v.currency} has no decimal places` : `Digits with at most ${minorUnits(v.currency)} decimal places, for example 12.50`);
       } else if (strict && v.amount && !isPositiveAmount(v.amount)) add('amount', 'The amount must be greater than zero');
+      if (strict && !v.description.trim()) add('description', 'Enter a business description');
       if (strict && !v.country) add('country', 'Enter the 2-letter country code');
       else if (v.country && !/^[A-Za-z]{2}$/.test(v.country)) add('country', 'Use a 2-letter country code, for example CA');
     });

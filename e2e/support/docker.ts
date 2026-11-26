@@ -16,3 +16,14 @@ export async function waitHealthy(url: string, ms = 180_000) {
     await new Promise((r) => setTimeout(r, 2000));
   }
 }
+
+/** Recreates core-api with different environment (e.g. LLM provider disabled), waits until it serves through the gateway. */
+export async function recreateCoreApi(env: Record<string, string>) {
+  compose(['up', '-d', '--force-recreate', '--no-deps', '--wait', 'core-api'], env);
+  const end = Date.now() + 180_000;
+  for (;;) {
+    try { const r = await fetch('http://localhost:8080/api/v1/auth/csrf'); if (r.status === 204) return; } catch { /* retry */ }
+    if (Date.now() > end) throw new Error('core-api not reachable through the gateway');
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+}

@@ -57,10 +57,10 @@ export default function OrgUnitsPage() {
   };
 
   const renderNodes = (nodes: Node[], depth = 0) => (
-    <List disablePadding sx={{ pl: depth ? 3 : 0 }} role={depth ? 'group' : 'tree'} aria-label={depth ? undefined : 'Organisation units'}>
+    <List disablePadding sx={{ pl: depth ? 3 : 0 }} aria-label={depth ? undefined : 'Organisation units'}>
       {nodes.map((n) => (
         <Box key={n.id} component="li" sx={{ listStyle: 'none' }}>
-          <ListItem divider secondaryAction={undefined} sx={{ gap: 1, flexWrap: 'wrap' }}>
+          <ListItem component="div" divider secondaryAction={undefined} sx={{ gap: 1, flexWrap: 'wrap' }}>
             <Typography sx={{ flexGrow: 1 }}>{n.name}</Typography>
             <Button size="small" onClick={() => open({ kind: 'create', parentId: n.id })}>Add child</Button>
             <Button size="small" onClick={() => open({ kind: 'edit', node: n })} aria-label={`Rename or move ${n.name}`}>Rename or move</Button>
