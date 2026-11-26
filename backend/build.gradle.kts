@@ -38,6 +38,7 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jdbc")
     implementation("org.springframework.session:spring-session-jdbc")
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("org.bouncycastle:bcprov-jdk18on:1.78.1") // Argon2 for Spring Security Argon2PasswordEncoder
     implementation("org.flywaydb:flyway-core")
     implementation(libs.flyway.sqlserver)
     implementation(libs.modulith.core)

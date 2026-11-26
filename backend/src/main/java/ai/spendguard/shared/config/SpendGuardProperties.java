@@ -22,13 +22,24 @@ public record SpendGuardProperties(
         @Valid @DefaultValue Db db,
         @Valid @DefaultValue Monitoring monitoring,
         @Valid @DefaultValue Audit audit,
-        @Valid @DefaultValue Clock clock) {
+        @Valid @DefaultValue Clock clock,
+        @Valid @DefaultValue Bootstrap bootstrap) {
 
     public record Session(@DefaultValue("PT30M") @NotNull Duration idleTimeout,
                           @DefaultValue("PT8H") @NotNull Duration absoluteTimeout) {}
 
+    /** Argon2id parameters (05 section 3.2) and the hashing concurrency guard. */
     public record Security(@DefaultValue("5") @Min(1) int loginMaxFailures,
-                           @DefaultValue("PT15M") @NotNull Duration loginLockWindow) {}
+                           @DefaultValue("PT15M") @NotNull Duration loginLockWindow,
+                           @DefaultValue("20") @Min(1) int ipMaxFailures,
+                           @DefaultValue("65536") @Min(8) int argon2MemoryKib,
+                           @DefaultValue("3") @Min(1) int argon2Iterations,
+                           @DefaultValue("1") @Min(1) int argon2Parallelism,
+                           @DefaultValue("4") @Min(1) int maxConcurrentHashes,
+                           @DefaultValue("PT5S") @NotNull Duration hashWait) {}
+
+    /** First platform administrator (05 section 3.8): operator-supplied email and SHA-256 of the setup token. Blank = endpoint closed. */
+    public record Bootstrap(String email, String tokenSha256) {}
 
     public record Idempotency(@DefaultValue("PT24H") @NotNull Duration retention) {}
 

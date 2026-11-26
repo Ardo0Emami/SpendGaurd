@@ -4,7 +4,7 @@ Spring Boot 3.3 / Java 21 / Gradle (Kotlin DSL, wrapper, version catalog `gradle
 `ai.spendguard` with one package per module: `platform`, `identity`, `policy`, `expense`, `assessment`, `review`,
 `explanation`, `modelregistry`, `monitoring`, `audit`, `shared`. Boundaries (Spring Modulith `verify()` + ArchUnit) are tests,
 see `ModularityTests` / `ArchitectureRulesTest`. Persistence is Spring `JdbcClient` (native SQL: lock hints and applocks are
-part of the design); the schema is the Flyway migrations in `src/main/resources/db/migration` (V001-V012, Doc/04).
+part of the design); the schema is the Flyway migrations in `src/main/resources/db/migration` (V001-V012 Doc/04, V020 identity security tables).
 
 ## Prerequisites
 
@@ -35,7 +35,15 @@ image is used as is; nothing is pulled when it is present.
 | `RevisionLockIT` | `SELECT ... FROM expense_revision WITH (UPDLOCK, READCOMMITTEDLOCK)` blocks a concurrent ML completion until the decision commits; the decision keeps the ML state it observed; 200 reassess-vs-decision and 200 retry-vs-decision runs with 0 deadlock victims |
 | `BootstrapConcurrencyIT` | C1: `sp_getapplock` (transaction owner) + `READCOMMITTEDLOCK` check: 20 concurrent bootstraps give exactly one admin (10 rounds); a control without the applock creates two |
 | `DuplicateApplockIT` | an applock on the duplicate match key serializes identical submissions: exactly the later committer is flagged (50 iterations); a control without it flags neither |
-| `MigrationIT` | bootstrap script + 12 migrations apply on a clean database; table matrix is exact; reference data; append-only / immutability triggers; `DENY UPDATE/DELETE` for `spendguard_app`; composite tenant FKs; read-only login cannot read hashes |
+| `MigrationIT` | bootstrap script + 13 migrations apply on a clean database; table matrix is exact; reference data; append-only / immutability triggers; `DENY UPDATE/DELETE` for `spendguard_app`; composite tenant FKs; read-only login cannot read hashes |
+| `AuthSessionIT` | login/logout, session fixation, cookie flags, idle + absolute timeout, CSRF, lockout, enumeration, password change, Argon2id rehash (SEC-AUTH-*, SEC-CSRF-*) |
+| `TenantIsolationIT` | 404 for foreign/unknown tenants and ids across get/update/list/search, vertical escalation, suspension, deactivation, role removal, no tenant credential reset, composite FKs (SEC-TEN-*, SEC-AUTHZ-*) |
+| `InvitationIT` | invitation lifecycle: uniform responses, NEW/EXISTING redemption, takeover prevention, single use, expiry, reissue, revoke, 5-failure lock, concurrent redemption (SEC-INV-*) |
+| `MembershipAdminIT` | last-admin rule (sequential + concurrent), scope limits, privilege-change audit, filters/paging, org-unit tree |
+| `PlatformIT` | tenant create/list/get/patch/suspend/activate (audited, immutable fields), platform admins, credential setup and reset |
+| `AuditIT` | append-only DENY, no write routes, atomic audit, independent DENIED/CONFLICT, admin vs auditor scoping, cursor paging, expense journey |
+| `LogRedactionIT` | canary passwords, tokens, session/CSRF values and emails absent from logs and audit rows; no stack traces in problem bodies |
+| `BootstrapApiIT` | first platform admin over HTTP: wrong token 401, 20 concurrent bootstraps give one 201 and 19 x 404, last platform admin protected (own database) |
 | `AppSmokeIT` | the application boots against the real DB (Flyway as owner, runtime as `spendguard_app`, Spring Session JDBC), health, problem+json 401/403 |
 
 Every DB suite asserts `sys.databases.is_read_committed_snapshot_on = 1` first.
@@ -64,3 +72,48 @@ cookie, `StartupConfigValidator` refuses `fake` LLM / insecure cookie / demo res
 
 `docker build -t spendguard/core-api backend` (multi-stage, layered jar, non-root UID 10001, internal readiness probe on 8082).
 Full stack: see `deploy/docker-compose.yml` (sqlserver, db-init, core-api, ml-service, gateway).
+
+## Identity, tenancy and audit (P3)
+
+Request pipeline (Doc/03 section 6.1, Doc/05 section 5): `CorrelationIdFilter` -> Spring Session JDBC -> `SessionGuardFilter` (absolute 8 h
+timeout, fresh account read) -> CSRF (cookie `XSRF-TOKEN` echoed in `X-XSRF-TOKEN`) -> authorization -> `TenantAccessFilter` (path tenant, fresh
+membership + tenant status + roles on every request, 404 / `TENANT_SUSPENDED`) / `PlatformAdminFilter`. Controllers get the tenant from
+`TenantContext.current()` and the user from `CurrentUser.current()` (package `shared.security`), never from the URL or body.
+
+Authorization for new endpoints (later phases): inject `Authorizer` (shared kernel) and call `authz.require(Permission.X)` after the resource was
+looked up in scope (not found = 404 first, missing permission = 403, audited as an independent DENIED event). `Permission` is the full 05 section 6.3
+matrix (`PermissionMatrixTest` compares it with the document table). Self-review: `Authorizer.assertNotOwnExpense(actorUserId, ownerUserId)`
+throws 403 `SELF_REVIEW_FORBIDDEN`. Offset/cursor helpers: `Params` (unknown parameters, size clamp, sort allow-list), `PageResponse`, `CursorCodec`.
+
+Audit: inject `AuditService`; `record(entry)` joins the caller's transaction, `recordIndependent(entry)` commits on its own connection (DENIED /
+CONFLICT / FAILURE). Payloads go through the `Redactor` allow-list per `resource_type`; new resource types must be added to `Redactor.ALLOWED`.
+`GET {t}/audit-events` (TENANT_ADMIN: administrative types only, AUDITOR: all) and `GET {t}/expenses/{id}/audit-events` (AUDITOR only, drafts hidden)
+read `audit_event` generically (`expense_id`, `revision_no`).
+
+Configuration: `spendguard.security.*` (Argon2id memory/iterations/parallelism, hash concurrency, lockout thresholds; the `test` profile lowers the Argon2
+cost and raises the per-IP limit), `spendguard.bootstrap.email` / `token-sha256` (env `SPENDGUARD_BOOTSTRAP_EMAIL`, `SPENDGUARD_BOOTSTRAP_TOKEN_SHA256`; blank
+= bootstrap endpoint closed), session cookie `SG_SESSION`.
+
+Applock rule: `sp_getapplock` must be issued inside an already-open transaction (mssql-jdbc does not start an implicit transaction on `EXEC`, result -999
+otherwise); `Applock.tryExclusive` opens it first.
+
+## Test support for API-level integration tests
+
+`ai.spendguard.support` (integrationTest source set):
+
+- `ApiIntegrationTest`: extend it to get the whole app on a random port against the real database `sg_api` (RCSI asserted before each test); one shared Spring context.
+- `TestFixtures fx`: `fx.tenant()`, `fx.member(tenant, AppRole...)` (ACTIVE membership with roles and a known password), `fx.user()`, `fx.platformAdmin()`,
+  `fx.addMembership(...)`, `fx.invite(adminClient, tenant, email, roles...)`, `fx.suspend/activate(platformClient, tenant)`, `fx.path(tenant, "/suffix")`.
+- `ApiClient`: one simulated browser (real HTTP, cookie jar, CSRF echo). `ApiClient c = fx.login(user);` then `c.get/post/put/patch/delete(path[, body])` returns
+  `Response` (`status()`, `code()`, `json("a","b")`, `node(...)`, `header(...)`); `postNoCsrf` / `postWithCsrf` control the CSRF header.
+
+```java
+class MyIT extends ApiIntegrationTest {
+    @Test void reviewerSeesQueue() {
+        TenantFx t = fx.tenant();
+        ApiClient reviewer = fx.login(fx.member(t, AppRole.REVIEWER));
+        assertThat(reviewer.get(fx.path(t, "/review-queue")).status()).isEqualTo(200);
+    }
+}
+```
+Add seeding methods for new tables (expenses, policies, ...) to `TestFixtures`; `Fixtures` (db package suites) already has raw expense rows.

@@ -414,6 +414,8 @@ EXEC @rc = sp_getapplock @Resource = 'dup:' + @matchKeyHash, @LockMode = 'Exclus
 -- @rc < 0 -> abort submission with retryable 503 DUPLICATE_CHECK_BUSY (nothing is persisted)
 ```
 
+The applock call must be issued inside an already-open transaction: mssql-jdbc does not start an implicit transaction on `EXEC`, and `sp_getapplock` then returns -999 (the shared `Applock` helper opens the transaction first).
+
 The lock is taken *before* the match query and released automatically at commit/rollback. Whichever transaction obtains the lock second runs its query only after the first has committed, so it sees the first record and is flagged. Because each query is a new statement under RCSI, it reads data committed up to its start, which is after the lock grant. Exactly one of the two (the later committer) is flagged; the first is not retroactively changed. Properties: no deadlock between duplicate locks (one lock per transaction, acquired once), no impact on different keys (resource per hash), no table-level serialization. Rejected alternatives: `SERIALIZABLE` range locks (deadlock-prone, blocks unrelated inserts) and a unique constraint on the key (duplicates must be allowed, only flagged). A concurrency integration test (two threads, same key, barrier) asserts exactly one `POSSIBLE_DUPLICATE`; a retry of the *same* revision is handled earlier by idempotency and the frozen-revision rule (AC-04.3, 04 §3.5), not by this lock.
 
 ```mermaid

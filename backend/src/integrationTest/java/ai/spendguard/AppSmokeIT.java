@@ -50,7 +50,7 @@ class AppSmokeIT {
     void startsMigratesAndRunsOnRcsiWithTheRestrictedLogin() {
         assertThat(jdbc.queryForObject("SELECT is_read_committed_snapshot_on FROM sys.databases WHERE name = DB_NAME()", Integer.class)).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT SUSER_NAME()", String.class)).isEqualTo("spendguard_app");
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1", Integer.class)).isEqualTo(12);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1", Integer.class)).isEqualTo(13);
     }
 
     @Test

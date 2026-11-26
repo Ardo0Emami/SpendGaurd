@@ -9,6 +9,7 @@ public class ApiException extends RuntimeException {
     private final ErrorCode code;
     private final transient List<FieldError> errors;
     private final transient Map<String, Object> extra;
+    private Integer retryAfterSeconds;
 
     public ApiException(ErrorCode code, String detail) {
         this(code, detail, List.of(), Map.of());
@@ -19,6 +20,16 @@ public class ApiException extends RuntimeException {
         this.code = code;
         this.errors = errors;
         this.extra = extra;
+    }
+
+    /** Adds a {@code Retry-After} header (429 / 503). */
+    public ApiException retryAfter(int seconds) {
+        this.retryAfterSeconds = Math.max(1, seconds);
+        return this;
+    }
+
+    public Integer retryAfterSeconds() {
+        return retryAfterSeconds;
     }
 
     public ErrorCode code() {

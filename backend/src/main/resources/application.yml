@@ -47,6 +47,7 @@ server:
   servlet:
     session:
       cookie:
+        name: SG_SESSION
         http-only: true
         same-site: strict
         secure: ${SPENDGUARD_COOKIE_SECURE:false}
@@ -72,6 +73,9 @@ springdoc:
     enabled: ${SPRINGDOC_ENABLED:true}
 
 spendguard:
+  bootstrap:
+    email: ${SPENDGUARD_BOOTSTRAP_EMAIL:}
+    token-sha256: ${SPENDGUARD_BOOTSTRAP_TOKEN_SHA256:}
   # Defaults of 03 section 16 / 16.1 live in SpendGuardProperties; override here or via SPENDGUARD_* env vars.
   llm:
     provider: ${SPENDGUARD_LLM_PROVIDER:fake}

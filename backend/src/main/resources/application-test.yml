@@ -2,6 +2,12 @@
 spendguard:
   llm:
     provider: fake
+  security:
+    # cheap Argon2id so suites that create dozens of users stay fast; the production defaults (m=65536, t=3) are unit-tested
+    argon2-memory-kib: 1024
+    argon2-iterations: 1
+    # all test traffic shares 127.0.0.1; the IP block itself is tested directly against LoginThrottle
+    ip-max-failures: 100000
 springdoc:
   api-docs:
     enabled: false

@@ -28,7 +28,7 @@ class MigrationIT {
             "expense", "expense_revision", "policy_assessment", "policy_assessment_policy_version",
             "policy_assessment_rule_result", "duplicate_assessment", "duplicate_match", "model_version", "ml_assessment",
             "ml_inference_attempt", "review_decision", "review_feedback", "explanation", "audit_event", "outbox_task",
-            "idempotency_record", "SPRING_SESSION", "SPRING_SESSION_ATTRIBUTES", "flyway_schema_history");
+            "idempotency_record", "login_attempt", "password_history", "SPRING_SESSION", "SPRING_SESSION_ATTRIBUTES", "flyway_schema_history");
 
     static TestDatabase db;
     static Fixtures fx;
@@ -53,8 +53,8 @@ class MigrationIT {
     }
 
     @Test
-    void allTwelveMigrationsApplyAndValidate() {
-        assertThat(db.count("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1 AND version IS NOT NULL")).isEqualTo(12);
+    void allMigrationsApplyAndValidate() {
+        assertThat(db.count("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1 AND version IS NOT NULL")).isEqualTo(13);
         // re-running is a validated no-op; clean stays disabled
         Flyway flyway = Flyway.configure()
                 .dataSource(SqlServerSupport.jdbcUrl(db.name), "spendguard_owner", TestDatabase.OWNER_PASSWORD)

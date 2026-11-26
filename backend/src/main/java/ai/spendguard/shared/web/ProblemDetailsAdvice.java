@@ -45,7 +45,18 @@ public class ProblemDetailsAdvice extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(ApiException.class)
     ResponseEntity<Object> handleApi(ApiException ex, HttpServletRequest req) {
-        return respond(problems.create(ex.code(), ex.getMessage(), req.getRequestURI(), ex.errors(), ex.extra()));
+        ProblemDetail pd = problems.create(ex.code(), ex.getMessage(), req.getRequestURI(), ex.errors(), ex.extra());
+        ResponseEntity.BodyBuilder b = ResponseEntity.status(pd.getStatus()).contentType(PROBLEM_JSON);
+        if (ex.retryAfterSeconds() != null) {
+            b.header(HttpHeaders.RETRY_AFTER, String.valueOf(ex.retryAfterSeconds()));
+        }
+        return b.body(pd);
+    }
+
+    @ExceptionHandler(org.springframework.dao.CannotAcquireLockException.class)
+    ResponseEntity<Object> handleLock(Exception ex, HttpServletRequest req) {
+        log.warn("lock acquisition failed (deadlock victim or timeout)", ex);
+        return respond(problems.create(ErrorCode.SERVICE_UNAVAILABLE, "The service is busy; retry shortly.", req.getRequestURI()));
     }
 
     @ExceptionHandler(AccessDeniedException.class)
