@@ -1,4 +1,0 @@
-datagen
-service
-spendguard_features
-training

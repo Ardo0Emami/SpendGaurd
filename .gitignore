@@ -31,3 +31,4 @@ models/*
 !models/.gitkeep
 ml/runs/
 ml/data/
+*.egg-info/
