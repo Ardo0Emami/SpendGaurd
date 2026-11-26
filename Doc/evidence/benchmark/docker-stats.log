@@ -1,0 +1,430 @@
+21:57:36
+spendguard-core-api-1 cpu=94.48% mem=801.5MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.32% mem=17.6MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.13% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=5.91% mem=1.186GiB / 7.599GiB
+21:57:43
+spendguard-core-api-1 cpu=6.98% mem=859.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.32% mem=17.85MiB / 7.599GiB
+spendguard-ml-service-1 cpu=22.88% mem=107.4MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=9.00% mem=1.186GiB / 7.599GiB
+21:57:51
+spendguard-core-api-1 cpu=3.41% mem=854.7MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.25% mem=17.61MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.15% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=8.04% mem=1.186GiB / 7.599GiB
+21:57:58
+spendguard-core-api-1 cpu=3.25% mem=855MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.29% mem=17.86MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.17% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=9.98% mem=1.187GiB / 7.599GiB
+21:58:05
+spendguard-core-api-1 cpu=15.37% mem=761.7MiB / 7.599GiB
+spendguard-gateway-1 cpu=1.60% mem=17.87MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.17% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=9.79% mem=1.186GiB / 7.599GiB
+21:58:12
+spendguard-core-api-1 cpu=0.23% mem=760.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.00% mem=17.36MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.21% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=1.93% mem=1.187GiB / 7.599GiB
+21:58:20
+spendguard-core-api-1 cpu=11.31% mem=760.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.96% mem=17.72MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.15% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=25.89% mem=1.187GiB / 7.599GiB
+21:58:27
+spendguard-core-api-1 cpu=10.07% mem=760.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=1.02% mem=17.75MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.16% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=31.54% mem=1.187GiB / 7.599GiB
+21:58:34
+spendguard-core-api-1 cpu=8.43% mem=760.7MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.91% mem=18.28MiB / 7.599GiB
+spendguard-ml-service-1 cpu=19.05% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=29.40% mem=1.187GiB / 7.599GiB
+21:58:42
+spendguard-core-api-1 cpu=9.04% mem=760.7MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.89% mem=18.28MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.13% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=25.53% mem=1.187GiB / 7.599GiB
+21:58:49
+spendguard-core-api-1 cpu=9.22% mem=760.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.93% mem=17.56MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.13% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=30.40% mem=1.187GiB / 7.599GiB
+21:58:56
+spendguard-core-api-1 cpu=7.29% mem=720.1MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.81% mem=17.8MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.14% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=25.89% mem=1.186GiB / 7.599GiB
+21:59:03
+spendguard-core-api-1 cpu=7.75% mem=719.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.96% mem=17.85MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.12% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=26.39% mem=1.187GiB / 7.599GiB
+21:59:11
+spendguard-core-api-1 cpu=7.51% mem=719.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.90% mem=17.87MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.14% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=24.29% mem=1.186GiB / 7.599GiB
+21:59:18
+spendguard-core-api-1 cpu=9.36% mem=719.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.95% mem=18.1MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.12% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=27.77% mem=1.186GiB / 7.599GiB
+21:59:25
+spendguard-core-api-1 cpu=13.75% mem=720.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.89% mem=17.61MiB / 7.599GiB
+spendguard-ml-service-1 cpu=18.54% mem=107.4MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=26.50% mem=1.186GiB / 7.599GiB
+21:59:32
+spendguard-core-api-1 cpu=7.34% mem=708.3MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.84% mem=17.85MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.13% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=25.10% mem=1.187GiB / 7.599GiB
+21:59:40
+spendguard-core-api-1 cpu=7.02% mem=717MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.92% mem=18.34MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.14% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=24.79% mem=1.186GiB / 7.599GiB
+21:59:47
+spendguard-core-api-1 cpu=7.64% mem=711MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.94% mem=17.61MiB / 7.599GiB
+spendguard-ml-service-1 cpu=19.53% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=24.97% mem=1.187GiB / 7.599GiB
+21:59:54
+spendguard-core-api-1 cpu=7.00% mem=711.3MiB / 7.599GiB
+spendguard-gateway-1 cpu=2.42% mem=17.8MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.12% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=27.77% mem=1.187GiB / 7.599GiB
+22:00:02
+spendguard-core-api-1 cpu=7.53% mem=701.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.96% mem=18.11MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.14% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=28.51% mem=1.187GiB / 7.599GiB
+22:00:09
+spendguard-core-api-1 cpu=6.92% mem=701.6MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.89% mem=17.85MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.13% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=23.67% mem=1.187GiB / 7.599GiB
+22:00:16
+spendguard-core-api-1 cpu=8.81% mem=746MiB / 7.599GiB
+spendguard-gateway-1 cpu=2.51% mem=17.97MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.19% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=29.27% mem=1.186GiB / 7.599GiB
+22:00:23
+spendguard-core-api-1 cpu=0.23% mem=745.5MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.00% mem=17.6MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.27% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=1.82% mem=1.186GiB / 7.599GiB
+22:00:31
+spendguard-core-api-1 cpu=89.26% mem=701.5MiB / 7.599GiB
+spendguard-gateway-1 cpu=11.10% mem=18.24MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.15% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=338.05% mem=1.207GiB / 7.599GiB
+22:00:38
+spendguard-core-api-1 cpu=88.52% mem=748.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=11.00% mem=18.16MiB / 7.599GiB
+spendguard-ml-service-1 cpu=25.60% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=334.20% mem=1.208GiB / 7.599GiB
+22:00:45
+spendguard-core-api-1 cpu=76.04% mem=704.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=12.78% mem=18.57MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.14% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=334.55% mem=1.208GiB / 7.599GiB
+22:00:53
+spendguard-core-api-1 cpu=76.04% mem=705.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=10.69% mem=18.89MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.15% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=340.55% mem=1.208GiB / 7.599GiB
+22:01:00
+spendguard-core-api-1 cpu=78.61% mem=749.1MiB / 7.599GiB
+spendguard-gateway-1 cpu=10.63% mem=18.88MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.15% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=331.95% mem=1.207GiB / 7.599GiB
+22:01:07
+spendguard-core-api-1 cpu=93.70% mem=705.4MiB / 7.599GiB
+spendguard-gateway-1 cpu=11.10% mem=19.54MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.16% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=346.66% mem=1.208GiB / 7.599GiB
+22:01:15
+spendguard-core-api-1 cpu=77.46% mem=705.4MiB / 7.599GiB
+spendguard-gateway-1 cpu=12.11% mem=19.27MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.16% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=344.77% mem=1.212GiB / 7.599GiB
+22:01:22
+spendguard-core-api-1 cpu=90.26% mem=705MiB / 7.599GiB
+spendguard-gateway-1 cpu=10.81% mem=19.46MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.14% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=349.26% mem=1.212GiB / 7.599GiB
+22:01:29
+spendguard-core-api-1 cpu=0.39% mem=705MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.00% mem=19.39MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.21% mem=107.4MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=2.41% mem=1.211GiB / 7.599GiB
+22:01:37
+spendguard-core-api-1 cpu=3.45% mem=705.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.20% mem=19.41MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.17% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=7.17% mem=1.206GiB / 7.599GiB
+22:01:44
+spendguard-core-api-1 cpu=6.47% mem=704.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.92% mem=18.95MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.15% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=13.07% mem=1.207GiB / 7.599GiB
+22:01:51
+spendguard-core-api-1 cpu=6.28% mem=705.1MiB / 7.599GiB
+spendguard-gateway-1 cpu=1.07% mem=18.74MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.16% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=14.45% mem=1.207GiB / 7.599GiB
+22:01:58
+spendguard-core-api-1 cpu=6.68% mem=704.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.99% mem=19.03MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.16% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=13.81% mem=1.206GiB / 7.599GiB
+22:02:06
+spendguard-core-api-1 cpu=5.77% mem=704.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=2.64% mem=18.41MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.12% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=12.83% mem=1.207GiB / 7.599GiB
+22:02:13
+spendguard-core-api-1 cpu=6.55% mem=705.1MiB / 7.599GiB
+spendguard-gateway-1 cpu=1.06% mem=18.14MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.13% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=13.89% mem=1.207GiB / 7.599GiB
+22:02:20
+spendguard-core-api-1 cpu=5.64% mem=705.3MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.81% mem=18.68MiB / 7.599GiB
+spendguard-ml-service-1 cpu=18.18% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=11.77% mem=1.207GiB / 7.599GiB
+22:02:27
+spendguard-core-api-1 cpu=6.51% mem=705.1MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.98% mem=17.68MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.14% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=13.32% mem=1.207GiB / 7.599GiB
+22:02:35
+spendguard-core-api-1 cpu=5.98% mem=704.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.89% mem=17.93MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.12% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=12.55% mem=1.206GiB / 7.599GiB
+22:02:42
+spendguard-core-api-1 cpu=6.17% mem=704.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.90% mem=17.71MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.14% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=12.79% mem=1.207GiB / 7.599GiB
+22:02:49
+spendguard-core-api-1 cpu=6.92% mem=705.1MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.92% mem=17.95MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.17% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=13.13% mem=1.207GiB / 7.599GiB
+22:02:57
+spendguard-core-api-1 cpu=12.19% mem=729.1MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.89% mem=17.7MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.14% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=17.78% mem=1.207GiB / 7.599GiB
+22:03:04
+spendguard-core-api-1 cpu=11.19% mem=710.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.96% mem=17.96MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.19% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=15.28% mem=1.208GiB / 7.599GiB
+22:03:11
+spendguard-core-api-1 cpu=8.15% mem=733.4MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.93% mem=17.69MiB / 7.599GiB
+spendguard-ml-service-1 cpu=18.59% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=12.03% mem=1.207GiB / 7.599GiB
+22:03:18
+spendguard-core-api-1 cpu=10.44% mem=754.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=1.47% mem=17.7MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.24% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=19.23% mem=1.207GiB / 7.599GiB
+22:03:26
+spendguard-core-api-1 cpu=8.89% mem=754.3MiB / 7.599GiB
+spendguard-gateway-1 cpu=3.71% mem=17.95MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.13% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=15.16% mem=1.207GiB / 7.599GiB
+22:03:33
+spendguard-core-api-1 cpu=6.62% mem=754.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.89% mem=17.66MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.16% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=13.42% mem=1.207GiB / 7.599GiB
+22:03:40
+spendguard-core-api-1 cpu=0.22% mem=754MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.00% mem=17.64MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.17% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=1.67% mem=1.208GiB / 7.599GiB
+22:03:48
+spendguard-core-api-1 cpu=0.20% mem=754MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.13% mem=17.83MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.20% mem=107.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=9.29% mem=1.207GiB / 7.599GiB
+22:03:55
+spendguard-core-api-1 cpu=1.86% mem=754.5MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.10% mem=17.58MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.25% mem=107.6MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=5.95% mem=1.207GiB / 7.599GiB
+22:04:02
+spendguard-core-api-1 cpu=26.56% mem=710.5MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.19% mem=17.57MiB / 7.599GiB
+spendguard-ml-service-1 cpu=370.56% mem=108.1MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=11.56% mem=1.207GiB / 7.599GiB
+22:04:09
+spendguard-core-api-1 cpu=4.57% mem=710.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.17% mem=17.82MiB / 7.599GiB
+spendguard-ml-service-1 cpu=67.83% mem=108.1MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=11.80% mem=1.208GiB / 7.599GiB
+22:04:17
+spendguard-core-api-1 cpu=5.27% mem=710.6MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.22% mem=17.8MiB / 7.599GiB
+spendguard-ml-service-1 cpu=116.98% mem=108.1MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=11.01% mem=1.207GiB / 7.599GiB
+22:04:24
+spendguard-core-api-1 cpu=11.68% mem=710.6MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.43% mem=17.51MiB / 7.599GiB
+spendguard-ml-service-1 cpu=18.85% mem=108.1MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=18.82% mem=1.208GiB / 7.599GiB
+22:04:31
+spendguard-core-api-1 cpu=5.98% mem=710.7MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.38% mem=17.75MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.14% mem=108.1MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=19.21% mem=1.207GiB / 7.599GiB
+22:04:39
+spendguard-core-api-1 cpu=11.47% mem=710.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.41% mem=17.75MiB / 7.599GiB
+spendguard-ml-service-1 cpu=245.39% mem=108.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=17.44% mem=1.207GiB / 7.599GiB
+22:04:46
+spendguard-core-api-1 cpu=6.91% mem=710.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=2.12% mem=17.89MiB / 7.599GiB
+spendguard-ml-service-1 cpu=299.16% mem=108.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=17.05% mem=1.207GiB / 7.599GiB
+22:04:53
+spendguard-core-api-1 cpu=6.76% mem=710.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.45% mem=17.73MiB / 7.599GiB
+spendguard-ml-service-1 cpu=18.04% mem=108.4MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=14.70% mem=1.207GiB / 7.599GiB
+22:05:00
+spendguard-core-api-1 cpu=9.82% mem=710.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.62% mem=17.5MiB / 7.599GiB
+spendguard-ml-service-1 cpu=318.89% mem=108.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=23.39% mem=1.207GiB / 7.599GiB
+22:05:08
+spendguard-core-api-1 cpu=17.21% mem=710.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.53% mem=17.52MiB / 7.599GiB
+spendguard-ml-service-1 cpu=199.91% mem=108.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=38.53% mem=1.206GiB / 7.599GiB
+22:05:15
+spendguard-core-api-1 cpu=21.37% mem=711.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.58% mem=18.05MiB / 7.599GiB
+spendguard-ml-service-1 cpu=1.03% mem=108.4MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=19.50% mem=1.206GiB / 7.599GiB
+22:05:22
+spendguard-core-api-1 cpu=11.97% mem=710.9MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.87% mem=17.57MiB / 7.599GiB
+spendguard-ml-service-1 cpu=333.02% mem=108.4MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=29.25% mem=1.207GiB / 7.599GiB
+22:05:30
+spendguard-core-api-1 cpu=13.36% mem=711.3MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.74% mem=17.8MiB / 7.599GiB
+spendguard-ml-service-1 cpu=86.18% mem=108.4MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=30.83% mem=1.207GiB / 7.599GiB
+22:05:37
+spendguard-core-api-1 cpu=23.51% mem=711.5MiB / 7.599GiB
+spendguard-gateway-1 cpu=2.33% mem=17.82MiB / 7.599GiB
+spendguard-ml-service-1 cpu=124.74% mem=108.5MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=27.81% mem=1.207GiB / 7.599GiB
+22:05:44
+spendguard-core-api-1 cpu=18.75% mem=724MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.95% mem=17.55MiB / 7.599GiB
+spendguard-ml-service-1 cpu=378.51% mem=122.3MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=36.94% mem=1.208GiB / 7.599GiB
+22:05:51
+spendguard-core-api-1 cpu=0.25% mem=755.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.00% mem=17.55MiB / 7.599GiB
+spendguard-ml-service-1 cpu=343.31% mem=109MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=2.27% mem=1.207GiB / 7.599GiB
+22:05:59
+spendguard-core-api-1 cpu=6.82% mem=755.3MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.38% mem=17.55MiB / 7.599GiB
+spendguard-ml-service-1 cpu=229.58% mem=108.6MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=9.27% mem=1.207GiB / 7.599GiB
+22:06:06
+spendguard-core-api-1 cpu=2.75% mem=755.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.23% mem=17.55MiB / 7.599GiB
+spendguard-ml-service-1 cpu=57.53% mem=109MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=9.01% mem=1.208GiB / 7.599GiB
+22:06:13
+spendguard-core-api-1 cpu=2.24% mem=755.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.17% mem=18.27MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.24% mem=108.7MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=6.65% mem=1.208GiB / 7.599GiB
+22:06:21
+spendguard-core-api-1 cpu=6.84% mem=755.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.21% mem=17.77MiB / 7.599GiB
+spendguard-ml-service-1 cpu=352.39% mem=108.9MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=9.25% mem=1.207GiB / 7.599GiB
+22:06:28
+spendguard-core-api-1 cpu=3.51% mem=755.3MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.22% mem=17.74MiB / 7.599GiB
+spendguard-ml-service-1 cpu=182.53% mem=108.7MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=13.97% mem=1.208GiB / 7.599GiB
+22:06:35
+spendguard-core-api-1 cpu=2.74% mem=755.3MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.14% mem=17.48MiB / 7.599GiB
+spendguard-ml-service-1 cpu=24.20% mem=122.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=8.81% mem=1.202GiB / 7.599GiB
+22:06:43
+spendguard-core-api-1 cpu=3.82% mem=755.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.19% mem=17.46MiB / 7.599GiB
+spendguard-ml-service-1 cpu=356.30% mem=108.9MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=14.11% mem=1.202GiB / 7.599GiB
+22:06:50
+spendguard-core-api-1 cpu=1.28% mem=711.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.05% mem=17.68MiB / 7.599GiB
+spendguard-ml-service-1 cpu=39.70% mem=108.9MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=3.63% mem=1.202GiB / 7.599GiB
+22:06:57
+spendguard-core-api-1 cpu=136.88% mem=721.7MiB / 7.599GiB
+spendguard-gateway-1 cpu=2.04% mem=17.91MiB / 7.599GiB
+spendguard-ml-service-1 cpu=124.57% mem=108.9MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=26.99% mem=1.202GiB / 7.599GiB
+22:07:04
+spendguard-core-api-1 cpu=6.36% mem=716.4MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.29% mem=17.43MiB / 7.599GiB
+spendguard-ml-service-1 cpu=354.03% mem=109.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=14.69% mem=1.203GiB / 7.599GiB
+22:07:12
+spendguard-core-api-1 cpu=5.66% mem=716.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.21% mem=17.91MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.15% mem=109MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=9.05% mem=1.203GiB / 7.599GiB
+22:07:19
+spendguard-core-api-1 cpu=7.93% mem=716.8MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.28% mem=17.41MiB / 7.599GiB
+spendguard-ml-service-1 cpu=263.25% mem=109MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=16.05% mem=1.203GiB / 7.599GiB
+22:07:26
+spendguard-core-api-1 cpu=6.42% mem=717.4MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.26% mem=17.41MiB / 7.599GiB
+spendguard-ml-service-1 cpu=275.03% mem=109MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=13.76% mem=1.203GiB / 7.599GiB
+22:07:34
+spendguard-core-api-1 cpu=16.63% mem=717.4MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.27% mem=17.91MiB / 7.599GiB
+spendguard-ml-service-1 cpu=0.16% mem=109.1MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=9.26% mem=1.204GiB / 7.599GiB
+22:07:41
+spendguard-core-api-1 cpu=6.68% mem=717MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.27% mem=17.66MiB / 7.599GiB
+spendguard-ml-service-1 cpu=333.08% mem=109.3MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=15.13% mem=1.204GiB / 7.599GiB
+22:07:48
+spendguard-core-api-1 cpu=9.74% mem=717.1MiB / 7.599GiB
+spendguard-gateway-1 cpu=2.01% mem=17.96MiB / 7.599GiB
+spendguard-ml-service-1 cpu=170.87% mem=109.1MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=12.28% mem=1.204GiB / 7.599GiB
+22:07:55
+spendguard-core-api-1 cpu=5.90% mem=717.2MiB / 7.599GiB
+spendguard-gateway-1 cpu=0.24% mem=17.4MiB / 7.599GiB
+spendguard-ml-service-1 cpu=345.19% mem=109.2MiB / 7.599GiB
+spendguard-sqlserver-1 cpu=12.87% mem=1.204GiB / 7.599GiB

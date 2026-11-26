@@ -1,6 +1,9 @@
 name: release
 
 # Publishes images to GHCR on version tags (12 sections 4.1, 5.2). Least privilege: read the repo, write packages, nothing else.
+# Secrets: ONLY the automatic GITHUB_TOKEN (used for the GHCR login). No registry password, no API key, no cloud credential is needed or read.
+# Status: NOT RUN - this repository has no git remote, so no tag push and no publish has ever happened (see Doc/16-Acceptance-Report.md).
+# Third-party actions are referenced by major tag; pin to commit SHAs before the first real release.
 on:
   push:
     tags: ["v*"]
@@ -18,8 +21,8 @@ jobs:
       matrix:
         include:
           - { name: core-api, context: backend, dockerfile: backend/Dockerfile }
-          - { name: ml-service, context: ml, dockerfile: ml/service/Dockerfile }
-          - { name: web, context: frontend, dockerfile: frontend/Dockerfile }
+          - { name: ml-service, context: ml, dockerfile: ml/Dockerfile }
+          - { name: gateway, context: ., dockerfile: deploy/gateway/Dockerfile }
     steps:
       - uses: actions/checkout@v4
       - id: detect

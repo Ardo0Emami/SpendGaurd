@@ -11,11 +11,13 @@ rev = s.Api(base); rev.login(t["users"]["reviewer1"], pw)
 have = rev.get(f"/tenants/{t['id']}/review-queue", size=1, status="SUBMITTED")["totalItems"]
 need = max(0, target - have)
 print(f"SUBMITTED now {have}, creating {need}")
-rnd = random.Random(20261125)
-cats = ["MEALS", "HOTEL", "TRANSPORT", "OTHER"]
+adm = s.Api(base); adm.login(t["users"]["admin"], pw)
+emps = sorted(m["email"] for m in adm.items(f"/tenants/{t['id']}/memberships", size=500, status="ACTIVE") if m["email"].startswith("employee-"))[:10]
+print("employees", emps)
+cats = ["MEALS", "HOTEL", "GROUND_TRANSPORT", "OTHER"]
 
 def work(k):
-    a = s.Api(base); a.login(f"employee-{k + 1}@acme-demo.example.test", pw)
+    a = s.Api(base); a.login(emps[k], pw)
     for i in range(k, need, 10):
         r = random.Random(20261125 + i)
         p = f"/tenants/{t['id']}/expenses"

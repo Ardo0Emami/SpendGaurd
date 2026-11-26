@@ -1,0 +1,218 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: /s/bench.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 30 max VUs, 1m20s max duration (incl. graceful stop):
+              * b4b: 2.00 iterations/s for 50s (maxVUs: 10-30, exec: submit, gracefulStop: 30s)
+
+
+Run    [ 100% ] setup()
+b4b    [   0% ]
+
+Run    [ 100% ] setup()
+b4b    [   0% ]
+
+running (0m03.0s), 00/10 VUs, 2 complete and 0 interrupted iterations
+b4b    [   1% ] 00/10 VUs  00.7s/50s  2.00 iters/s
+
+running (0m04.0s), 00/10 VUs, 4 complete and 0 interrupted iterations
+b4b    [   3% ] 00/10 VUs  01.7s/50s  2.00 iters/s
+
+running (0m05.0s), 00/10 VUs, 6 complete and 0 interrupted iterations
+b4b    [   5% ] 00/10 VUs  02.7s/50s  2.00 iters/s
+
+running (0m06.0s), 00/10 VUs, 8 complete and 0 interrupted iterations
+b4b    [   7% ] 00/10 VUs  03.7s/50s  2.00 iters/s
+
+running (0m07.0s), 00/10 VUs, 10 complete and 0 interrupted iterations
+b4b    [   9% ] 00/10 VUs  04.7s/50s  2.00 iters/s
+
+running (0m08.0s), 00/10 VUs, 12 complete and 0 interrupted iterations
+b4b    [  11% ] 00/10 VUs  05.7s/50s  2.00 iters/s
+
+running (0m09.0s), 00/10 VUs, 14 complete and 0 interrupted iterations
+b4b    [  13% ] 00/10 VUs  06.7s/50s  2.00 iters/s
+
+running (0m10.0s), 00/10 VUs, 16 complete and 0 interrupted iterations
+b4b    [  15% ] 00/10 VUs  07.7s/50s  2.00 iters/s
+
+running (0m11.0s), 00/10 VUs, 18 complete and 0 interrupted iterations
+b4b    [  17% ] 00/10 VUs  08.7s/50s  2.00 iters/s
+
+running (0m12.0s), 00/10 VUs, 20 complete and 0 interrupted iterations
+b4b    [  19% ] 00/10 VUs  09.7s/50s  2.00 iters/s
+
+running (0m13.0s), 00/10 VUs, 22 complete and 0 interrupted iterations
+b4b    [  21% ] 00/10 VUs  10.7s/50s  2.00 iters/s
+
+running (0m14.0s), 00/10 VUs, 24 complete and 0 interrupted iterations
+b4b    [  23% ] 00/10 VUs  11.7s/50s  2.00 iters/s
+
+running (0m15.0s), 00/10 VUs, 26 complete and 0 interrupted iterations
+b4b    [  25% ] 00/10 VUs  12.7s/50s  2.00 iters/s
+
+running (0m16.0s), 00/10 VUs, 28 complete and 0 interrupted iterations
+b4b    [  27% ] 00/10 VUs  13.7s/50s  2.00 iters/s
+
+running (0m17.0s), 00/10 VUs, 30 complete and 0 interrupted iterations
+b4b    [  29% ] 00/10 VUs  14.7s/50s  2.00 iters/s
+
+running (0m18.0s), 00/10 VUs, 32 complete and 0 interrupted iterations
+b4b    [  31% ] 00/10 VUs  15.7s/50s  2.00 iters/s
+
+running (0m19.0s), 00/10 VUs, 34 complete and 0 interrupted iterations
+b4b    [  33% ] 00/10 VUs  16.7s/50s  2.00 iters/s
+
+running (0m20.0s), 00/10 VUs, 36 complete and 0 interrupted iterations
+b4b    [  35% ] 00/10 VUs  17.7s/50s  2.00 iters/s
+
+running (0m21.0s), 00/10 VUs, 38 complete and 0 interrupted iterations
+b4b    [  37% ] 00/10 VUs  18.7s/50s  2.00 iters/s
+
+running (0m22.0s), 00/10 VUs, 40 complete and 0 interrupted iterations
+b4b    [  39% ] 00/10 VUs  19.7s/50s  2.00 iters/s
+
+running (0m23.0s), 00/10 VUs, 42 complete and 0 interrupted iterations
+b4b    [  41% ] 00/10 VUs  20.7s/50s  2.00 iters/s
+
+running (0m24.0s), 00/10 VUs, 44 complete and 0 interrupted iterations
+b4b    [  43% ] 00/10 VUs  21.7s/50s  2.00 iters/s
+
+running (0m25.0s), 00/10 VUs, 46 complete and 0 interrupted iterations
+b4b    [  45% ] 00/10 VUs  22.7s/50s  2.00 iters/s
+
+running (0m26.0s), 00/10 VUs, 48 complete and 0 interrupted iterations
+b4b    [  47% ] 00/10 VUs  23.7s/50s  2.00 iters/s
+
+running (0m27.0s), 00/10 VUs, 50 complete and 0 interrupted iterations
+b4b    [  49% ] 00/10 VUs  24.7s/50s  2.00 iters/s
+
+running (0m28.0s), 00/10 VUs, 52 complete and 0 interrupted iterations
+b4b    [  51% ] 00/10 VUs  25.7s/50s  2.00 iters/s
+
+running (0m29.0s), 00/10 VUs, 54 complete and 0 interrupted iterations
+b4b    [  53% ] 00/10 VUs  26.7s/50s  2.00 iters/s
+
+running (0m30.0s), 00/10 VUs, 56 complete and 0 interrupted iterations
+b4b    [  55% ] 00/10 VUs  27.7s/50s  2.00 iters/s
+
+running (0m31.0s), 00/10 VUs, 58 complete and 0 interrupted iterations
+b4b    [  57% ] 00/10 VUs  28.7s/50s  2.00 iters/s
+
+running (0m32.0s), 00/10 VUs, 60 complete and 0 interrupted iterations
+b4b    [  59% ] 00/10 VUs  29.7s/50s  2.00 iters/s
+
+running (0m33.0s), 00/10 VUs, 62 complete and 0 interrupted iterations
+b4b    [  61% ] 00/10 VUs  30.7s/50s  2.00 iters/s
+
+running (0m34.0s), 00/10 VUs, 64 complete and 0 interrupted iterations
+b4b    [  63% ] 00/10 VUs  31.7s/50s  2.00 iters/s
+
+running (0m35.0s), 00/10 VUs, 66 complete and 0 interrupted iterations
+b4b    [  65% ] 00/10 VUs  32.7s/50s  2.00 iters/s
+
+running (0m36.0s), 00/10 VUs, 68 complete and 0 interrupted iterations
+b4b    [  67% ] 00/10 VUs  33.7s/50s  2.00 iters/s
+
+running (0m37.0s), 00/10 VUs, 70 complete and 0 interrupted iterations
+b4b    [  69% ] 00/10 VUs  34.7s/50s  2.00 iters/s
+
+running (0m38.0s), 00/10 VUs, 72 complete and 0 interrupted iterations
+b4b    [  71% ] 00/10 VUs  35.7s/50s  2.00 iters/s
+
+running (0m39.0s), 00/10 VUs, 74 complete and 0 interrupted iterations
+b4b    [  73% ] 00/10 VUs  36.7s/50s  2.00 iters/s
+
+running (0m40.0s), 00/10 VUs, 76 complete and 0 interrupted iterations
+b4b    [  75% ] 00/10 VUs  37.7s/50s  2.00 iters/s
+
+running (0m41.0s), 00/10 VUs, 78 complete and 0 interrupted iterations
+b4b    [  77% ] 00/10 VUs  38.7s/50s  2.00 iters/s
+
+running (0m42.0s), 00/10 VUs, 80 complete and 0 interrupted iterations
+b4b    [  79% ] 00/10 VUs  39.7s/50s  2.00 iters/s
+
+running (0m43.0s), 00/10 VUs, 82 complete and 0 interrupted iterations
+b4b    [  81% ] 00/10 VUs  40.7s/50s  2.00 iters/s
+
+running (0m44.0s), 00/10 VUs, 84 complete and 0 interrupted iterations
+b4b    [  83% ] 00/10 VUs  41.7s/50s  2.00 iters/s
+
+running (0m45.0s), 00/10 VUs, 86 complete and 0 interrupted iterations
+b4b    [  85% ] 00/10 VUs  42.7s/50s  2.00 iters/s
+
+running (0m46.0s), 00/10 VUs, 88 complete and 0 interrupted iterations
+b4b    [  87% ] 00/10 VUs  43.7s/50s  2.00 iters/s
+
+running (0m47.0s), 00/10 VUs, 90 complete and 0 interrupted iterations
+b4b    [  89% ] 00/10 VUs  44.7s/50s  2.00 iters/s
+
+running (0m48.0s), 00/10 VUs, 92 complete and 0 interrupted iterations
+b4b    [  91% ] 00/10 VUs  45.7s/50s  2.00 iters/s
+
+running (0m49.0s), 00/10 VUs, 94 complete and 0 interrupted iterations
+b4b    [  93% ] 00/10 VUs  46.7s/50s  2.00 iters/s
+
+running (0m50.0s), 00/10 VUs, 96 complete and 0 interrupted iterations
+b4b    [  95% ] 00/10 VUs  47.7s/50s  2.00 iters/s
+
+running (0m51.0s), 00/10 VUs, 98 complete and 0 interrupted iterations
+b4b    [  97% ] 00/10 VUs  48.7s/50s  2.00 iters/s
+
+running (0m52.0s), 00/10 VUs, 100 complete and 0 interrupted iterations
+b4b    [  99% ] 00/10 VUs  49.7s/50s  2.00 iters/s
+
+     ✓ submit 2xx
+
+     checks.........................: 100.00% 101 out of 101
+     ✓ { bench:B1 }.................: 0.00%   0 out of 0
+     ✓ { bench:B1c }................: 0.00%   0 out of 0
+     ✓ { bench:B2 }.................: 0.00%   0 out of 0
+     ✓ { bench:B3 }.................: 0.00%   0 out of 0
+     ✓ { bench:B4b }................: 100.00% 101 out of 101
+     ✓ { bench:B5 }.................: 0.00%   0 out of 0
+     data_received..................: 736 kB  14 kB/s
+     data_sent......................: 120 kB  2.3 kB/s
+     http_req_blocked...............: avg=165.03µs min=1.94µs  med=3.81µs   p(90)=9.64µs  p(95)=385.46µs p(99)=3.52ms   max=6.58ms  
+     http_req_connecting............: avg=140.92µs min=0s      med=0s       p(90)=0s      p(95)=0s       p(99)=3.14ms   max=6.48ms  
+     http_req_duration..............: avg=29.13ms  min=1.86ms  med=20.89ms  p(90)=32.42ms p(95)=69.23ms  p(99)=191.52ms max=217.95ms
+     ✓ { bench:B1 }.................: avg=0s       min=0s      med=0s       p(90)=0s      p(95)=0s       p(99)=0s       max=0s      
+     ✓ { bench:B1c }................: avg=0s       min=0s      med=0s       p(90)=0s      p(95)=0s       p(99)=0s       max=0s      
+     ✓ { bench:B2 }.................: avg=0s       min=0s      med=0s       p(90)=0s      p(95)=0s       p(99)=0s       max=0s      
+     ✓ { bench:B3 }.................: avg=0s       min=0s      med=0s       p(90)=0s      p(95)=0s       p(99)=0s       max=0s      
+     ✓ { bench:B4b }................: avg=25.2ms   min=18.99ms med=22.91ms  p(90)=31.98ms p(95)=33.21ms  p(99)=51.33ms  max=54.35ms 
+     ✓ { bench:B5 }.................: avg=0s       min=0s      med=0s       p(90)=0s      p(95)=0s       p(99)=0s       max=0s      
+       { expected_response:true }...: avg=29.13ms  min=1.86ms  med=20.89ms  p(90)=32.42ms p(95)=69.23ms  p(99)=191.52ms max=217.95ms
+     http_req_failed................: 0.00%   0 out of 231
+     ✓ { bench:B1 }.................: 0.00%   0 out of 0
+     ✓ { bench:B1c }................: 0.00%   0 out of 0
+     ✓ { bench:B2 }.................: 0.00%   0 out of 0
+     ✓ { bench:B3 }.................: 0.00%   0 out of 0
+     ✓ { bench:B4b }................: 0.00%   0 out of 101
+     ✓ { bench:B5 }.................: 0.00%   0 out of 0
+     http_req_receiving.............: avg=1.1ms    min=37.68µs med=286.63µs p(90)=2.88ms  p(95)=3.35ms   p(99)=6.04ms   max=22.73ms 
+     http_req_sending...............: avg=42.22µs  min=8.07µs  med=30.85µs  p(90)=80.62µs p(95)=102.32µs p(99)=158.85µs max=226.89µs
+     http_req_tls_handshaking.......: avg=0s       min=0s      med=0s       p(90)=0s      p(95)=0s       p(99)=0s       max=0s      
+     http_req_waiting...............: avg=27.98ms  min=1.81ms  med=20.02ms  p(90)=32.22ms p(95)=65.85ms  p(99)=190.98ms max=217.86ms
+     http_reqs......................: 231     4.416352/s
+     ✓ { bench:B1 }.................: 0       0/s
+     ✓ { bench:B1c }................: 0       0/s
+     ✓ { bench:B2 }.................: 0       0/s
+     ✓ { bench:B3 }.................: 0       0/s
+     ✓ { bench:B4b }................: 101     1.930959/s
+     ✓ { bench:B5 }.................: 0       0/s
+     iteration_duration.............: avg=45.37ms  min=36.07ms med=42.16ms  p(90)=54.51ms p(95)=57.52ms  p(99)=73.55ms  max=78.91ms 
+     iterations.....................: 101     1.930959/s
+     vus............................: 0       min=0          max=0 
+     vus_max........................: 10      min=10         max=10
+
+
+running (0m52.3s), 00/10 VUs, 101 complete and 0 interrupted iterations
+b4b  ✓ [ 100% ] 00/10 VUs  50s  2.00 iters/s

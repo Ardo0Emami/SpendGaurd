@@ -14,3 +14,10 @@ include = ["spendguard_features*", "datagen*", "training*", "service*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["slow: end-to-end training", "parity: training/serving parity"]
+
+[tool.ruff]
+line-length = 160
+extend-exclude = ["data", "runs", "artifacts"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

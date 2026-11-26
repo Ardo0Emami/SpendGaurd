@@ -1,0 +1,1 @@
+actionlint 1.7.4 (rhysd/actionlint image) over .github/workflows/*.yml: exit 0, no findings. Run 2026-11-26T21:57:57Z.
