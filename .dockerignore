@@ -1,0 +1,6 @@
+# Root-context builds (gateway) only need frontend/ and deploy/nginx.
+*
+!frontend
+!deploy/nginx
+frontend/node_modules
+frontend/dist

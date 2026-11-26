@@ -50,14 +50,15 @@ services:
   ml-service:
     build:
       context: ../ml
-      dockerfile: service/Dockerfile
+      dockerfile: Dockerfile
     restart: unless-stopped
     environment:
       SPENDGUARD_MODEL_DIR: /models
       ML_SERVICE_TOKEN: ${ML_SERVICE_TOKEN:?set ML_SERVICE_TOKEN in .env}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
     volumes:
-      - models:/models:ro
+      # artifacts produced by scripts/train-model.sh (generated only when missing), read-only
+      - ../ml/artifacts:/models:ro
     read_only: true
     tmpfs: [/tmp]
     expose: ["8000"]
@@ -95,6 +96,7 @@ services:
       SPENDGUARD_COOKIE_SECURE: ${SPENDGUARD_COOKIE_SECURE:-false}
       SPENDGUARD_BOOTSTRAP_EMAIL: ${SPENDGUARD_BOOTSTRAP_EMAIL:-}
       SPENDGUARD_BOOTSTRAP_TOKEN_SHA256: ${SPENDGUARD_BOOTSTRAP_TOKEN_SHA256:-}
+      SPENDGUARD_EXPLANATION_FAKE_MODE: ${SPENDGUARD_EXPLANATION_FAKE_MODE:-NONE}
       SPENDGUARD_SEED_ON_START: ${SPENDGUARD_SEED_ON_START:-true}
       SPENDGUARD_DEMO_RESET_ENABLED: ${SPENDGUARD_DEMO_RESET_ENABLED:-false}
     read_only: true
@@ -108,18 +110,16 @@ services:
     networks: [spendguard-net]
 
   gateway:
-    image: nginx:1.27-alpine
+    build:
+      context: ..
+      dockerfile: deploy/gateway/Dockerfile
+    image: spendguard/gateway:${APP_VERSION:-dev}
     restart: unless-stopped
     depends_on:
       core-api:
         condition: service_healthy
     ports:
       - "${GATEWAY_HOST_PORT:-8080}:80"
-    volumes:
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./nginx/security-headers.inc:/etc/nginx/conf.d/security-headers.inc:ro
-      # Placeholder page until the frontend image (frontend/Dockerfile, 12 section 4) replaces this service's image.
-      - ./nginx/html:/usr/share/nginx/html:ro
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
       interval: 10s
@@ -128,7 +128,6 @@ services:
 
 volumes:
   sqldata:
-  models:
 
 networks:
   spendguard-net:
