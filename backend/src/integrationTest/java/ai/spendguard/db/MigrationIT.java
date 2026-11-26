@@ -54,7 +54,7 @@ class MigrationIT {
 
     @Test
     void allMigrationsApplyAndValidate() {
-        assertThat(db.count("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1 AND version IS NOT NULL")).isEqualTo(13);
+        assertThat(db.count("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1 AND version IS NOT NULL")).isEqualTo(14);
         // re-running is a validated no-op; clean stays disabled
         Flyway flyway = Flyway.configure()
                 .dataSource(SqlServerSupport.jdbcUrl(db.name), "spendguard_owner", TestDatabase.OWNER_PASSWORD)

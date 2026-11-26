@@ -28,6 +28,8 @@ public class Redactor {
             Map.entry("USER_ACCOUNT", Set.of("emailHash", "maskedEmail", "reason", "mode", "isPlatformAdmin", "count", "retryAfterSeconds",
                     "permission")),
             Map.entry("AUTH", Set.of("emailHash", "reason")),
+            Map.entry("EXPLANATION", Set.of("status", "provider", "modelId", "promptVersion", "templateVersion", "snapshotHash", "reasons",
+                    "reason", "inputTokens", "outputTokens")),
             Map.entry("EXPENSE", Set.of("status", "amount", "currency", "category", "revisionNo", "merchant", "transactionDate",
                     "descriptionSha256", "descriptionLength", "changedFields", "materialChange", "decision", "reason",
                     "requiredAcknowledgements", "acknowledgedSignals", "idempotencyKeyHash", "permission")));

@@ -18,7 +18,7 @@ part of the design); the schema is the Flyway migrations in `src/main/resources/
 | `./gradlew build` | compile, unit tests (money, ids, problem details, correlation id, config, Modulith, ArchUnit), boot jar |
 | `./gradlew integrationTest` | SQL Server concurrency + schema suites and the application smoke test (Testcontainers) |
 | `./gradlew integrationTest --tests 'ai.spendguard.db.OutboxClaimIT'` | one suite (the D2 gate) |
-| `./gradlew llmEvalTest` | LLM evaluation suite with the fake provider (empty until the explanation module lands) |
+| `./gradlew llmEval` | LLM evaluation suite E01-E32 with the fake provider (JUnit XML + markdown in `build/reports/llm-eval`) |
 | `python3 ../scripts/assert_gate_reports.py build/test-results/integrationTest` | CI gate: the required suites ran, 0 skipped |
 | `./gradlew bootRun` | run locally (profile `local`; needs the compose SQL Server, see below) |
 

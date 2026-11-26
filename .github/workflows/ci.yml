@@ -129,12 +129,12 @@ jobs:
           java-version: ${{ env.JAVA_VERSION }}
       - uses: gradle/actions/setup-gradle@v4
       # deterministic fake provider, >= 12 cases (AC-09.8); the task exists from P1, the cases arrive with the explanation module
-      - run: ./gradlew llmEvalTest --no-daemon
+      - run: ./gradlew llmEval --no-daemon
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: llm-eval-report
-          path: backend/build/reports/tests/llmEvalTest
+          path: backend/build/reports/llm-eval
 
   images:
     name: images

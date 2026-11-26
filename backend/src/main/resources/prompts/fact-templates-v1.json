@@ -1,0 +1,61 @@
+{
+  "version": "fact-templates-v1",
+  "facts": {
+    "POLICY_LIMIT_EXCEEDED": "{category} expense of {amount} exceeds the {limit} limit of rule '{rule}' by {excess}.",
+    "POLICY_WITHIN_LIMIT": "{category} expense of {amount} is within the {limit} limit of rule '{rule}'.",
+    "POLICY_NOT_EVALUATED": "No policy result is available: {reasonPhrase}.",
+    "POLICY_CURRENCY_MISMATCH": "Rule '{rule}' has a limit in {limitCurrency} but the expense is in {currency}. No conversion was made and the rule was not evaluated.",
+    "POSSIBLE_DUPLICATE": "A possible duplicate was found ({matchTypePhrase}): an expense of {amount} dated {transactionDate}, submitted {submittedAt}.",
+    "NO_DUPLICATE_FOUND": "The duplicate check found no matching submitted expense.",
+    "ML_RISK_ELEVATED": "ML model {modelVersion} rates the risk as ELEVATED (score {score}, threshold {threshold}). The score is a normalized rank, not a probability.",
+    "ML_RISK_LOW": "ML model {modelVersion} rates the risk as LOW (score {score}, threshold {threshold}). The score is a normalized rank, not a probability.",
+    "ML_NOT_AVAILABLE": "The ML risk assessment is not available (status {status}, reason {errorCode}).",
+    "ML_SIGNAL": "Observed: {observed}. Model-based indication: {inference}",
+    "ML_SIGNAL.AMOUNT_VS_PEERS": "Observed: amount {amount} versus peer median {peerMedian}. Model-based indication: {inference}",
+    "CONFLICTING_SIGNALS": "Signals diverge: policy result is {policyStatus} while the ML risk level is {riskLevel}.",
+    "CONFLICTING_SIGNALS.DUP": "Signals diverge: a possible duplicate was flagged while the ML risk level is {riskLevel}.",
+    "MISSING_EVIDENCE": "No {domain} result is available: {reasonPhrase}."
+  },
+  "reasonPhrases": {
+    "NO_APPLICABLE_POLICY": "no policy is in force for the transaction date",
+    "NO_MATCHING_RULE": "no policy rule matches this expense",
+    "CURRENCY_MISMATCH": "a rule limit is in a different currency",
+    "NO_POLICY_ASSESSMENT": "the policy assessment was not recorded",
+    "NO_DUPLICATE_ASSESSMENT": "the duplicate check was not recorded",
+    "INCOMPLETE_POLICY_EVALUATION": "not every applicable rule could be evaluated"
+  },
+  "matchTypePhrases": {
+    "EXACT_BASELINE": "exact match on merchant, amount and date",
+    "FUZZY": "similar merchant with the same amount and date window"
+  },
+  "checks": {
+    "VERIFY_RECEIPT": "Compare the receipt with the stated amount and date.",
+    "CONFIRM_BUSINESS_PURPOSE": "Confirm the business purpose with the information provided.",
+    "COMPARE_WITH_POSSIBLE_DUPLICATE": "Open the possibly duplicated expense and compare the two.",
+    "VERIFY_MERCHANT": "Check the merchant name and details.",
+    "CHECK_POLICY_APPLICABILITY": "Check whether the policy rule applies to this expense.",
+    "REQUEST_EMPLOYEE_CLARIFICATION": "Consider asking the employee for clarification through the decision workflow."
+  },
+  "limitations": {
+    "ADVISORY_ONLY": "This explanation is advisory decision support. It is not a decision.",
+    "NOT_A_FRAUD_DETERMINATION": "Nothing here is a determination of fraud or misconduct.",
+    "ML_SCORE_NOT_A_PROBABILITY": "The ML score is a normalized rank, not a probability.",
+    "SYNTHETIC_TRAINING_DATA": "The ML model was trained on synthetic data.",
+    "EVIDENCE_INCOMPLETE": "Some evidence was not available, so this explanation is incomplete.",
+    "BASED_ON_SNAPSHOT_ONLY": "This explanation is based only on the stored evidence snapshot."
+  },
+  "notices": {
+    "INSTRUCTION_LIKE_TEXT": "The expense text contained instruction-like wording and was treated as data."
+  },
+  "validationDetails": {
+    "G1": "The output has the required structure.",
+    "G2": "Every cited evidence reference exists.",
+    "G3": "Every finding matches the outcome of the evidence it cites.",
+    "G4": "All mandatory findings are present once, at or above their priority floor.",
+    "G5": "Conflicting-signals findings are backed by a real divergence.",
+    "G6": "Finding types, check codes and limitations belong to the closed catalogues.",
+    "G7": "Free text contains no numbers, currency, dates or markup.",
+    "G8": "Free text contains no fraud conclusions or approval, rejection or payment advice.",
+    "G9": "Free text does not contradict the evidence outcomes."
+  }
+}
