@@ -1,0 +1,31 @@
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+# build outputs
+build/
+out/
+.gradle/
+node_modules/
+dist/
+coverage/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+playwright-report/
+test-results/
+# generated data/artifacts
+ml/data/generated/
+ml/artifacts/
+models/*
+!models/.gitkeep
