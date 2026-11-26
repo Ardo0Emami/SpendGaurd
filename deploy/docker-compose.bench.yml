@@ -1,0 +1,10 @@
+# Benchmark override (12 section 10): lifts the per-user/per-tenant explanation rate limits and the daily token budget so the B5 scenario measures
+# the pipeline itself, not the limiter (the limiter and budget are covered by integration tests). Not for any other use.
+#   docker compose --env-file .env -f deploy/docker-compose.yml -f deploy/docker-compose.bench.yml up -d core-api
+services:
+  core-api:
+    environment:
+      SPENDGUARD_EXPLANATION_LIMITS_USERPERMINUTE: "100000"
+      SPENDGUARD_EXPLANATION_LIMITS_TENANTPERMINUTE: "100000"
+      SPENDGUARD_EXPLANATION_LIMITS_DAILYTOKENBUDGET: "1000000000"
+      SPENDGUARD_EXPLANATION_LIMITS_CONCURRENCY: "8"
