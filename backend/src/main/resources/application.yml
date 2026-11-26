@@ -82,6 +82,7 @@ spendguard:
     api-key: ${ANTHROPIC_API_KEY:}
   ml:
     base-url: ${SPENDGUARD_ML_BASE_URL:http://ml-service:8000}
+    service-token: ${SPENDGUARD_ML_SERVICE_TOKEN:}
   clock:
     zone: UTC
 

@@ -43,7 +43,8 @@ public record SpendGuardProperties(
 
     public record Idempotency(@DefaultValue("PT24H") @NotNull Duration retention) {}
 
-    public record Outbox(@DefaultValue("PT2S") @NotNull Duration pollInterval,
+    public record Outbox(@DefaultValue("true") boolean enabled,
+                         @DefaultValue("PT2S") @NotNull Duration pollInterval,
                          @DefaultValue("10") @Min(1) int batchSize,
                          @DefaultValue("4") @Min(1) int threads,
                          @DefaultValue("5") @Min(1) int maxAttempts,
@@ -55,6 +56,7 @@ public record SpendGuardProperties(
     public record Ml(@DefaultValue("http://ml:8000") @NotNull String baseUrl,
                      @DefaultValue("PT2S") @NotNull Duration connectTimeout,
                      @DefaultValue("PT10S") @NotNull Duration readTimeout,
+                     String serviceToken,
                      @DefaultValue("180") @Min(1) int historyDays,
                      @DefaultValue("500") @Min(1) int historyMaxRows,
                      @DefaultValue("1000") @Min(1) int peerMaxRows) {}

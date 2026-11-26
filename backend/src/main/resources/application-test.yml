@@ -1,5 +1,7 @@
 # Automated tests: Testcontainers SQL Server; datasource/flyway credentials are injected by the test support class.
 spendguard:
+  outbox:
+    enabled: false   # ML integration tests drive the worker explicitly (OutboxWorker.pollAndWait)
   llm:
     provider: fake
   security:

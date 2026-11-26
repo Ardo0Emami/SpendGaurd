@@ -73,6 +73,39 @@ public class OutboxTaskRepository {
                 .update() == 1;
     }
 
+    /** Fenced DONE that also records the last error code (terminal, non-retryable outcome that was processed). */
+    public boolean completeFenced(UUID id, int claimedAttempts, String workerId, String lastErrorCode) {
+        return jdbc.sql("""
+                        UPDATE outbox_task
+                        SET status = 'DONE', completed_at = SYSUTCDATETIME(), locked_by = NULL, locked_until = NULL, last_error_code = :code
+                        WHERE id = :id AND status = 'IN_PROGRESS' AND attempts = :attempts AND locked_by = :worker
+                        """)
+                .param("id", id).param("attempts", claimedAttempts).param("worker", workerId).param("code", lastErrorCode)
+                .update() == 1;
+    }
+
+    /** Fenced return to PENDING with backoff after a transient failure (attempts preserved). */
+    public boolean rescheduleFenced(UUID id, int claimedAttempts, String workerId, LocalDateTime nextAttemptAtUtc, String lastErrorCode) {
+        return jdbc.sql("""
+                        UPDATE outbox_task
+                        SET status = 'PENDING', next_attempt_at = :next, last_error_code = :code, locked_by = NULL, locked_until = NULL
+                        WHERE id = :id AND status = 'IN_PROGRESS' AND attempts = :attempts AND locked_by = :worker
+                        """)
+                .param("id", id).param("attempts", claimedAttempts).param("worker", workerId)
+                .param("next", nextAttemptAtUtc).param("code", lastErrorCode).update() == 1;
+    }
+
+    /** Fenced DEAD: transient failures exhausted the attempt budget. */
+    public boolean deadFenced(UUID id, int claimedAttempts, String workerId, String lastErrorCode) {
+        return jdbc.sql("""
+                        UPDATE outbox_task
+                        SET status = 'DEAD', completed_at = SYSUTCDATETIME(), last_error_code = :code, locked_by = NULL, locked_until = NULL
+                        WHERE id = :id AND status = 'IN_PROGRESS' AND attempts = :attempts AND locked_by = :worker
+                        """)
+                .param("id", id).param("attempts", claimedAttempts).param("worker", workerId).param("code", lastErrorCode)
+                .update() == 1;
+    }
+
     /**
      * The sole lease-recovery path (03 section 8.4). Expired leases at max attempts become DEAD (the caller then moves the
      * ml_assessment to UNAVAILABLE under the revision lock); the others return to PENDING, attempts preserved.
