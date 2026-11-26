@@ -37,7 +37,7 @@ class IdempotencyStore {
                         WHERE tenant_id = :t AND actor_user_id = :u AND operation = :op AND idempotency_key = :k AND expires_at > :now
                         """)
                 .param("t", tenantId).param("u", userId).param("op", operation).param("k", key).param("now", Wire.utc(clock))
-                .query((rs, n) -> new Stored(rs.getString("request_hash").trim(), (Integer) rs.getObject("response_status"), rs.getString("response_body")))
+                .query((rs, n) -> new Stored(rs.getString("request_hash").trim(), rs.getObject("response_status") == null ? null : rs.getInt("response_status"), rs.getString("response_body")))
                 .optional();
     }
 

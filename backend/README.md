@@ -117,3 +117,25 @@ class MyIT extends ApiIntegrationTest {
 }
 ```
 Add seeding methods for new tables (expenses, policies, ...) to `TestFixtures`; `Fixtures` (db package suites) already has raw expense rows.
+
+## ML orchestration, model registry and monitoring (P4)
+
+Packages: `modelregistry` (registry + `ModelVerifier` port), `assessment.ml` (scheduler, evidence bundle builder, ML client, outbox worker, retry/reassess,
+ML read model), `monitoring.internal` (summary / drift / attempts / ops overview). Everything below is covered by integration tests on the real
+SQL Server with a JDK `HttpServer` stub of the ML service (`MlStub`), plus one tagged suite against the real Python service.
+
+| Piece | Behaviour |
+|---|---|
+| `MlAssessmentScheduler` (`MlScheduler`) | in the caller's submit tx (`MANDATORY`): ACTIVE model pinned on a PENDING row + outbox task, or `UNAVAILABLE / NO_ACTIVE_MODEL` with a null model and no task |
+| `EvidenceBundleBuilder` | `evidence-v1` per 08 3.4: tenant-scoped, latest submitted revision per other expense strictly before `asOf` (= `submitted_at` truncated to the second, the wire resolution), never drafts, never the scored expense; caps 300/500, canonical JSON + SHA-256 (byte-equal to the Python service's `evidenceHash`, asserted in `RealMlServiceIT`) |
+| `MlClient` | bearer `spendguard.ml.service-token` (env `SPENDGUARD_ML_SERVICE_TOKEN`), connect 2 s / read 10 s, no client retries, error mapping exactly 08 5.3.1 (`MlClient.classify`), response re-validation (`MODEL_MISMATCH`, `ML_INVALID_RESPONSE`) |
+| `OutboxWorker` | claim -> bundle (no tx) -> call (no tx) -> completion tx: revision lock, `ml_assessment` lock, fenced task update, attempt row, assessment update, terminal audit (`ML_ASSESSMENT_SUCCEEDED/FAILED/UNAVAILABLE`, system actor). Ignores tenant suspension (D15). Reaper: expired leases -> PENDING, at max attempts -> DEAD / `WORKER_ABANDONED` and the assessment -> `UNAVAILABLE` under the revision lock (driven by the DEAD tasks, so a crash in between self-heals). Timers in `OutboxScheduler`, off with `spendguard.outbox.enabled=false` (the `test` profile) |
+| Retry / reassess | `POST .../assessments/ml/{id}/retry`, `POST .../assessments/ml/reassessments`, `GET .../assessments/ml?includeAttempts=`; REVIEWER only, `Authorizer.assertNotOwnExpense`; full D14 matrix in `MlAssessmentRepository` under the revision lock; `Idempotency-Key` (16-64 chars) through `IdempotencyStore` over `idempotency_record` (row inserted first inside the tx, so a concurrent duplicate replays) |
+| Registry | `GET/POST /platform/models`, `GET /platform/models/{id}`, `POST .../activate`, `POST .../retire`, tenant read `GET {t}/models`. Activation verifies through the ML service `/verify` (no tx), then retires the previous ACTIVE and activates in one tx; `UX_model_version_one_active` guarantees one ACTIVE |
+| Monitoring | `GET {t}/monitoring/summary|drift|inference-attempts`, `GET /platform/ops/overview` (aggregates only). Cohort = SUCCEEDED by `completed_at` in `[from,to)` per model incl. superseded rows (D16); nearest-rank percentiles; zero denominators are `null` + `UNAVAILABLE`; PSI (`monitoring.Psi`, unit-tested against `spendguard_features.reference.psi`) vs `metadata.referenceDistribution`, `INSUFFICIENT_DATA` below 200 current rows or 1000 reference rows |
+
+Test suites (`integrationTest`): `MlOrchestrationIT`, `MlRetryReassessIT`, `EvidenceBundleIT`, `ModelRegistryIT`, `MonitoringIT` (reconciliation AC-10.4, zero
+feedback AC-10.2, controlled `amount_scale` shift AC-10.3, failed inference not success AC-10.5) and `RealMlServiceIT` (`@Tag("real-ml")`: image
+`spendguard/ml-service:dev` with the trained artifact bind-mounted; set `-Dspendguard.ml-artifacts=<dir containing hgb-2026.11.1/>` or env `ML_ARTIFACTS_DIR`; it is
+skipped, not failed, when image or artifact are missing). Test helpers: `MlTestSupport` (models, expenses, idempotent POST), `MlStub`.
+Known limit: `expectedVersion` on model activate/retire is accepted but ignored (`model_version` has no row version).
