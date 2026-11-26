@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "model": {
+    "version": "hgb-2026.11.1",
+    "sha256": "a302c4e33d8c21d3ab0ced76176c6167341c700938224a3168519ce01c641b44"
+  },
+  "selectedAt": "2026-11-26T17:38:13.541599+00:00",
+  "tenant": "acme-demo",
+  "compliantElevated": {
+    "expenseId": "01a218ef-7575-7ba5-b413-0ba4fc08b051",
+    "merchant": "SCN-05-candidate-0",
+    "amount": {
+      "currency": "CAD",
+      "amount": "299.00"
+    },
+    "policyOverall": "COMPLIANT",
+    "riskLevel": "ELEVATED",
+    "score": 0.975029,
+    "threshold": 0.90711,
+    "modelVersion": "hgb-2026.11.1",
+    "candidatesConsidered": 4
+  },
+  "violationLow": {
+    "expenseId": "01a218e5-e4a7-7df0-949e-9e7ac9638219",
+    "merchant": "Maple Cafe 416",
+    "amount": {
+      "currency": "CAD",
+      "amount": "127.98"
+    },
+    "policyOverall": "VIOLATION",
+    "riskLevel": "LOW",
+    "score": 0.001089,
+    "threshold": 0.90711,
+    "modelVersion": "hgb-2026.11.1",
+    "candidatesConsidered": 55
+  }
+}
