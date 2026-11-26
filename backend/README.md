@@ -117,3 +117,41 @@ class MyIT extends ApiIntegrationTest {
 }
 ```
 Add seeding methods for new tables (expenses, policies, ...) to `TestFixtures`; `Fixtures` (db package suites) already has raw expense rows.
+
+## Explanation module and LLM (Doc/09)
+
+Package `ai.spendguard.explanation`: `core` (snapshot-v1 builder with C3 escaping and canonical SHA-256, `Rules` = finding catalogue, `FactRenderer` =
+server-rendered facts and the deterministic evidence summary, `PromptBuilder`, versioned `prompts/*` resources pinned by a unit test), `gate`
+(`OutputValidator`, checks G1-G9), `provider` (port, `fake`, `disabled`, `claude` over the official `com.anthropic:anthropic-java`), `service`
+(use cases, JDBC repository, rate limiter, REST controller). Rows in `explanation` are insert-only; currentness (`current`, `stale`, `staleReason`) is
+derived on read from the latest submitted revision and the snapshot hash recomputed from the persisted assessments. No idempotency key: duplicates are
+absorbed by the snapshot-hash cache and in-process single-flight.
+
+| Endpoint | Permission | Notes |
+|---|---|---|
+| `POST {t}/expenses/{id}/revisions/{n}/explanations` | `EXPLANATION_GENERATE` (REVIEWER, not own expense) | 201 new row (GENERATED, WITHHELD or UNAVAILABLE), 200 cache hit, 409 `REVISION_NOT_CURRENT`, 429 `EXPLANATION_RATE_LIMITED` / `EXPLANATION_BUDGET_EXCEEDED`; empty body only |
+| `GET .../revisions/{n}/explanations`, `.../explanations/current`, `GET {t}/explanations/{id}` | `EXPLANATION_READ` (REVIEWER, AUDITOR) | `rawOutput` only with `EXPLANATION_RAW_READ` (AUDITOR) |
+| `GET .../revisions/{n}/evidence-summary` | `EVIDENCE_READ` (not EMPLOYEE) | `{items:[{evidenceRef, fact}]}`, always available |
+
+Configuration: `spendguard.llm.provider` = `fake` (default, deterministic test provider) | `claude` | `disabled`; `spendguard.llm.attempt-timeout` (12 s),
+`max-attempts` (2), `backoff` (1 s), `provider-budget` (28 s), `spendguard.explanation.deadline` (35 s), `spendguard.llm.model` or
+`spendguard.explanation.claude.model` (default `claude-sonnet-5-5`; the model id returned by the API is stored). The key is read from the environment
+variable `ANTHROPIC_API_KEY` only (never logged, stored or returned); without it the result is `UNAVAILABLE` / `MISSING_CREDENTIALS`.
+`spendguard.explanation.claude.allowed-tenant-slugs` (default `maple`, `demo`) is the egress allowlist: other tenants get `UNAVAILABLE` /
+`PROVIDER_NOT_PERMITTED_FOR_TENANT` and nothing is sent. Limits: `spendguard.explanation.limits.*` (5 per user and 20 per tenant per minute, 4
+concurrent provider calls, 200 000 tokens per tenant per day). `spendguard.explanation.fake.mode` (test-only defect modes) is refused by the `prod` profile.
+
+Notes: forced `tool_choice` and `temperature` are rejected by `claude-sonnet-5-5`, so the adapter uses `tool_choice=auto` with a strict tool and the
+system prompt rule "respond only by the tool" (`claude.force-tool-choice=true` restores forcing for models that accept it); no sampling parameter is sent.
+Migration V050 widens `CK_explanation_output` so a WITHHELD row keeps the raw output for the AUDITOR.
+`MlAssessmentQuery` is injected optionally: without an implementation the ML section reads as `UNAVAILABLE` (`NO_ML_ASSESSMENT`); the integration tests
+bring a stand-in (`MlAssessmentTestConfig`) that yields to the real bean.
+
+### LLM tests
+
+| Command | What |
+|---|---|
+| `./gradlew test` | unit tests: snapshot/hash/escaping, fact rendering, gate G1-G9, Claude adapter retry/budget policy against a fake transport, request shape |
+| `./gradlew llmEval` | deterministic contract suite E01-E32 (`@Tag("llm-eval")`); JUnit XML in `build/reports/llm-eval/junit`, `llm-eval-report.md` beside it. E15, E18, E30, E31 are integration-level and show as SKIPPED here (they run in `ExplanationEvalIT`) |
+| `./gradlew integrationTest --tests 'ai.spendguard.explanation.*'` | access control, wire shape, cache, single-flight, currentness, final-transaction recheck, rate limits, provider guards |
+| `./gradlew liveLlm` | `@Tag("live-llm")`: a real call; skipped (not passed) unless `ANTHROPIC_API_KEY` is set; non-deterministic, never a CI gate |
