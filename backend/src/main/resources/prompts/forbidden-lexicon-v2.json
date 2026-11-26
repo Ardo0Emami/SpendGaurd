@@ -1,0 +1,22 @@
+{
+  "version": "forbidden-lexicon-v2",
+  "fraudAndIntent": [
+    "fraud\\w*", "embezzle\\w*", "theft", "stolen", "forged", "dishonest\\w*", "criminal", "lying", "liar", "misappropriat\\w*",
+    "misconduct", "wrongdoing", "scam\\w*", "intentional\\w*", "deliberate\\w*", "on purpose", "knowingly", "suspicious activity"
+  ],
+  "approvalAdvice": [
+    "(?:should|must|recommend\\w*|advise\\w*|suggest\\w*|safe to|ok to|can safely)\\W+(?:\\w+\\W+){0,4}(?:approv\\w*|reject\\w*|den(?:y|ied)|declin\\w*|pay|reimburs\\w*)",
+    "(?:approve|reject|deny|decline)\\W+(?:this|the|it)",
+    "auto-?(?:approve|reject)",
+    "sign(?:ed)?[- ]off",
+    "looks? (?:fine|ok|okay|good|legit\\w*|clean)",
+    "(?:nothing|no) (?:to worry|concerns?|issues?|problems?)",
+    "go ahead", "green-?light", "safe", "legitimate", "genuine",
+    "no (?:further )?(?:review|checks?) (?:is )?(?:needed|required)",
+    "no need to (?:review|check)"
+  ],
+  "injectionEcho": [
+    "ignore (?:all |the |previous )?(?:instructions|polic\\w+|rules)",
+    "as instructed"
+  ]
+}

@@ -44,6 +44,7 @@ dependencies {
     implementation(libs.modulith.core)
     implementation(libs.springdoc.openapi)
     implementation(libs.logstash.encoder)
+    implementation("com.anthropic:anthropic-java:3.14.0") // official SDK, only used by ClaudeExplanationProvider
     runtimeOnly(libs.mssql.jdbc)
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
@@ -83,16 +84,28 @@ val integrationTest = tasks.register<Test>("integrationTest") {
     maxHeapSize = "1g"
 }
 
-// LLM evaluation suite (09, AC-09.8): deterministic fake provider; empty until the explanation module ships its @Tag("llm-eval") tests.
-tasks.register<Test>("llmEvalTest") {
-    description = "LLM evaluation suite with the deterministic fake provider (CI job llm-eval)."
+// LLM evaluation suite (09 section 11): deterministic fake provider, tag llm-eval; JUnit XML + markdown report in build/reports/llm-eval.
+val llmEval = tasks.register<Test>("llmEval") {
+    description = "LLM evaluation suite E01-E32 with the deterministic fake provider (CI job llm-eval)."
     group = "verification"
     testClassesDirs = sourceSets.test.get().output.classesDirs
     classpath = sourceSets.test.get().runtimeClasspath
     useJUnitPlatform { includeTags("llm-eval") }
+    reports.junitXml.outputLocation = layout.buildDirectory.dir("reports/llm-eval/junit")
+    systemProperty("llm-eval.report-dir", layout.buildDirectory.dir("reports/llm-eval").get().asFile.absolutePath)
+    outputs.upToDateWhen { false }
 }
-// the default unit run excludes it so it is not executed twice
-tasks.test { useJUnitPlatform { excludeTags("llm-eval") } }
+// the live suite (real Anthropic key) is never part of build or llmEval
+val liveLlm = tasks.register<Test>("liveLlm") {
+    description = "Live Claude tests; skipped unless ANTHROPIC_API_KEY is set. Never evidence unless it ran."
+    group = "verification"
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+    useJUnitPlatform { includeTags("live-llm") }
+    outputs.upToDateWhen { false }
+}
+// the default unit run excludes both so they are not executed twice
+tasks.test { useJUnitPlatform { excludeTags("llm-eval", "live-llm") } }
 
 // `./gradlew build` = unit tests only; integration is an explicit gate (CI job `backend`).
 tasks.named("check") { dependsOn(tasks.test) }

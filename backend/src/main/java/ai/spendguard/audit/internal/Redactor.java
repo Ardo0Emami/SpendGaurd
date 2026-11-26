@@ -31,6 +31,8 @@ public class Redactor {
             Map.entry("MODEL_VERSION", Set.of("version", "status", "sha256", "threshold", "featureSchemaVersion", "fromVersion", "toVersion")),
             Map.entry("ML_ASSESSMENT", Set.of("status", "errorCode", "riskLevel", "modelVersion", "generation", "attemptNo",
                     "previousAssessmentId", "supersededAssessmentId")),
+            Map.entry("EXPLANATION", Set.of("status", "provider", "modelId", "promptVersion", "templateVersion", "snapshotHash", "reasons",
+                    "reason", "inputTokens", "outputTokens")),
             Map.entry("EXPENSE", Set.of("status", "amount", "currency", "category", "revisionNo", "merchant", "transactionDate",
                     "descriptionSha256", "descriptionLength", "changedFields", "materialChange", "decision", "reason",
                     "requiredAcknowledgements", "acknowledgedSignals", "idempotencyKeyHash", "permission", "observedEvidence", "evidenceToken",
