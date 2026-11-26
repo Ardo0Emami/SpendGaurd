@@ -35,6 +35,7 @@ test('A11Y axe scans of key screens: no serious/critical violations', async ({ b
   await axeScan(rev.page, 'review detail');
   await rev.page.getByRole('button', { name: 'Record decision' }).click();
   await expect(rev.page.getByRole('radio', { name: 'Approve' })).toBeVisible();
+  await rev.page.waitForTimeout(600); // let the dialog's fade-in finish: axe must not measure contrast mid-transition
   await axeScan(rev.page, 'decision dialog');
   await rev.page.keyboard.press('Escape');
   await rev.page.goto(`/t/${t.id}/monitoring`);

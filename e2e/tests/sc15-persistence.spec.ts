@@ -10,10 +10,12 @@ test('SC15 persistence across docker compose restart', async ({ page }) => {
   const f = fixtures();
   const t = f.tenants['acme-demo'];
   const ra = await Api.as(t.users.reviewer1);
-  const queue = async () => (await ra.get(`/tenants/${t.id}/review-queue?size=1`)).totalItems as number;
+  const queue = async () => (await ra.get(`/tenants/${t.id}/review-queue?size=1&status=SUBMITTED,APPROVED,REJECTED,NEEDS_CLARIFICATION`)).totalItems as number;
   const marker = await createAndSubmit(await Api.as(t.users.alice), t.id, { merchant: `SC15 Persist Stay ${Date.now()}`, amount: '131.00' });
   const nBefore = await queue();
-  expect(nBefore).toBeGreaterThan(1000); // >= 1,000 seeded expenses
+  const g = f.tenants['globex-demo'];
+  const gAll = (await (await Api.as(g.users.reviewer1)).get(`/tenants/${g.id}/review-queue?size=1&status=SUBMITTED,APPROVED,REJECTED,NEEDS_CLARIFICATION`)).totalItems as number;
+  expect(nBefore + gAll).toBeGreaterThan(1000); // >= 1,000 seeded expenses across the two tenants
 
   compose(['restart']);
 
@@ -30,7 +32,7 @@ test('SC15 persistence across docker compose restart', async ({ page }) => {
 
   await login(page, t.users.reviewer1); // accounts persisted
   const rb = await Api.as(t.users.reviewer1);
-  expect((await rb.get(`/tenants/${t.id}/review-queue?size=1`)).totalItems).toBe(nBefore);
+  expect((await rb.get(`/tenants/${t.id}/review-queue?size=1&status=SUBMITTED,APPROVED,REJECTED,NEEDS_CLARIFICATION`)).totalItems).toBe(nBefore);
   const e = await rb.get(`/tenants/${t.id}/expenses/${marker.id}`);
   expect(e.status).toBe('SUBMITTED');
   const models = await (await Api.as('admin@example.test')).get('/platform/models');

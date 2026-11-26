@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "install:browsers": "playwright install chromium"
+    "install:browsers": "playwright install chromium",
+    "evidence": "node save-evidence.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",

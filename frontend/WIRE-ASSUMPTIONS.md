@@ -14,3 +14,13 @@ Where Doc/10 was silent, the SPA assumes the following. The backend must impleme
 10. Reassess body `{}` or `{modelVersionId}`.
 11. Routes `/bootstrap` (token from fragment) and `/credential-reset`; platform admins listed via `GET /platform/admins`.
 12. Journey/audit pages paginate with `limit`/`cursor`; `GET /api/v1/me` returns per-membership `tenant.timeZone` and `defaultCurrency`.
+
+## Verified against the real Core API (Compose stack + Playwright, `e2e/`)
+
+The assumptions above held except for the following, fixed on the SPA side (the backend already followed Doc/10 and the requirements):
+
+- `description` is mandatory on submit (requirements section 4, `ExpenseValidator`); the form now marks it required and the strict (submit) schema enforces it. Drafts stay lenient.
+- The monitoring `to` bound is exclusive (Doc/10 4.5); the default window ended today, so today's assessments were never shown. It now ends tomorrow.
+- Accessibility defects found by axe on the live pages: the policy version timeline and the org-unit tree used list/tree roles without list items
+  (axe `list`, `aria-required-children`, `listitem`), and the disabled acknowledgement legend of the decision dialog had a 2.7:1 contrast.
+- List endpoints return `{items, page, size, totalItems, totalPages}` (the SPA already read `totalItems`); the server clamps `size` to 100.

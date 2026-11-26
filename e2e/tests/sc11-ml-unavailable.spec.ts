@@ -51,8 +51,10 @@ test('SC11 ML unavailable: explicit unavailable, manual review works, retry reco
     await new Promise((r) => setTimeout(r, 3000));
   }
   await openReview(rev.page, t.id, down.id);
+  const gen = (await mlOf(ra, t.id, down.id)).generation;
   await rev.page.getByRole('button', { name: 'Retry scoring' }).click();
-  await rev.page.getByRole('dialog').getByRole('button', { name: /Retry|Confirm|Yes/ }).last().click();
+  await rev.page.getByRole('dialog', { name: 'Retry ML scoring?' }).getByRole('button', { name: 'Retry scoring' }).click();
+  await expect.poll(async () => (await mlOf(ra, t.id, down.id)).generation, { timeout: 30_000 }).toBeGreaterThan(gen); // re-queued
   const ok = await waitMl(ra, t.id, down.id, 1, 120_000);
   expect(ok.status).toBe('SUCCEEDED');
   const list = await ra.get(`/tenants/${t.id}/expenses/${down.id}/revisions/1/assessments/ml?includeAttempts=true`);

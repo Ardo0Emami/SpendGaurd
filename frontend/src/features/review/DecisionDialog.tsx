@@ -134,7 +134,7 @@ export function DecisionDialog({ tenantId, expense, revisionNo, viewedExplanatio
 
             {required.length > 0 && (
               <FormControl component="fieldset" sx={{ mb: 2 }} disabled={!approving}>
-                <FormLabel component="legend">Signals requiring acknowledgement before approval</FormLabel>
+                <FormLabel component="legend" sx={{ '&.Mui-disabled': { color: 'text.secondary' } }}>Signals requiring acknowledgement before approval</FormLabel>
                 <FormGroup>
                   {required.map((c) => (
                     <FormControlLabel

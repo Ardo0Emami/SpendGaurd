@@ -19,6 +19,7 @@ export async function decide(page: Page, decision: 'Approve' | 'Reject' | 'Reque
   const dlg = await openDecision(page);
   await dlg.getByRole('radio', { name: decision }).check();
   for (const a of acks) await dlg.getByRole('checkbox', { name: a }).check();
+  if (decision === 'Approve') await acknowledgeAll(dlg); // approval needs every applicable acknowledgement (e.g. an ELEVATED or unavailable ML signal)
   await dlg.getByLabel('Reason / rationale').fill(reason);
   return dlg;
 }

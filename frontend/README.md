@@ -20,7 +20,7 @@ On networks that need it: `npm ci --registry=https://registry.npmjs.org/ --proxy
 ## Delivery
 
 - Output is static: `frontend/dist/`. Same origin as the API (`/api/v1`); no secrets and no env vars in the bundle.
-- `frontend/Dockerfile` builds `dist/` (multi-stage, `npm ci` + `npm run build`). The target `frontend` is an asset-only stage
+- `deploy/gateway/Dockerfile` (build context: repo root) builds `dist/` with `npm ci` + `npm run build` and copies it into the nginx gateway image. `frontend/Dockerfile` (target `frontend`) is an equivalent asset-only stage
   that the nginx gateway image in `deploy/` copies:
   `COPY --from=frontend /dist /usr/share/nginx/html` (build context `./frontend`, e.g. compose `additional_contexts`, or `docker build --target frontend`).
 - nginx must serve `index.html` for unknown non-`/api` paths (client-side routes such as `/t/:id/review`, `/invitations/accept`).
