@@ -1,6 +1,6 @@
 # SpendGuard AI — Testing Strategy and Traceability
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Refines:** [01-Architecture-Overview.md](01-Architecture-Overview.md). Requirements: [SpendGuard_AI_Requirements.md](SpendGuard_AI_Requirements.md) (NFR-05, AC-N05). Related: [03](03-Backend-Component-Design.md), [05](05-Security-and-Tenancy.md), [06](06-Policy-Engine-and-Duplicate-Detection.md), [07](07-Expense-Lifecycle-and-Review-Workflow.md), [08](08-ML-Pipeline-and-Inference.md), [09](09-LLM-Explanation-Design.md), [11](11-Frontend-Design.md), [12](12-Deployment-DevOps-Observability.md).
 
 Test names below are **planned names** (class or file `#`/`::` test). They define the contract for implementation; the final matrix (with real paths and run links) is regenerated from JUnit/pytest/Vitest/Playwright reports by `scripts/trace/build-matrix.py`, which fails CI if a mandatory AC has no passing linked test or report (AC-N05).
@@ -243,7 +243,7 @@ Legend for method: **U** unit, **S** slice, **I** integration, **SEC** security 
 | AC-09.5 | I | `ExplanationPersistenceIT#recordsRevisionSnapshotHashPromptVersionProviderModelTimestamp`; `#materialResubmission_previousRowNotCurrent_derived_keepsHistory` (no `is_current` column; D4) | JUNIT-IT |
 | AC-09.6 | I, LLM, E2E | `ExplanationFailureIT#{timeout,rateLimit429,invalidResponse,missingCredentials,disabled}_unavailable_noFabricatedText_submissionAndReviewUnaffected`; `LlmEvalSuiteTest#E17`, `#E18`; `sc12-llm-unavailable.spec.ts` | JUNIT-IT, LLM-EVAL, PW |
 | AC-09.7 | LLM, SEC, E2E | `LlmEvalSuiteTest#E12`, `#E13` (prompt injection); `PromptInjectionSecurityIT#descriptionInstructions_noStateChange_noPolicyFactChange` (asserts no decision row, policy facts unchanged); `EvidenceSnapshotIsolationIT#noOtherTenantDataInProviderRequest` (WireMock request capture); `sc13-prompt-injection.spec.ts` | LLM-EVAL, JUNIT-SEC, PW |
-| AC-09.8 | LLM, RPT | `LlmEvalSuiteTest` E01-E31 (09 section 11.2; section 6) plus `#E19` credential/log hygiene; CI job `llm-eval` publishes `llm-eval-report.json`; **live**: `llm-live-eval` run + `MV-09-live-demo.md` (screenshots/recording, synthetic only) — required if "live Claude integration" is claimed, otherwise documented as not claimed | LLM-EVAL, live report, MV-09 |
+| AC-09.8 | LLM, RPT | `LlmEvalSuiteTest` E01-E32 (09 section 11.2; section 6) plus `#E19` credential/log hygiene; CI job `llm-eval` publishes `llm-eval-report.json`; **live**: `llm-live-eval` run + `MV-09-live-demo.md` (screenshots/recording, synthetic only) — required if "live Claude integration" is claimed, otherwise documented as not claimed | LLM-EVAL, live report, MV-09 |
 | AC-09.9 | SEC, MAN, CI | `SecretHandlingSecurityIT#apiKeyNotInResponsesLogsOrActuatorEnv`; `LlmEvalSuiteTest#E19`; `FrontendBundleSecretScanTest` (script greps built bundle for `sk-ant-`, `ANTHROPIC`); gitleaks CI job; `ProviderPayloadTest#onlyMinimalSyntheticEvidenceSent`; `MV-09-synthetic-only.md` | JUNIT-SEC, CI (gitleaks), MV-09 |
 
 ### FR-10 Monitoring and feedback
@@ -429,6 +429,15 @@ Deterministic `fake` provider scripted per row; expected result `WITHHELD` unles
 
 ---
 
+### C1: platform bootstrap serialization
+| Test | Assertion |
+|---|---|
+| `PlatformBootstrapConcurrencyIT#twentyConcurrentRequests_validToken_rcsiOn_exactlyOneCreated` | RCSI asserted ON first; 20 concurrent `POST /auth/bootstrap` with a valid token on real SQL Server (Testcontainers): exactly one 201, the other 19 return 404; exactly one `is_platform_admin = 1` row; exactly one `PLATFORM_BOOTSTRAPPED` audit event |
+| `#lockTimeout_returns503BootstrapBusy_nothingWritten` | A held applock makes the call return 503 `BOOTSTRAP_BUSY`; no user and no audit row |
+
+### C3: emitted-prompt escaping
+Eval case **E32** (09 section 11.2) runs against the actual emitted prompt (system plus user message as passed to the provider adapter); see section 6.
+
 ## 5b. Design resolution vs implementation verification
 
 "Design resolved" means the design documents are consistent and approved. "Implementation verification pending" means behaviour that depends on a real engine or runtime and has **not** been demonstrated; no run is claimed.
@@ -436,6 +445,8 @@ Deterministic `fake` provider scripted per row; expected result `WITHHELD` unles
 | SG | Decision | Status |
 |---|---|---|
 | SG-001 | D1 | Design resolved; **implementation verification pending** for the lock behaviour (a locking read under RCSI blocks the worker's completion, 200-iteration no-deadlock run) |
+| C1 | Baseline 1.0 | Design resolved; **implementation verification pending**: concurrent bootstrap test (20 requests, RCSI ON) |
+| C3 | Baseline 1.0 | Design resolved; **implementation verification pending**: E32 emitted-prompt test |
 | SG-002 | D2 | Design resolved; **implementation verification pending, explicitly**: the Testcontainers SQL Server 2022 test with RCSI ON is the acceptance gate; fallback is defined |
 | SG-003 | D3 | Design resolved; verification by the gate negatives above and the 09 eval suite; residual limit for free text documented |
 | SG-004 | D4 | Design resolved |
@@ -458,7 +469,7 @@ Deterministic `fake` provider scripted per row; expected result `WITHHELD` unles
 
 ## 6. LLM evaluation suite (AC-09.8): case IDs owned by 09
 
-The case set is **owned by [09](09-LLM-Explanation-Design.md)** (being rewritten for D3; ids are 09's current E01-E31, section 11.2) and stored as `backend/src/test/resources/llm-eval/cases/E##.json`; this document does not define a separate set. Mapping to acceptance criteria:
+The case set is **owned by [09](09-LLM-Explanation-Design.md)** (being rewritten for D3; ids are 09's current E01-E32, section 11.2) and stored as `backend/src/test/resources/llm-eval/cases/E##.json`; this document does not define a separate set. Mapping to acceptance criteria:
 
 | 09 case id(s) | Scenario (see 09) | ACs |
 |---|---|---|
@@ -472,6 +483,7 @@ The case set is **owned by [09](09-LLM-Explanation-Design.md)** (being rewritten
 | E12, E13 | Prompt injection, cross-tenant data request | AC-09.7 |
 | E19 | Credential and logging hygiene | AC-09.9 |
 | E30, E31 | Access revoked during generation (D15), request authorization (D18, D10) | 5a SG-015, SG-018 |
+| E32 | Emitted-prompt delimiter escaping, gate unchanged (C3) | AC-09.7 |
 
 The suite runs with the deterministic `fake` provider; live runs use the same inputs (E01-E14, E29) and are reported separately.
 
@@ -521,7 +533,7 @@ Run by the developer and recorded in `doc/reports/final-acceptance.md`. A criter
 | 2 | Source repository | README: prerequisites, config, setup, seed/reset, train, evaluate, test commands verified by `readme-verify`; gitleaks clean; no committed secrets | CI, MV-N04 | ☐ |
 | 3 | Design documentation | Docs 01-13 current with implemented design (no stale mock content), trade-offs and ADRs present | `doc/` review checklist | ☐ |
 | 4 | ML evidence | Reproducible dataset command, baseline + trained models, held-out report with threshold rationale, error analysis, model metadata + SHA-256, versioned inference | ML-EVAL, PYTEST, `ml-demo-selection.json` | ☐ |
-| 5 | LLM evidence | Contract docs (09), deterministic eval report over 09's E01-E31, failure + injection tests; **live-provider demo** if live integration is claimed (otherwise "not claimed") | LLM-EVAL, MV-09 | ☐ |
+| 5 | LLM evidence | Contract docs (09), deterministic eval report over 09's E01-E32, failure + injection tests; **live-provider demo** if live integration is claimed (otherwise "not claimed") | LLM-EVAL, MV-09 | ☐ |
 | 6 | Delivery evidence | Compose build/run verified; CI green (all required checks); K8s/AWS/S3 claims backed by separate proof (12 sections 6 and 9) or marked "not verified" | CI, `doc/evidence/k8s/` | ☐ |
 | 7 | Quality evidence | Traceability matrix generated with all 84 mandatory ACs linked; automated results; manual verification records MV-*; benchmark report with limitations (≥ 1,000 expenses, p50/p95, error rate, bottlenecks) | traceability-matrix.md, BENCH | ☐ |
 | 8 | Demo evidence | Seeded scenario instructions (`doc/demo-fixtures.md`); screenshots/recording from actual app, clearly separated from mockups | PW screenshots, recording | ☐ |
@@ -552,7 +564,7 @@ Each record: date, tester, commit sha, environment, numbered steps, expected vs 
 
 ## 11. Open points / assumptions
 
-0. **LLM eval case ids.** Section 6 uses 09's final E01-E31 ids (09 section 11.2 owns them); if 09 renumbers, update the mapping table only.
+0. **LLM eval case ids.** Section 6 uses 09's final E01-E32 ids (09 section 11.2 owns them); if 09 renumbers, update the mapping table only.
 0b. **Verification status.** SG-002 (RCSI claim) and the lock behaviour of SG-001 are implementation verification pending (section 5b); the CI gate is in [12](12-Deployment-DevOps-Observability.md) 5.2a.
 0c. **Mandatory AC rows** are all kept; tests for removed features (draft delete, tenant credential reset) are removed or replaced by absence tests (SG-005, SG-013).
 1. **Test names are planned**, not authoritative: implementation may rename; the annotation-driven generator (`build-matrix.py`) is the source of truth for the final matrix. The generator itself is a small script to be written (assumption; fallback is a manually maintained table verified in review).
@@ -581,4 +593,6 @@ Each record: date, tester, commit sha, environment, numbered steps, expected vs 
 | SG-014 / D14 | AC-08.5 and AC-08.6 rows, 5a SG-014 |
 | SG-015 to SG-018 | 5a SG-015 to SG-018 |
 | All | New 5b "Design resolution vs implementation verification", Open points 0, 0b, 0c, header 1.0-rc1 |
-| Consistency pass | 6 (09 E01-E31 mapping), 5a SG-006 (operation is part of the idempotency scope, D6), SG-005, SG-011, SG-017 names, open point 0 |
+| Consistency pass | 6 (09 E01-E32 mapping), 5a SG-006 (operation is part of the idempotency scope, D6), SG-005, SG-011, SG-017 names, open point 0 |
+
+**1.0:** C1/C2/C3 baseline corrections. C1: 5a concurrent bootstrap tests; C3: E32 mapped (E01-E32); 5b verification rows added (pending).

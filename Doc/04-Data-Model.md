@@ -1,6 +1,6 @@
 # SpendGuard AI — Data Model (SQL Server 2022)
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Parent:** [01-Architecture-Overview.md](01-Architecture-Overview.md) (canonical; §6 vocabulary is binding) · **Related:** [03 Backend](03-Backend-Component-Design.md), [05 Security](05-Security-and-Tenancy.md), [06 Policy & Duplicates](06-Policy-Engine-and-Duplicate-Detection.md), [07 Workflow](07-Expense-Lifecycle-and-Review-Workflow.md), [08 ML](08-ML-Pipeline-and-Inference.md), [09 LLM](09-LLM-Explanation-Design.md), [10 API](10-API-Specification.md), [12 Deployment](12-Deployment-DevOps-Observability.md)
 
 This document is the physical model. Rule *semantics* live in 06, state-machine semantics in 07; here we fix tables, types, keys, constraints, indexes, immutability and operations.
@@ -17,7 +17,7 @@ This document is the physical model. Rule *semantics* live in 06, state-machine 
 | Time | `DATETIME2(3)`, always UTC, written by the application's injectable `Clock` (defaults `SYSUTCDATETIME()` are a safety net). Calendar business dates (`transaction_date`, `effective_from`) are `DATE` in the **tenant's local calendar**; they are compared date-to-date with no time-zone conversion (see 06 §3). |
 | Text | `NVARCHAR(n)` with explicit lengths. Database collation `Latin1_General_100_CI_AS_SC`. Codes (`category_code`, `country_code`, ...) are stored upper-case and protected by `CK_*_code` checks. `merchant_normalized` uses `COLLATE Latin1_General_100_BIN2` so equality is exact code-point equality of the already-normalized string, independent of DB collation. |
 | Optimistic concurrency | `expense.row_version ROWVERSION` (ADR-010). Other mutable aggregates use `row_version ROWVERSION` internally only where noted; `membership.version BIGINT` is application-incremented. Writers use `UPDATE ... WHERE id=@id AND tenant_id=@t AND row_version=@rv` and treat 0 rows as 409. The expense `rowversion` is exposed to clients as an opaque string (base64 of the 8 bytes), returned as `version` and sent back as `expectedVersion`; no ETag/If-Match (01 §11 R1). |
-| Isolation | Database option `READ_COMMITTED_SNAPSHOT ON` (readers do not block writers). Cross-transaction mutual exclusion that must not depend on row visibility uses `sp_getapplock` (duplicate check, policy publish; 06). |
+| Isolation | Database option `READ_COMMITTED_SNAPSHOT ON` (readers do not block writers). Cross-transaction mutual exclusion that must not depend on row visibility uses `sp_getapplock` (duplicate check, policy publish; 06; platform bootstrap `spendguard:platform-bootstrap` with a `READCOMMITTEDLOCK` admin-exists check, 05 section 3.8). |
 | Locking hints (D1, D2) | **Revision lock:** every transaction that records a decision, completes an ML attempt, retries or reassesses reads the frozen revision first with `SELECT 1 FROM expense_revision WITH (UPDLOCK, READCOMMITTEDLOCK) WHERE tenant_id=@t AND id=@id` (a lock only: the immutable row is never updated; `READCOMMITTEDLOCK` forces a real lock despite RCSI). Lock order: revision, then `ml_assessment`, then `expense`, then inserts. **Queue claim:** `WITH (UPDLOCK, READPAST, READCOMMITTEDLOCK)`, never `ROWLOCK`. Protocol and sequences: [03 §7.1](03-Backend-Component-Design.md); `EVIDENCE_CHANGED` semantics: [07](07-Expense-Lifecycle-and-Review-Workflow.md) and [10](10-API-Specification.md). No aggregate version counter exists. |
 | Tenant scoping | Every tenant-owned table has `tenant_id UNIQUEIDENTIFIER NOT NULL` with FK to `tenant`. Every parent that can be referenced exposes `UNIQUE (tenant_id, id)` and every child FK is **composite** `(tenant_id, parent_id)`, so a row can never reference another tenant's row (AC-01.2). Only `user_account`, `model_version`, `currency`, `country`, `audit_event` (nullable), session and idempotency-free infrastructure tables are not tenant-owned. |
 | JSON | `NVARCHAR(MAX)` with `CHECK (ISJSON(col, OBJECT) = 1)` (or `ARRAY`). See §9. |
@@ -1088,3 +1088,5 @@ JSON is used **only** for immutable snapshots and evidence that are read as a wh
 | D17 (SG-017) | §3.4 `review_feedback` filtered unique indexes, immutability; §4 matrix |
 | D18 (SG-018) | no schema change (tenant time zone immutability is application-enforced, see 03 §15) |
 | Consistency pass (stage 2A) | Names aligned to 10/05 registry; single-owner links checked |
+
+**1.0:** C1/C2/C3 baseline corrections. C1: 1 isolation row names the `spendguard:platform-bootstrap` applock.

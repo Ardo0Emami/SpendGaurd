@@ -1,6 +1,6 @@
 # SpendGuard AI — Expense Lifecycle and Review Workflow
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Binding decisions:** [01 §12](01-Architecture-Overview.md) (D1-D18). This document owns workflow semantics (state machine, acknowledgement rules, decision protocol, workflow history, audit catalogue). Wire names/codes: [10](10-API-Specification.md). Tables and locking hints: [04](04-Data-Model.md). Worker mechanics and timings: [03](03-Backend-Component-Design.md). Permissions: [05](05-Security-and-Tenancy.md).
 **Parent:** [01-Architecture-Overview.md](01-Architecture-Overview.md) (canonical) · ADR-007, ADR-010, ADR-011 in [02](02-Architecture-Decision-Records.md)
 **Related:** [03 Backend](03-Backend-Component-Design.md) · [04 Data Model](04-Data-Model.md) · [05 Security](05-Security-and-Tenancy.md) · [06 Policy/Duplicate](06-Policy-Engine-and-Duplicate-Detection.md) · [08 ML](08-ML-Pipeline-and-Inference.md) · [09 LLM](09-LLM-Explanation-Design.md) · [10 API](10-API-Specification.md) · [13 Testing](13-Testing-Strategy-and-Traceability.md)

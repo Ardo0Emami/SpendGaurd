@@ -1,6 +1,6 @@
 # SpendGuard AI — ML Pipeline, Inference and Monitoring Design
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Binding decisions:** [01 §12](01-Architecture-Overview.md) (D1-D18). This document owns ML semantics: features, ML-service codes, the status mapping and monitoring metric definitions. Claim/reaper/timings: [03](03-Backend-Component-Design.md). Tables and locking hints: [04](04-Data-Model.md). Wire codes: [10](10-API-Specification.md). Workflow semantics: [07](07-Expense-Lifecycle-and-Review-Workflow.md).
 **Parent:** [01-Architecture-Overview.md](01-Architecture-Overview.md) (canonical; ADR-007, ADR-012, ADR-013, ADR-014, ADR-020 apply)
 **Related:** [03 Backend](03-Backend-Component-Design.md) · [04 Data Model](04-Data-Model.md) · [05 Security](05-Security-and-Tenancy.md) · [06 Policy](06-Policy-Engine-and-Duplicate-Detection.md) · [07 Workflow](07-Expense-Lifecycle-and-Review-Workflow.md) · [10 API](10-API-Specification.md) · [12 Deployment](12-Deployment-DevOps-Observability.md) · [13 Testing](13-Testing-Strategy-and-Traceability.md)

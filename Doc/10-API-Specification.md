@@ -1,6 +1,6 @@
 # SpendGuard AI — API Specification
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Refines:** [01-Architecture-Overview.md](01-Architecture-Overview.md) (canonical; section 12 decisions D1-D18 are binding). **This document owns the wire contract** (paths, DTO fields, HTTP statuses, error codes, ack codes, headers); semantic owners are linked per code in section 2.1.
 **Related:** [03 Backend](03-Backend-Component-Design.md) · [04 Data Model](04-Data-Model.md) · [05 Security](05-Security-and-Tenancy.md) (permission codes, 404/403 policy) · [06 Policy](06-Policy-Engine-and-Duplicate-Detection.md) · [07 Workflow](07-Expense-Lifecycle-and-Review-Workflow.md) · [08 ML](08-ML-Pipeline-and-Inference.md) · [09 LLM](09-LLM-Explanation-Design.md)
 
@@ -54,7 +54,7 @@ Contents: 1 conventions · 2 errors · 3 endpoints · 4 key payloads · 5 ML ser
 - Total counts are exact for business lists; the audit cursor endpoints omit totals.
 
 ### 1.5 Status codes
-`200` read/command result · `201` created (+ `Location`) · `202` accepted for asynchronous work (none in MVP; ML scoring is reported inside the submit result) · `204` no body · `400` malformed request · `401` unauthenticated · `403` forbidden · `404` not found/not visible · `409` state/version/uniqueness conflict · `413` body too large · `415` media type · `422` semantic validation · `429` throttled · `500` unexpected · `503` dependency/saturation.
+`200` read/command result · `201` created (+ `Location`) · `202` accepted for asynchronous work (none in MVP; ML scoring is reported inside the submit result) · `204` no body · `400` malformed request · `401` unauthenticated · `403` forbidden · `404` not found/not visible · `409` state/version/uniqueness conflict · `413` body too large · `415` media type · `422` semantic validation · `429` throttled · `500` unexpected · `503` dependency/saturation. Server deadlines and client timeouts are owned by [03 section 16.1](03-Backend-Component-Design.md): the explanation endpoint (35 s application deadline, gateway 75 s, SPA 90 s) is the only endpoint with a deadline above 10 s; a gateway `504` is possible there.
 
 ---
 
@@ -148,6 +148,7 @@ Contents: 1 conventions · 2 errors · 3 endpoints · 4 key payloads · 5 ML ser
 | 429 | `EXPLANATION_BUDGET_EXCEEDED` | Per-tenant daily token budget exhausted | 09 section 9 |
 | 429 | `RATE_LIMITED` | General gateway/per-user limits on all other endpoints | 03 |
 | 500 | `INTERNAL_ERROR` | Unexpected | 10 |
+| 503 | `BOOTSTRAP_BUSY` | Bootstrap applock not acquired within 10 s (nothing written; retry) | 05 section 3.8 |
 | 503 | `SERVICE_UNAVAILABLE` | Saturation (e.g. password hashing semaphore), DB unavailable | 03 |
 
 Removed by decisions: `DELETE` expense and the tenant credential-reset endpoint (D13, D5), hence no related codes. AI dependency failures are **not** API errors: ML and LLM outcomes appear inside resource bodies as statuses (`FAILED`, `UNAVAILABLE`, `WITHHELD`), keeping submission and review functional (AC-06.6).
@@ -162,7 +163,7 @@ Legend: **Perm** = permission code from [05 section 6.3](05-Security-and-Tenancy
 | Method | Path | Perm | Request | Success | Errors |
 |---|---|---|---|---|---|
 | GET | `/auth/csrf` | none (public) | - | 204 + `XSRF-TOKEN` cookie | - |
-| POST | `/auth/bootstrap` | none (public, while no platform admin exists) | `{token, displayName, password}` | 201 `UserSummary` | 401 `INVALID_TOKEN`, 404 (closed), 422 |
+| POST | `/auth/bootstrap` | none (public, while no platform admin exists) | `{token, displayName, password}` | 201 `UserSummary` | 401 `INVALID_TOKEN`, 404 (closed), 422, 503 `BOOTSTRAP_BUSY` |
 | POST | `/auth/login` | none (public) | `{email, password}` | 200 `MeResponse` + `Set-Cookie` | 401 `INVALID_CREDENTIALS`, 429 `LOGIN_RATE_LIMITED`, 503 |
 | POST | `/auth/logout` | - | - | 204 | - |
 | POST | `/auth/invitations/redeem` | none (public; `EXISTING_ACCOUNT` additionally requires a session) | `NEW_ACCOUNT`: `{mode:"NEW_ACCOUNT", token, password, displayName}`; `EXISTING_ACCOUNT`: `{mode:"EXISTING_ACCOUNT", token, consent:true}` | 200 `MeResponse` (`NEW_ACCOUNT`: new session; `EXISTING_ACCOUNT`: session id rotated; membership becomes `ACTIVE`) | 422 `INVITATION_INVALID` (the only failure code for any token/mode/email/account problem), 401 `AUTHENTICATION_REQUIRED` (`EXISTING_ACCOUNT` without session, evaluated before the token), 429 `LOGIN_RATE_LIMITED` |
@@ -711,3 +712,5 @@ Body `{"expectedSha256": "9b74c9897b..."}`. Loads the artifact, verifies hash an
 | D18 | 1.3, 2.1 (policy publish codes, blank reason), 3.2 (`timeZone` immutable), 3.4, B12 |
 | Consistency pass | 1.2 (scope clarification), 2 (`missingAcknowledgements`), 2.1 (`EXPLANATION_RATE_LIMITED`, `EXPLANATION_BUDGET_EXCEEDED`, `POLICY_VERSION_OVERLAP` meaning, `REVISION_NOT_CURRENT`), 3.2 (platform-admin DTO), 3.3 and 3.6 and 3.7 (audit action names from 07), 3.5/4.6 (history content per role), 3.6 (`retryable`, `generation`), 3.8 and 4.4 (explanation DTO rewritten to 09: `fact`, HIGH/MEDIUM/LOW, checks, limitations, 09 reason codes, `staleReason`, `rawOutput`, no `regenerate`, no `includeSuperseded`), 3.10 and 4.5 (08 section 7 names, drift vs stored reference), B11, B12, B15, B16 |
 | All | Status/version bumped to 1.0-rc1; error catalogue gained a semantic-owner column |
+
+**1.0:** C1/C2/C3 baseline corrections. C1: `BOOTSTRAP_BUSY` (503) added to the error catalogue and the bootstrap endpoint; C2: timings owned by 03 16.1.

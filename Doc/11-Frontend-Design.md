@@ -1,6 +1,6 @@
 # SpendGuard AI — Frontend Design
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Refines:** [01-Architecture-Overview.md](01-Architecture-Overview.md) (ADR-017). API contracts: [10-API-Specification.md](10-API-Specification.md). Security model: [05-Security-and-Tenancy.md](05-Security-and-Tenancy.md). Tests: [13-Testing-Strategy-and-Traceability.md](13-Testing-Strategy-and-Traceability.md). Binding decisions: [01 section 12](01-Architecture-Overview.md) (D1-D18). Ownership: wire names are [10](10-API-Specification.md), workflow semantics (acknowledgements, decision protocol, history, audit) are [07](07-Expense-Lifecycle-and-Review-Workflow.md), permissions are [05](05-Security-and-Tenancy.md), the LLM output contract and fact templates are [09](09-LLM-Explanation-Design.md); this document only presents them.
 
 The SPA is a **presentation and workflow client**. It contains no business rules beyond UX validation; the server is the only authority for authorization, state transitions, money arithmetic, policy evaluation and AI validation. Every guard in this document is a usability aid (AC-12.4: unauthorized actions must be prevented by the application even if the UI is bypassed).
@@ -178,6 +178,10 @@ Per ADR-004 (server-side session, HttpOnly + Secure + SameSite=Strict cookie, CS
 ### 6.1 One base API, injected endpoints per feature
 
 `shared/api/baseApi.ts` defines `createApi({ baseQuery: tenantBaseQuery, tagTypes: [...], endpoints: () => ({}) })`; each feature calls `baseApi.injectEndpoints`. All responses are normalised to DTO types matching [10](10-API-Specification.md); no client-side transformation of monetary strings.
+
+### 6.1a Request timeouts (C2)
+
+`tenantBaseQuery` applies a default request timeout of **30 s** (`AbortController`) to every endpoint; the explanation request alone uses **90 s**, longer than the gateway's 75 s, so the client receives the gateway's `504` (shown as the generic unavailable message with Retry) instead of aborting first. Values are owned by [03 section 16.1](03-Backend-Component-Design.md); no other endpoint has a server deadline above 10 s.
 
 ### 6.2 Tags
 
@@ -579,3 +583,5 @@ MSW handlers live in `src/test/handlers/` and are the only HTTP double in the SP
 | SG-018 / D18 | Explanation request REVIEWER only; blank reason `VALIDATION_FAILED`; `REVISION_NOT_CURRENT` | 7.4.1, 7.4.2, 11 |
 | Version | Status and version set to 1.0-rc1 (candidate baseline) | header |
 | Consistency pass | 7.4.1, 9, 11 (open point 2): explanation DTO names taken from 10 section 4.4, 429 explanation codes added |
+
+**1.0:** C1/C2/C3 baseline corrections. C2: 6.1a request timeouts (default 30 s, explanation 90 s).

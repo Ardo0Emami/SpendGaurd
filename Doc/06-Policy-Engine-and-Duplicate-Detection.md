@@ -1,6 +1,6 @@
 # SpendGuard AI — Policy Engine and Duplicate Detection
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Binding decisions:** [01 §12](01-Architecture-Overview.md) (D1-D18). This document owns policy and duplicate semantics and the **publish validation rules** (section 8); wire codes and HTTP statuses are owned by [10](10-API-Specification.md).
 **Parent:** [01-Architecture-Overview.md](01-Architecture-Overview.md) (canonical) · **Requirements:** FR-03, FR-05, AC-03.x, AC-05.x ([SpendGuard_AI_Requirements.md](SpendGuard_AI_Requirements.md))
 **Related:** [04 Data Model](04-Data-Model.md) (tables/indexes), [03 Backend](03-Backend-Component-Design.md) (modules/transactions), [07 Workflow](07-Expense-Lifecycle-and-Review-Workflow.md), [10 API](10-API-Specification.md) (error codes), [13 Testing](13-Testing-Strategy-and-Traceability.md)

@@ -1,6 +1,6 @@
 # SpendGuard AI — Security & Tenancy Design
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Refines:** [01-Architecture-Overview.md](01-Architecture-Overview.md) (canonical; ADR-004, ADR-005, ADR-006, ADR-011, ADR-012, ADR-015; section 12 decisions D1-D18 binding). **This document owns permissions (role x action) and the threat analysis**; wire names (paths, codes) are owned by [10](10-API-Specification.md).
 **Related:** [03 Backend](03-Backend-Component-Design.md) · [04 Data Model](04-Data-Model.md) · [07 Workflow](07-Expense-Lifecycle-and-Review-Workflow.md) · [09 LLM](09-LLM-Explanation-Design.md) · [10 API](10-API-Specification.md) · [12 Deployment](12-Deployment-DevOps-Observability.md) · [13 Testing](13-Testing-Strategy-and-Traceability.md)
 
@@ -228,7 +228,12 @@ sequenceDiagram
 Goal: no default credentials, no repeatable open endpoint.
 1. Operator supplies environment variables at first start: `SPENDGUARD_BOOTSTRAP_EMAIL` and `SPENDGUARD_BOOTSTRAP_TOKEN_SHA256` (hash of a random setup token generated with `scripts/gen-bootstrap-token`; plain token known only to the operator).
 2. While **no platform admin exists**, `POST /api/v1/auth/bootstrap {token, password, displayName}` is enabled. It compares SHA-256 of the token in constant time with the env value and the created account's email is fixed to `SPENDGUARD_BOOTSTRAP_EMAIL` (the request carries no email); the password must satisfy the policy.
-3. On success, the user is created with `is_platform_admin = true`, an audit event `PLATFORM_BOOTSTRAPPED` is written, and the endpoint **permanently returns 404** (checked by "exists any platform admin?" in the same transaction, so two concurrent calls cannot both succeed).
+3. Serialization (C1). Under `READ_COMMITTED_SNAPSHOT` a transaction alone is **not** sufficient: two concurrent transactions would both read a snapshot with no platform admin and both insert. Inside the bootstrap transaction, in this order:
+   1. `EXEC sp_getapplock @Resource = N'spendguard:platform-bootstrap', @LockMode = N'Exclusive', @LockOwner = N'Transaction', @LockTimeout = 10000;` A return value `< 0` (timeout, deadlock or error) gives `503 BOOTSTRAP_BUSY` and **nothing is written**.
+   2. `SELECT COUNT(*) FROM user_account WITH (READCOMMITTEDLOCK) WHERE is_platform_admin = 1` (a locking read, so a just-committed admin is seen). If `> 0` the endpoint returns **404** permanently (closed).
+   3. Otherwise the user is created with `is_platform_admin = true` and the audit event `PLATFORM_BOOTSTRAPPED` is written in the same transaction.
+
+   The applock is transaction-owned and released at commit or rollback. Token verification happens before the transaction (a wrong token never takes the lock). Tests: SEC-AUTH-12 below and [13](13-Testing-Strategy-and-Traceability.md) section 5a C1.
 4. The env values should be removed after setup; leaving them is harmless because the endpoint is closed. The demo seed script (`scripts/seed`) uses the same mechanism with demo-only values flagged `synthetic`. `reset-demo` (R13) drops and recreates the database (audit is append-only and never mutated in place) and is available only in the `local`/`demo` profiles; it refuses to run under any other profile.
 5. Further platform admins are created only by an existing platform admin (`POST /platform/admins`: decided, one-time credential-setup token redeemed at `/auth/credential-reset/redeem`, no tenant membership, acceptable because platform admins are globally trusted; see 3.7.6); the last platform admin cannot be removed (`LAST_PLATFORM_ADMIN`). The **initial admin of each tenant** is created by the platform admin through the invitation mechanism of 3.7 (`POST /platform/tenants` returns an `INVITED` TENANT_ADMIN membership and a one-time token).
 
@@ -535,7 +540,7 @@ Implementation: DTO `toString()` overridden or `@Sensitive` fields excluded via 
 | T16 | Availability | D | Hash/ML/LLM flooding, large bodies, deep pagination | Rate limits, semaphore, timeouts, size & page caps (3.2, 11) | SEC-DOS-01..03 |
 | T17 | Enumeration | I | Account/tenant/resource existence leakage, **incl. via invitation acceptance behaviour** | Generic login errors, 404 policy, identical invite response, single `INVITATION_INVALID`, audit + lockout (3.6, 3.7.2, 9); residual admin self-redemption inference accepted | SEC-ENUM-01..04, SEC-INV-01..04 |
 | T18 | Admin takeover | E | Tenant admin takes over an existing user via credential reset or invitation; removes last admin | No tenant credential reset, `NEW_ACCOUNT` only if no account, `EXISTING_ACCOUNT` needs the victim's session + consent, last-admin guard (3.7.3, 7) | SEC-AUTHZ-10..11, SEC-INV-05..08 |
-| T19 | Bootstrap | E | Takeover of first admin setup | One-time hashed token, closed after use, atomic (3.8) | SEC-AUTH-11..12 |
+| T19 | Bootstrap | E | Takeover of first admin setup | One-time hashed token, closed after use, serialized by applock plus locking read (3.8) | SEC-AUTH-11..12 |
 | T20 | Idempotency keys | S/I | Replay of another user's response via guessed key | Key scoped to (tenant, user) + request hash; same key with a different body gives 422 `IDEMPOTENCY_KEY_REUSED` (R9; see 10) | SEC-IDEM-01 |
 | T21 | Duplicate detection | I | Employee learns about colleagues' expenses via duplicate flag | HC7 hides matches from employees; cross-tenant never matches | SEC-TEN-14, SEC-AUTHZ-13 |
 | T22 | Monitoring | I | Cross-tenant operational view exposing financial details | Platform view aggregates only; tenant views scoped | SEC-TEN-15 |
@@ -565,7 +570,7 @@ All run in CI (integration tests against real SQL Server container via Testconta
 | SEC-AUTH-09 | Password change invalidates other sessions | 401 on other session | AC-N01 |
 | SEC-AUTH-10 | Argon2id hash format/parameters, rehash on upgrade | `{argon2id}` params | AC-N01 |
 | SEC-AUTH-11 | Bootstrap with wrong token / after first admin | 401 / 404 | AC-N01 |
-| SEC-AUTH-12 | Concurrent bootstrap calls | exactly one succeeds | AC-N01 |
+| SEC-AUTH-12 | 20 concurrent bootstrap calls with a valid token, real SQL Server with RCSI ON (C1) | exactly one 201, the rest 404; one platform admin row; one `PLATFORM_BOOTSTRAPPED` audit event | AC-N01 |
 | SEC-AUTH-13 | Platform credential-reset and bootstrap tokens: single use and expiry | second use 401 `INVALID_TOKEN` | AC-N01 |
 | SEC-CSRF-01 | POST/PUT/PATCH/DELETE without token | 403 `CSRF_TOKEN_INVALID` | AC-N01 |
 | SEC-CSRF-02 | Token from another session | 403 | AC-N01 |
@@ -698,3 +703,5 @@ Release gate: all SEC tests pass; no open critical authorization or tenant-isola
 | Consistency pass | 3.7/3.8 (07 audit name `INVITATION_REDEMPTION_FAILED`; bootstrap email; platform-admin decision), 6.3 rows 30, 30a and notes (`EXPLANATION_RAW_READ`, AUDITOR/TENANT_ADMIN requesting explanations denied), 11 (validator text, rate-limit codes, raw-output threat), 16 (SEC-LLM-11, 12), 17 (A13, A16) |
 | D15 | 11 (in-flight disclosure rule), 15 (T27), 16 (SEC-LLM-10), 17 (A14) |
 | All | Status/version lines bumped to 1.0-rc1; header states ownership of permissions and threats; 13 never-log list extended; Open points updated |
+
+**1.0:** C1/C2/C3 baseline corrections. C1: 3.8 bootstrap serialized by `sp_getapplock` plus `READCOMMITTEDLOCK` admin-exists check (503 `BOOTSTRAP_BUSY`); T19, SEC-AUTH-12 (20 concurrent requests, RCSI ON).

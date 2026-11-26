@@ -1,6 +1,6 @@
 # SpendGuard AI — Backend Component Design
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Parent:** [01-Architecture-Overview.md](01-Architecture-Overview.md) (canonical) · ADRs: [02](02-Architecture-Decision-Records.md)
 **Related:** [04 Data Model](04-Data-Model.md) · [05 Security](05-Security-and-Tenancy.md) · [06 Policy/Duplicate](06-Policy-Engine-and-Duplicate-Detection.md) · [07 Lifecycle](07-Expense-Lifecycle-and-Review-Workflow.md) · [08 ML](08-ML-Pipeline-and-Inference.md) · [09 LLM](09-LLM-Explanation-Design.md) · [10 API](10-API-Specification.md) · [12 Deployment](12-Deployment-DevOps-Observability.md) · [13 Testing](13-Testing-Strategy-and-Traceability.md)
 
@@ -646,7 +646,7 @@ No `ROWLOCK` hint. Only due `PENDING` rows are claimed. `READPAST` lets concurre
 | Worker threads | 4 | bounded executor, backpressure by skipping poll if saturated |
 | Max attempts | 5 | `ML_SCORE` |
 | Backoff | `min(cap, base * 3^(attempt-1))`, base 5 s, cap 5 min, plus jitter of ±20% | 5 s, 15 s, 45 s, 135 s |
-| Lease | 60 s (greater than ML read timeout times 2) | renewed not needed because processing is short |
+| Lease | 60 s (16.1; greater than 2 x ML read timeout plus processing) | renewed not needed because processing is short |
 | Reaper | every 30 s | **Sole lease recovery.** `UPDATE outbox_task SET status='PENDING', next_attempt_at=now WHERE status='IN_PROGRESS' AND locked_until < now` (attempt count preserved). If attempts are at max, the reaper moves the task to `DEAD` and the `ml_assessment` to its terminal `UNAVAILABLE` state; that terminal transition runs under the revision lock like any other completion (section 7.1) |
 
 ### 8.5 Failure handling
@@ -743,8 +743,8 @@ record EvidenceBundle(String schemaVersion, RevisionFacts expense,
 
 | Setting | Default | Property |
 |---|---|---|
-| Connect timeout | 1 s | `spendguard.ml.connect-timeout` |
-| Read (response) timeout | 5 s | `spendguard.ml.read-timeout` |
+| Connect timeout | 2 s | `spendguard.ml.connect-timeout` (16.1) |
+| Read (response) timeout | 10 s | `spendguard.ml.read-timeout` (16.1) |
 | Max request body | 2 MB | `spendguard.ml.max-payload-bytes` |
 | Base URL | `http://ml:8000` | `spendguard.ml.base-url` |
 | Headers | `X-Correlation-Id`, `Content-Type: application/json` | |
@@ -777,7 +777,7 @@ record ProviderUnavailable(String reasonCode /* 09 §6.2 UNAVAILABLE reason code
 | Provider | Behaviour | Selection |
 |---|---|---|
 | `fake` | Deterministic templated JSON from the snapshot, incl. configurable fault modes (timeout, malformed, wrong number, injection-echo) for contract tests | default locally and in CI |
-| `claude` | Anthropic Java SDK; forced tool-use with JSON schema; timeout 20 s; max 1 retry on 429 honouring `retry-after` capped at 2 s; API key from env only | `spendguard.llm.provider=claude` and key present |
+| `claude` | Anthropic Java SDK; forced tool-use with JSON schema; timeouts and retries per 16.1 (attempt 12 s, max 2 attempts, backoff 1 s, provider budget 28 s; `retry-after` honoured only within the remaining budget); API key from env only | `spendguard.llm.provider=claude` and key present |
 | `disabled` | always `ProviderUnavailable(PROVIDER_DISABLED)` | explicit |
 
 Flow in `ExplanationServiceImpl.generate` (snapshot, output contract and validation gate are owned by [09](09-LLM-Explanation-Design.md); permissions by [05](05-Security-and-Tenancy.md)):
@@ -926,10 +926,12 @@ Namespace `spendguard.*`, bound by `@ConfigurationProperties` with validation (f
 | `spendguard.outbox.lease` | `PT60S` | |
 | `spendguard.outbox.reaper-interval` | `PT30S` | Sole lease recovery (section 8.4) |
 | `spendguard.ml.base-url` | `http://ml:8000` | |
-| `spendguard.ml.connect-timeout` / `read-timeout` | `PT1S` / `PT5S` | |
+| `spendguard.ml.connect-timeout` / `read-timeout` | `PT2S` / `PT10S` | See 16.1 |
 | `spendguard.ml.history-days` / `history-max-rows` / `peer-max-rows` | `180` / `500` / `1000` | Evidence bundle bounds |
 | `spendguard.llm.provider` | `fake` | `claude`, `fake`, `disabled` |
-| `spendguard.llm.timeout` | `PT20S` | |
+| `spendguard.llm.attempt-timeout` / `provider-budget` / `max-attempts` / `backoff` | `PT12S` / `PT28S` / `2` / `PT1S` | See 16.1 |
+| `spendguard.explanation.deadline` | `PT35S` | See 16.1 |
+| `spendguard.db.query-timeout` | `PT10S` | See 16.1 |
 | `spendguard.llm.api-key` | none | From env `ANTHROPIC_API_KEY`; never logged |
 | `spendguard.llm.model` | configured id | Provider model identifier |
 | `spendguard.llm.prompt-version` | `v1` | Recorded on every explanation |
@@ -938,6 +940,26 @@ Namespace `spendguard.*`, bound by `@ConfigurationProperties` with validation (f
 | `spendguard.monitoring.min-reference-rows` | `200` | Below this drift reports `INSUFFICIENT_DATA` (08 §7.3) |
 | `spendguard.audit.redaction-enabled` | `true` (not switchable off in prod profile) | |
 | `spendguard.clock.zone` | `UTC` | |
+
+### 16.1 Deadlines and timeouts (single owner, C2)
+
+This is the **only** place where timings are defined; [09](09-LLM-Explanation-Design.md), [10](10-API-Specification.md), [11](11-Frontend-Design.md) and [12](12-Deployment-DevOps-Observability.md) reference it.
+
+| Layer | Setting | Config key | Default | Rationale |
+|---|---|---|---|---|
+| LLM provider | Per-attempt timeout | `spendguard.llm.attempt-timeout` | `PT12S` | One provider call |
+| LLM provider | Max attempts / backoff | `spendguard.llm.max-attempts` / `spendguard.llm.backoff` | `2` / `PT1S` | 429, 5xx, 529, IO errors only |
+| LLM provider | Hard provider budget (all attempts and backoff) | `spendguard.llm.provider-budget` | `PT28S` | 12 + 1 + 12 = 25 s plus margin |
+| Explanation | Application deadline (whole request) | `spendguard.explanation.deadline` | `PT35S` | Provider budget plus snapshot, gate and persist headroom |
+| Gateway (Nginx) | `/api/` `proxy_read_timeout` / `proxy_send_timeout` / `proxy_connect_timeout` | nginx.conf | `75s` / `75s` / `5s` | At least 2x headroom over the 35 s deadline |
+| SPA client | Explanation request timeout | `VITE_EXPLANATION_TIMEOUT_MS` | `90000` | Greater than the gateway, so the client receives the gateway 504 instead of aborting first |
+| SPA client | Default request timeout (all other endpoints) | `VITE_REQUEST_TIMEOUT_MS` | `30000` | No other endpoint has a server deadline above 10 s |
+| ML client (worker, nobody waiting) | Connect / read timeout | `spendguard.ml.connect-timeout` / `read-timeout` | `PT2S` / `PT10S` | Background work |
+| Outbox | Lease | `spendguard.outbox.lease` | `PT60S` | Greater than 2 x ML read timeout plus processing |
+| Database | Query timeout for user requests | `spendguard.db.query-timeout` | `PT10S` | Bounds request latency |
+| Database | Applock timeouts | per use | duplicate check, policy publish: as in 06 and section 7.1 (unchanged); platform bootstrap: `10000` ms (05 section 3.8) | Documented at each use |
+
+The provider call runs with no transaction and no lock open (section 11). Ordering rule: SPA explanation timeout (90 s) > gateway (75 s) > explanation deadline (35 s) > provider budget (28 s) > 2 x attempt timeout is validated at startup (fail fast).
 
 Profiles: `local` (fake LLM, seed enabled), `test` (fault injection beans, fixed clock), `prod` (no seed, no fault injection, strict config validation).
 
@@ -996,3 +1018,5 @@ Additional ArchUnit rules (in `ArchitectureRulesTest`):
 | D18 (SG-018) | §4.8 REVIEWER only; §8.4 title (timings owned here); §13 `REVISION_NOT_CURRENT`, blank reason `VALIDATION_FAILED`; §14 codes link; §15 tenant time zone immutable (contrary sentence deleted) |
 | Ownership cleanup (12.1) | §14 code catalogue, §8.5 mapping table and §3 idempotency codes replaced by links to 10 and 08 |
 | Consistency pass (stage 2A) | Names aligned to 10/05 registry; single-owner links checked |
+
+**1.0:** C1/C2/C3 baseline corrections. Added 16.1 "Deadlines and timeouts" (single timing owner): LLM attempt 12 s, 2 attempts, budget 28 s, explanation deadline 35 s, ML connect 2 s / read 10 s, SPA and gateway values; 10 (ML client), 11 (LLM port), 16 keys.

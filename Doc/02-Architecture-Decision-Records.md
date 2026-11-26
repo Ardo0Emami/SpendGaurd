@@ -1,6 +1,6 @@
 # SpendGuard AI — Architecture Decision Records
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Parent:** [01-Architecture-Overview.md](01-Architecture-Overview.md) (canonical summary table in section 4). This document expands each decision. All ADRs are **Accepted** as of this version unless stated otherwise. Where an ADR was amended by the design baseline decisions D1-D18 ([01 section 12](01-Architecture-Overview.md)), an **Amendment 1.0-rc1** paragraph states the change; section 12 wins on any difference.
 
 Related detail: [03 Backend](03-Backend-Component-Design.md) · [04 Data Model](04-Data-Model.md) · [05 Security](05-Security-and-Tenancy.md) · [06 Policy/Duplicate](06-Policy-Engine-and-Duplicate-Detection.md) · [07 Lifecycle](07-Expense-Lifecycle-and-Review-Workflow.md) · [08 ML](08-ML-Pipeline-and-Inference.md) · [09 LLM](09-LLM-Explanation-Design.md) · [10 API](10-API-Specification.md) · [11 Frontend](11-Frontend-Design.md) · [12 Deployment](12-Deployment-DevOps-Observability.md) · [13 Testing](13-Testing-Strategy-and-Traceability.md)

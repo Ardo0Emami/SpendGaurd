@@ -1,6 +1,6 @@
 # SpendGuard AI — Design Documentation
 
-**Status:** Candidate Design Baseline v1.0 (`1.0-rc1`) · 2026-11-25 · no implementation yet
+**Status:** Design Baseline v1.0 (`1.0`) · 2026-11-25 · no implementation yet
 
 ## Reading order
 

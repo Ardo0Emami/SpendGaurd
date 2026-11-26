@@ -1,6 +1,6 @@
 # SpendGuard AI — Deployment, DevOps and Observability
 
-**Status:** 1.0-rc1 (candidate baseline) · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Refines:** [01-Architecture-Overview.md](01-Architecture-Overview.md) (ADR-018, ADR-019, ADR-020). Related: [03](03-Backend-Component-Design.md), [05](05-Security-and-Tenancy.md), [08](08-ML-Pipeline-and-Inference.md), [09](09-LLM-Explanation-Design.md), [13](13-Testing-Strategy-and-Traceability.md).
 
 Principle (requirements NFR-04, section 9): Docker Compose is the **verified** delivery path. Kubernetes and S3/MinIO are **optional** and may only be claimed when the demonstration criteria in sections 9 and 10 are met and evidenced.
@@ -149,13 +149,13 @@ Fail-fast validation: `ProdProfileGuard` refuses to start under `prod` when any 
 | `SPRING_FLYWAY_USER` / `_PASSWORD` | core-api | `spendguard_migrator` / from `.env` | password yes | DDL login |
 | `MSSQL_SA_PASSWORD` | sqlserver, db-init | `.env` (dev only) | yes | Never committed except `.env.example` placeholder |
 | `SPENDGUARD_ML_BASE_URL` | core-api | `http://ml-service:8000` | no | Inference endpoint |
-| `SPENDGUARD_ML_TIMEOUT_MS` | core-api | `2000` | no | Per-request timeout |
+| `SPENDGUARD_ML_CONNECT_TIMEOUT_MS` / `SPENDGUARD_ML_READ_TIMEOUT_MS` | core-api | `2000` / `10000` | no | ML client timeouts (03 section 16.1) |
 | `SPENDGUARD_ML_MAX_ATTEMPTS` | core-api | `5` | no | Outbox attempts before FAILED |
 | `SPENDGUARD_OUTBOX_POLL_INTERVAL_MS` | core-api | `1000` | no | Worker poll interval |
 | `SPENDGUARD_LLM_PROVIDER` | core-api | `fake` | no | `fake` / `claude` / `disabled` |
 | `ANTHROPIC_API_KEY` | core-api | unset | **yes** | Only for live demo; env/Docker secret; never logged |
 | `SPENDGUARD_LLM_MODEL` | core-api | `claude-…` (pinned id recorded in 09) | no | Model identifier |
-| `SPENDGUARD_LLM_TIMEOUT_MS` | core-api | `15000` | no | Provider timeout |
+| `SPENDGUARD_LLM_ATTEMPT_TIMEOUT_MS` / `SPENDGUARD_LLM_PROVIDER_BUDGET_MS` / `SPENDGUARD_EXPLANATION_DEADLINE_MS` | core-api | `12000` / `28000` / `35000` | no | Provider and explanation timings (03 section 16.1) |
 | `SPENDGUARD_COOKIE_SECURE` | core-api | `false` (local http) / `true` (prod) | no | Session cookie `Secure` flag |
 | `SPENDGUARD_SESSION_TIMEOUT` | core-api | `PT30M` | no | Idle timeout |
 | `SPENDGUARD_DEMO_RESET_ENABLED` | core-api | `false` | no | Guard for reset-demo |
@@ -194,7 +194,7 @@ General rules: multi-stage builds; base images **pinned by tag and digest** (dig
 
 ### 4.2 nginx gateway essentials
 
-`location /api/ { proxy_pass http://core-api:8081; proxy_set_header X-Correlation-Id $request_id (if absent); proxy_set_header X-Forwarded-Proto $scheme; proxy_read_timeout 30s; }` `location / { try_files $uri /index.html; }` with headers `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `X-Frame-Options: DENY`, and `Cache-Control: no-store` for `/api/`. The core-api trusts `X-Forwarded-*` only from the gateway network (`server.forward-headers-strategy=framework` and network isolation).
+`location /api/ { proxy_pass http://core-api:8081; proxy_set_header X-Correlation-Id $request_id (if absent); proxy_set_header X-Forwarded-Proto $scheme; proxy_read_timeout 75s; proxy_send_timeout 75s; proxy_connect_timeout 5s; }` (values owned by [03 section 16.1](03-Backend-Component-Design.md): at least 2x over the 35 s explanation deadline; the SPA waits 90 s for explanations so it sees the gateway 504 first) `location / { try_files $uri /index.html; }` with headers `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `X-Frame-Options: DENY`, and `Cache-Control: no-store` for `/api/`. The core-api trusts `X-Forwarded-*` only from the gateway network (`server.forward-headers-strategy=framework` and network isolation).
 
 ---
 
@@ -457,3 +457,5 @@ Reproduce: commands + commit
 | D1 / SG-001 | 5.2a (lock-protocol tests in the required gate) |
 | Header | Status and version set to 1.0-rc1 (candidate baseline) |
 | Consistency pass | No stale names found (checked invitations, idempotency, ML paths, monitoring names); no content change |
+
+**1.0:** C1/C2/C3 baseline corrections. C2: gateway `/api/` timeouts 75 s / 75 s / 5 s; ML and LLM timing variables aligned to 03 16.1.

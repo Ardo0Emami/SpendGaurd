@@ -1,6 +1,6 @@
-# SpendGuard AI — Design Baseline v1.0 (candidate) Change Report
+# SpendGuard AI — Design Baseline v1.0 Change Report
 
-**Status:** Candidate Design Baseline v1.0 (`1.0-rc1`) · 2026-11-25
+**Status:** Design Baseline v1.0 (`1.0`) · 2026-11-25
 **Inputs:** [Review findings](../SpendGuard_AI_Architecture_Review_Findings.md) SG-001…SG-008 · [Review response](../SpendGuard_AI_Architecture_Review_Response.md) (adds SG-009…SG-018) · design-owner approval with amendments · binding decisions D1–D18 in [01 §12](01-Architecture-Overview.md).
 **Scope rule:** no MVP scope expansion, no new infrastructure, no application code. Product requirements remain authoritative.
 
@@ -12,7 +12,7 @@
 |---|---|
 | Mermaid diagrams render (mermaid-cli 11.4.2, all `doc/*.md`) | **50 / 50 pass** |
 | Mandatory AC coverage in the traceability matrix ([13](13-Testing-Strategy-and-Traceability.md)) vs requirements | **84 / 84** (79 FR + 5 NFR), no AC missing |
-| LLM evaluation suite ([09 §11](09-LLM-Explanation-Design.md)) | 31 cases (E01–E31; ≥ 12 required), including D3 negatives without numbers |
+| LLM evaluation suite ([09 §11](09-LLM-Explanation-Design.md)) | 32 cases (E01–E32; ≥ 12 required), including D3 negatives without numbers |
 | Retired-name scan across all docs (`isCurrent`, `is_current`, `missingSignals`, `POLICY_INCOMPLETE`, `ML_ELEVATED`, `ML_NOT_SUCCEEDED`, `STALE_REVISION`, `INSUFFICIENT_REFERENCE_DATA`, `/auth/activate`, `Idempotent-Replay`, `factText`, `ROWLOCK`, `X-Internal-Token`, `WORKING`, `PROCESSING`, old retry paths, draft `DELETE`, tenant credential reset) | Only occurrences that **describe the removal** remain |
 | Cross-document consistency | Two staged passes: (1) 10 finalised as the wire-contract owner with a name registry; (2) every other doc aligned to it. Lock protocol cross-checked in 03/04/07/08 |
 | Line endings | Mixed CRLF/LF normalised to LF in all edited docs (no content effect) |
@@ -70,7 +70,7 @@ These are within the approved decisions and are recorded in the owning docs:
 |---|---|---|
 | SG-001 | Resolved (D1) | **Pending.** Lock semantics under RCSI: a worker blocked during a decision; `EVIDENCE_CHANGED`; ML completion after the decision; a 200-iteration reassess-vs-approve deadlock test (13 §5a) |
 | SG-002 | Resolved (D2) | **Pending (acceptance gate).** The production claim SQL on Testcontainers SQL Server 2022 with RCSI asserted ON. If READPAST is rejected, switch to the documented fallback and amend ADR-007 (12 §5.2a) |
-| SG-003 | Resolved (D3) | Gate unit tests plus E01–E31 with the deterministic provider. Live-provider evidence is needed only if live integration is claimed |
+| SG-003 | Resolved (D3) | Gate unit tests plus E01–E32 with the deterministic provider. Live-provider evidence is needed only if live integration is claimed |
 | SG-004 … SG-018 | Resolved | Regression tests planned in 13 §5a; no open design question |
 
 ---
@@ -95,9 +95,23 @@ These are within the approved decisions and are recorded in the owning docs:
 ## 6. Baseline acceptance checklist
 
 - [x] D1–D18 applied; ownership rule adopted (01 §12)
-- [x] All docs at `1.0-rc1 (candidate baseline)` with change logs
+- [x] All docs at `1.0 (Design Baseline)` with change logs
 - [x] 84/84 mandatory ACs traced; regression tests for SG-001…SG-018 planned
 - [x] 50/50 Mermaid diagrams render
 - [x] No new infrastructure; MVP scope unchanged (draft delete and tenant credential reset removed)
-- [ ] Owner sign-off to promote `1.0-rc1` → `1.0`
-- [ ] Implementation verification gates (SG-002, SG-001 lock tests) — during implementation
+- [x] Owner sign-off done: promoted `1.0-rc1` → `1.0` with corrections C1–C3 (section 7)
+- [ ] Implementation verification gates (SG-002 claim SQL, SG-001 lock tests, C1 concurrent bootstrap, C3 emitted-prompt test E32) — **implementation verification pending**, during implementation
+
+---
+
+## 7. Baseline 1.0 corrections
+
+Three approved design corrections applied to the owning documents when promoting `1.0-rc1` to `1.0`. No scope, infrastructure or code change.
+
+| ID | Correction | Owner and changed sections | Verification status |
+|---|---|---|---|
+| C1 | Platform bootstrap serialized: inside the transaction `sp_getapplock` (`spendguard:platform-bootstrap`, Exclusive, Transaction, 10 s; result < 0 gives 503 `BOOTSTRAP_BUSY`, nothing written), then `COUNT(*) ... WITH (READCOMMITTEDLOCK)` admin check (> 0 gives 404), else create user plus `PLATFORM_BOOTSTRAPPED` audit. A transaction alone is insufficient under RCSI | **05 §3.8**, T19, SEC-AUTH-12 · 04 §1 · **10** error catalogue (`BOOTSTRAP_BUSY`) and bootstrap endpoint · 13 §5a C1, §5b | Implementation verification pending: 20 concurrent requests on SQL Server with RCSI ON, exactly one 201, one admin row, one audit event |
+| C2 | One timing table (LLM attempt 12 s, 2 attempts, budget 28 s, explanation deadline 35 s, gateway 75 s / 75 s / 5 s, SPA 90 s explanation and 30 s default, ML connect 2 s / read 10 s, lease 60 s, DB query 10 s); conflicting values (20 s, 30 s, 15 s, 3 attempts, 5 s read) removed | **03 §16.1** (also §8.4, §10, §11, §16) · 09 §2, §7 (provider table), O-2 · 10 §1 · 11 §6.1a · 12 §5 (nginx, variables) | Design only; checked by startup validation of the ordering rule |
+| C3 | Explicit escaping for every untrusted field before wrapping: remove C0/C1 controls except newline and tab, NFKC, `&` then `<` then `>` escaped, truncate after escaping without splitting an entity. Eval case E32 (32 cases) | **09 §3.4**, §7, §11.2 (E32), O-8 · 13 §5a C3, §6 · 14 | Implementation verification pending: E32 on the actual emitted prompt |
+
+Runtime verification statuses are unchanged by this promotion: SG-001 lock tests, SG-002 claim SQL, C1 concurrent bootstrap and C3 emitted-prompt test all remain **implementation verification pending**.

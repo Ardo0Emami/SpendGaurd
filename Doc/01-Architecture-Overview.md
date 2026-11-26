@@ -1,6 +1,6 @@
 # SpendGuard AI — Architecture Overview (Level 0–1)
 
-**Status:** Candidate Design Baseline v1.0 · **Version:** 1.0-rc1 · **Date:** 2026-11-25
+**Status:** 1.0 (Design Baseline) · **Version:** 1.0 · **Date:** 2026-11-25
 **Source of requirements:** [SpendGuard_AI_Requirements.md](SpendGuard_AI_Requirements.md)
 **This document is canonical.** All other design documents (02–13) refine it and must not contradict it. Names of containers, modules, entities, states and endpoints defined here are binding.
 
