@@ -1,0 +1,13 @@
+title = "SpendGuard gitleaks config"
+
+[extend]
+useDefault = true
+
+# Documented placeholders and synthetic test credentials only; real secrets never belong in the repo.
+[allowlist]
+description = "placeholders in templates and test fixtures"
+paths = [
+  '''^\.env\.example$''',
+  '''^backend/src/integrationTest/.*TestDatabase\.java$''',
+  '''^backend/src/main/resources/application-local\.yml$''',
+]

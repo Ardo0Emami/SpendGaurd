@@ -1,0 +1,9 @@
+# Automated tests: Testcontainers SQL Server; datasource/flyway credentials are injected by the test support class.
+spendguard:
+  llm:
+    provider: fake
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

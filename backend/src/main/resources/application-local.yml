@@ -1,0 +1,10 @@
+# Developer on the host (bootRun) against the Compose SQL Server on localhost.
+spring:
+  datasource:
+    password: ${SPRING_DATASOURCE_PASSWORD:Local_App_Dev_1!}
+  flyway:
+    password: ${SPRING_FLYWAY_PASSWORD:Local_Owner_Dev_1!}
+
+logging:
+  level:
+    ai.spendguard: DEBUG

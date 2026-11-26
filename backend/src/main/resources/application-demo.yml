@@ -1,0 +1,4 @@
+# Compose default: JSON logs, fake (labelled) LLM unless a key is supplied, secrets only from the environment.
+spendguard:
+  seed-on-start: ${SPENDGUARD_SEED_ON_START:true}
+  demo-reset-enabled: ${SPENDGUARD_DEMO_RESET_ENABLED:false}

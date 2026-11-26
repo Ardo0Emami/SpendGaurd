@@ -1,0 +1,14 @@
+# CI override for the e2e job (12 section 5.2): no restart loops, fake LLM, demo seed on, images built in the same run.
+#   docker compose --env-file .env -f deploy/docker-compose.yml -f deploy/docker-compose.ci.yml up -d --wait
+services:
+  sqlserver:
+    restart: "no"
+  ml-service:
+    restart: "no"
+  core-api:
+    restart: "no"
+    environment:
+      SPENDGUARD_LLM_PROVIDER: fake
+      SPENDGUARD_SEED_ON_START: "true"
+  gateway:
+    restart: "no"

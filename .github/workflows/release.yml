@@ -1,0 +1,65 @@
+name: release
+
+# Publishes images to GHCR on version tags (12 sections 4.1, 5.2). Least privilege: read the repo, write packages, nothing else.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: core-api, context: backend, dockerfile: backend/Dockerfile }
+          - { name: ml-service, context: ml, dockerfile: ml/service/Dockerfile }
+          - { name: web, context: frontend, dockerfile: frontend/Dockerfile }
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        run: echo "present=$([ -f '${{ matrix.dockerfile }}' ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+        if: steps.detect.outputs.present == 'true'
+      - uses: docker/login-action@v3
+        if: steps.detect.outputs.present == 'true'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        if: steps.detect.outputs.present == 'true'
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/spendguard-${{ matrix.name }}
+          # sha-<short> (immutable) and vX.Y.Z; never "latest" (12 section 4.1)
+          flavor: latest=false
+          tags: |
+            type=sha,format=short,prefix=sha-
+            type=semver,pattern=v{{version}}
+      - id: build
+        if: steps.detect.outputs.present == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.context }}
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            APP_VERSION=${{ github.ref_name }}
+          cache-from: type=gha,scope=${{ matrix.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.name }}
+      - name: SBOM (Syft)
+        if: steps.detect.outputs.present == 'true'
+        uses: anchore/sbom-action@v0
+        with:
+          image: ghcr.io/${{ github.repository_owner }}/spendguard-${{ matrix.name }}@${{ steps.build.outputs.digest }}
+          artifact-name: sbom-${{ matrix.name }}.spdx.json
+      - if: steps.detect.outputs.present != 'true'
+        run: echo "${{ matrix.dockerfile }} not present yet - nothing to publish"

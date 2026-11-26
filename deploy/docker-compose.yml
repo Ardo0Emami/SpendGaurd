@@ -1,0 +1,134 @@
+# SpendGuard AI local/demo stack (12 section 2).
+#   cp .env.example .env            # repo root; fill placeholders
+#   docker compose --env-file .env -f deploy/docker-compose.yml up -d --build --wait
+# Gateway: http://localhost:8080 . Only the gateway (and optionally SQL Server on 127.0.0.1) is published.
+name: spendguard
+
+x-sql-image: &sql-image ${MSSQL_IMAGE:-mcr.microsoft.com/mssql/server:2022-latest}
+
+services:
+  sqlserver:
+    image: *sql-image
+    restart: unless-stopped
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${SQLSERVER_HOST_PORT:-1433}:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" -b -o /dev/null"]
+      interval: 10s
+      retries: 12
+      start_period: 30s
+    networks: [spendguard-net]
+
+  # One-shot, idempotent: database with READ_COMMITTED_SNAPSHOT ON + the three logins (04 section 5). Tables come from Flyway.
+  db-init:
+    image: *sql-image
+    restart: "no"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+      DB_NAME: ${DB_NAME:-spendguard}
+      OWNER_PASSWORD: ${DB_OWNER_PASSWORD:?set DB_OWNER_PASSWORD in .env}
+      APP_PASSWORD: ${DB_APP_PASSWORD:?set DB_APP_PASSWORD in .env}
+      RO_PASSWORD: ${DB_RO_PASSWORD:?set DB_RO_PASSWORD in .env}
+    volumes:
+      - ./db:/db:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - >-
+        /opt/mssql-tools18/bin/sqlcmd -C -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -b -i /db/bootstrap.sql
+        -v DB_NAME="$$DB_NAME" OWNER_PASSWORD="$$OWNER_PASSWORD" APP_PASSWORD="$$APP_PASSWORD" RO_PASSWORD="$$RO_PASSWORD"
+    networks: [spendguard-net]
+
+  ml-service:
+    build:
+      context: ../ml
+      dockerfile: service/Dockerfile
+    restart: unless-stopped
+    environment:
+      SPENDGUARD_MODEL_DIR: /models
+      ML_SERVICE_TOKEN: ${ML_SERVICE_TOKEN:?set ML_SERVICE_TOKEN in .env}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - models:/models:ro
+    read_only: true
+    tmpfs: [/tmp]
+    expose: ["8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      retries: 6
+      start_period: 15s
+    networks: [spendguard-net]
+
+  core-api:
+    build:
+      context: ../backend
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    image: spendguard/core-api:${APP_VERSION:-dev}
+    restart: unless-stopped
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+      ml-service:
+        condition: service_started   # ML must never gate API availability (12 section 2.3)
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      # runtime login (restricted) and migration login (DDL, used by Flyway at startup)
+      SPRING_DATASOURCE_URL: jdbc:sqlserver://sqlserver:1433;databaseName=${DB_NAME:-spendguard};encrypt=true;trustServerCertificate=true
+      SPRING_DATASOURCE_USERNAME: spendguard_app
+      SPRING_DATASOURCE_PASSWORD: ${DB_APP_PASSWORD}
+      SPRING_FLYWAY_USER: spendguard_owner
+      SPRING_FLYWAY_PASSWORD: ${DB_OWNER_PASSWORD}
+      SPENDGUARD_ML_BASE_URL: http://ml-service:8000
+      SPENDGUARD_ML_SERVICE_TOKEN: ${ML_SERVICE_TOKEN}
+      SPENDGUARD_LLM_PROVIDER: ${SPENDGUARD_LLM_PROVIDER:-fake}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      SPENDGUARD_COOKIE_SECURE: ${SPENDGUARD_COOKIE_SECURE:-false}
+      SPENDGUARD_BOOTSTRAP_EMAIL: ${SPENDGUARD_BOOTSTRAP_EMAIL:-}
+      SPENDGUARD_BOOTSTRAP_TOKEN_SHA256: ${SPENDGUARD_BOOTSTRAP_TOKEN_SHA256:-}
+      SPENDGUARD_SEED_ON_START: ${SPENDGUARD_SEED_ON_START:-true}
+      SPENDGUARD_DEMO_RESET_ENABLED: ${SPENDGUARD_DEMO_RESET_ENABLED:-false}
+    read_only: true
+    tmpfs: [/tmp]
+    expose: ["8081", "8082"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8082 && printf 'GET /actuator/health/readiness HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"status\":\"UP\"' <&3"]
+      interval: 10s
+      retries: 12
+      start_period: 60s
+    networks: [spendguard-net]
+
+  gateway:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      core-api:
+        condition: service_healthy
+    ports:
+      - "${GATEWAY_HOST_PORT:-8080}:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/security-headers.inc:/etc/nginx/conf.d/security-headers.inc:ro
+      # Placeholder page until the frontend image (frontend/Dockerfile, 12 section 4) replaces this service's image.
+      - ./nginx/html:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 10s
+      retries: 6
+    networks: [spendguard-net]
+
+volumes:
+  sqldata:
+  models:
+
+networks:
+  spendguard-net:

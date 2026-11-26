@@ -1,0 +1,25 @@
+# Reference production posture: no defaults for credentials, Secure cookies, no demo beans, no API docs UI.
+# StartupConfigValidator additionally refuses to start with the fake LLM provider, an insecure cookie or demo reset enabled.
+spring:
+  datasource:
+    password: ${SPRING_DATASOURCE_PASSWORD}
+  flyway:
+    password: ${SPRING_FLYWAY_PASSWORD}
+    clean-disabled: true
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+spendguard:
+  demo-reset-enabled: false
+  llm:
+    provider: ${SPENDGUARD_LLM_PROVIDER:disabled}
