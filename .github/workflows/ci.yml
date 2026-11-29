@@ -161,7 +161,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
       - name: Trivy image scan (fail on CRITICAL/HIGH with a fix available)
         if: steps.detect.outputs.present == 'true'
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: spendguard/${{ matrix.name }}:ci
           severity: CRITICAL,HIGH
@@ -177,7 +177,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Trivy filesystem / config scan (Dockerfiles, compose, workflows)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scanners: vuln,secret,misconfig
