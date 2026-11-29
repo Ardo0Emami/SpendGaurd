@@ -88,3 +88,7 @@ Final per-criterion status (84 mandatory ACs), mocked integrations, blocked item
 - Port 8080 or 14330 taken: set `GATEWAY_HOST_PORT` / `SQLSERVER_HOST_PORT` in `.env` (and `--base` for the seed, `E2E_BASE_URL` for e2e).
 - Docker Desktop cannot pull: all images above are local; builds do not pull anything else except Gradle/npm/pip dependencies.
 - `SPENDGUARD_SEED_ON_START` is reserved: seeding is the explicit `seed-demo` step.
+- `container spendguard-sqlserver-1 is unhealthy` with `Login failed for user 'sa'. Reason: Password did not match` in
+  `docker logs spendguard-sqlserver-1`: `MSSQL_SA_PASSWORD` only takes effect when the `sqldata` volume is first created, so the
+  volume still holds the old password after `.env` changes. Restore the old value in `.env`, or wipe the demo database with
+  `docker compose --env-file .env -f deploy/docker-compose.yml down -v` and start again (then re-run `seed-demo`).
