@@ -338,7 +338,8 @@ class Seeder:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default=os.environ.get("SPENDGUARD_BASE_URL", "http://localhost:8080"))
+    port = load_env().get("GATEWAY_HOST_PORT", "8080")
+    ap.add_argument("--base", default=os.environ.get("SPENDGUARD_BASE_URL", f"http://localhost:{port}"))
     a = ap.parse_args()
     s = Seeder(a)
     s.platform()
