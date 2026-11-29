@@ -47,7 +47,7 @@ jobs:
         run: python3 scripts/assert_gate_reports.py backend/build/test-results/integrationTest
       - name: Upload reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: backend-test-reports
           path: |
@@ -102,7 +102,7 @@ jobs:
           # pytest runs a real datagen + training + artifact export + service parity end to end (train smoke)
           pytest -q --junitxml=pytest.xml
       - if: steps.detect.outputs.present == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ml-reports
           path: ml/pytest.xml
@@ -125,7 +125,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       # deterministic fake provider, >= 12 cases (AC-09.8); the task exists from P1, the cases arrive with the explanation module
       - run: ./gradlew llmEval --no-daemon
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: llm-eval-report
@@ -228,7 +228,7 @@ jobs:
       - name: Collect compose logs
         if: always() && steps.detect.outputs.present == 'true'
         run: docker compose --env-file .env -f deploy/docker-compose.yml logs --no-color > compose.log || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && steps.detect.outputs.present == 'true'
         with:
           name: e2e-reports
