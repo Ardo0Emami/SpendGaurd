@@ -35,7 +35,7 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       - name: Unit, slice, Modulith and ArchUnit tests
         run: ./gradlew build --no-daemon
       - name: Integration + concurrency tests (Testcontainers SQL Server 2022, RCSI asserted ON)
@@ -122,7 +122,7 @@ jobs:
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       # deterministic fake provider, >= 12 cases (AC-09.8); the task exists from P1, the cases arrive with the explanation module
       - run: ./gradlew llmEval --no-daemon
       - uses: actions/upload-artifact@v4
